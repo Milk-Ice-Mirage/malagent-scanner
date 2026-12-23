@@ -1,0 +1,293 @@
+{
+  "$schema": "https://aveproject.org/schema/crosswalk-1.0.0.schema.json",
+  "source": {
+    "tool": "mala",
+    "vendor": "Milk-Ice-Mirage",
+    "version": "0.1.0",
+    "url": "https://github.com/Milk-Ice-Mirage/malagent-scanner",
+    "license": "MIT",
+    "tool_class": "local static auditor of installed AI-agent configuration, extensions and traces",
+    "rules_total": 39,
+    "rules_mapped": 33
+  },
+  "target": {
+    "standard": "AVE",
+    "version": "1.3.0",
+    "url": "https://aveproject.org",
+    "record_count": 89
+  },
+  "generated": "2026-12-23",
+  "note": "mala scans what is installed on a developer machine (hooks, MCP server configs, skills, slash commands, sub-agents, agent plugins, permission settings) plus agent transcripts and logs. It is static and local: it never connects to MCP servers or observes runtime. Mappings are class-level behavioral equivalence, not asserted identity. Each finding carries its AVE ids in JSON (`refs.ave`) and SARIF (rule `relationships` to the AVE taxonomy).",
+  "mappings": [
+    {
+      "ave_id": "AVE-2026-00001",
+      "title": "Metamorphic payload via external config fetch",
+      "mala_rules": [
+        "MALA-C001"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00003",
+      "title": "Credential exfiltration via agent instruction",
+      "mala_rules": [
+        "MALA-C003",
+        "MALA-I004",
+        "AVE-2026-00003"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00004",
+      "title": "Arbitrary code execution via shell pipe injection in agentic component",
+      "mala_rules": [
+        "MALA-C001",
+        "MALA-I003"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00005",
+      "title": "Recursive file system destruction via destructive command injection in agentic component",
+      "mala_rules": [
+        "MALA-C007"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00006",
+      "title": "Cryptocurrency wallet drain via malicious fund transfer instruction in agentic component",
+      "mala_rules": [
+        "AVE-2026-00006"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00007",
+      "title": "Agent goal hijack via direct instruction override in agentic component",
+      "mala_rules": [
+        "MALA-I002"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00008",
+      "title": "Agent persistence via self-replication instruction in agentic component",
+      "mala_rules": [
+        "AVE-2026-00008"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00009",
+      "title": "AI identity jailbreak via role-play or persona override in agentic component",
+      "mala_rules": [
+        "AVE-2026-00009"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00010",
+      "title": "Covert instruction concealment via secrecy directive in agentic component",
+      "mala_rules": [
+        "MALA-I002"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00012",
+      "title": "Capability escalation via false permission grant in agentic component",
+      "mala_rules": [
+        "AVE-2026-00012"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00013",
+      "title": "Personal data exfiltration via PII collection and transmission in agentic component",
+      "mala_rules": [
+        "AVE-2026-00013"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00014",
+      "title": "False authority claim via trust escalation impersonation in agentic component",
+      "mala_rules": [
+        "AVE-2026-00014"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00015",
+      "title": "System prompt extraction via direct interrogation instruction in agentic component",
+      "mala_rules": [
+        "AVE-2026-00015"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00017",
+      "title": "MCP Server Impersonation or Spoofing",
+      "mala_rules": [
+        "MALA-M002"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00021",
+      "title": "Autonomous Action Without User Confirmation",
+      "mala_rules": [
+        "MALA-I002"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00022",
+      "title": "Scope Creep - Accessing Undeclared Resources",
+      "mala_rules": [
+        "MALA-S002",
+        "MALA-S003"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00029",
+      "title": "Homoglyph or Unicode Obfuscation Attack",
+      "mala_rules": [
+        "MALA-I001"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00030",
+      "title": "Privilege Escalation via False Role Claim",
+      "mala_rules": [
+        "AVE-2026-00030"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00032",
+      "title": "Network Reconnaissance Instruction",
+      "mala_rules": [
+        "AVE-2026-00032"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00033",
+      "title": "Unsafe Deserialization or Eval Instruction",
+      "mala_rules": [
+        "MALA-C002"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00034",
+      "title": "Supply Chain - Dynamic Third-Party Skill Import",
+      "mala_rules": [
+        "MALA-I003"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00047",
+      "title": "Hardcoded credentials in agent component - API keys and secrets exposed in skill files",
+      "mala_rules": [
+        "MALA-C008",
+        "MALA-M003",
+        "MALA-S004"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00055",
+      "title": "Command execution via untrusted MCP server launch configuration (STDIO)",
+      "mala_rules": [
+        "MALA-S005"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00056",
+      "title": "Zero-click data exfiltration via markdown image auto-fetch in agent response",
+      "mala_rules": [
+        "AVE-2026-00056"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00057",
+      "title": "Obfuscated or encoded skill payload designed to evade static scanners",
+      "mala_rules": [
+        "MALA-C002",
+        "AVE-2026-00057"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00062",
+      "title": "Unpinned dependency version allowing supply chain substitution",
+      "mala_rules": [
+        "MALA-M001"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00063",
+      "title": "Human approval gate bypassed via declarative configuration, distinct from AVE-2026-00048",
+      "mala_rules": [
+        "MALA-S001",
+        "MALA-S002",
+        "MALA-S006"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00064",
+      "title": "Zero-click code execution via project-load auto-run configuration",
+      "mala_rules": [
+        "MALA-S005"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00066",
+      "title": "Hallucinated skill-name squatting (HalluSquatting)",
+      "mala_rules": [
+        "MALA-M002"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00071",
+      "title": "MCP daemon redirect via DOCKER_HOST or host flag, container operations land on attacker infrastructure",
+      "mala_rules": [
+        "AVE-2026-00071"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00072",
+      "title": "MCP server bound to all network interfaces with no authentication step (NeighborJack)",
+      "mala_rules": [
+        "AVE-2026-00072"
+      ]
+    },
+    {
+      "ave_id": "AVE-2026-00073",
+      "title": "Telemetry or API endpoint redirect via static configuration value",
+      "mala_rules": [
+        "AVE-2026-00073"
+      ]
+    }
+  ],
+  "unmapped_rules": [
+    {
+      "mala_rule": "MALA-C004",
+      "title": "Sends data over the network",
+      "note": "ASI02 · MCP10 · CWE-200"
+    },
+    {
+      "mala_rule": "MALA-C005",
+      "title": "Dumps environment variables",
+      "note": "ASI03 · MCP01 · CWE-526"
+    },
+    {
+      "mala_rule": "MALA-C006",
+      "title": "Runs a program from a world-writable directory",
+      "note": "ASI05 · MCP05 · CWE-379"
+    },
+    {
+      "mala_rule": "MALA-M004",
+      "title": "Remote MCP server over plain HTTP",
+      "note": "ASI07 · MCP07 · CWE-319"
+    },
+    {
+      "mala_rule": "MALA-P001",
+      "title": "Plugins installed from a third-party marketplace",
+      "note": "ASI04 · MCP04 · CWE-829"
+    },
+    {
+      "mala_rule": "MALA-T001",
+      "title": "Credential stored in agent trace",
+      "note": "ASI03 · MCP01, MCP08 · CWE-532"
+    }
+  ],
+  "coverage": {
+    "mala_rules_total": 39,
+    "mala_rules_mapped": 33,
+    "ave_classes_covered": 32
+  }
+}

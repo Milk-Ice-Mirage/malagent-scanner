@@ -1,0 +1,6082 @@
+{
+ "meta": {
+  "fetched": "2026-12-23T04:08:10.049Z",
+  "sources": [
+   "https://osv.dev",
+   "https://github.com/ModelContextProtocol-Security/vulnerability-db"
+  ],
+  "packages": 48,
+  "advisories": 169
+ },
+ "advisories": [
+  {
+   "id": "GHSA-22jm-h49p-29qw",
+   "aliases": [
+    "CVE-2026-111767"
+   ],
+   "summary": "MCP TypeScript SDK: Experimental tasks were not tied to the session that created them",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:L",
+   "cwe": [
+    "CWE-639",
+    "CWE-862"
+   ],
+   "published": "2026-10-20T18:26:54Z",
+   "modified": "2026-10-20T18:45:09.486849334Z",
+   "url": "https://osv.dev/vulnerability/GHSA-22jm-h49p-29qw",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@modelcontextprotocol/sdk",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "1.24.0"
+        },
+        {
+         "fixed": "1.32.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-2jjv-qf24-vfm4",
+   "aliases": [
+    "CVE-2025-59828"
+   ],
+   "summary": "Claude Code Vulnerable to Arbitrary Code Execution via Plugin Autoloading with Specific Yarn Versions",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-829",
+    "CWE-862"
+   ],
+   "published": "2025-09-24T18:57:44Z",
+   "modified": "2025-12-22T16:44:46.745927Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-59828",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.0.39"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-2xj6-xx86-cwwc",
+   "aliases": [
+    "CVE-2026-77255",
+    "PYSEC-2026-4080"
+   ],
+   "summary": "MCP Atlassian: Arbitrary File Read & Exfiltration (Confused Deputy) in JIRA update_issue",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-22",
+    "CWE-441"
+   ],
+   "published": "2026-09-22T20:34:52Z",
+   "modified": "2026-10-01T17:55:51.813579377Z",
+   "url": "https://osv.dev/vulnerability/GHSA-2xj6-xx86-cwwc",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-345p-7cg4-v4c7",
+   "aliases": [
+    "CVE-2026-25536"
+   ],
+   "summary": "@modelcontextprotocol/sdk has cross-client data leak via shared server/transport instance reuse",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
+   "cwe": [
+    "CWE-362"
+   ],
+   "published": "2026-02-04T20:04:16Z",
+   "modified": "2026-09-10T03:50:33.823318085Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-25536",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@modelcontextprotocol/sdk",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "1.10.0"
+        },
+        {
+         "fixed": "1.26.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-3pvj-jv98-qhjq",
+   "aliases": [
+    "CVE-2026-53765"
+   ],
+   "summary": "Chrome DevTools for agents: daemon.pid write follows symlinks in /tmp fallback runtime directory",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:L",
+   "cwe": [
+    "CWE-59"
+   ],
+   "published": "2026-06-17T14:01:04Z",
+   "modified": "2026-07-21T13:45:26.607233275Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53765",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "chrome-devtools-mcp",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0.20.0"
+        },
+        {
+         "fixed": "1.1.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-3q26-f695-pp76",
+   "aliases": [
+    "CVE-2025-53107"
+   ],
+   "summary": "@cyanheads/git-mcp-server vulnerable to command injection in several tools",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+   "cwe": [
+    "CWE-77"
+   ],
+   "published": "2025-06-30T18:50:22Z",
+   "modified": "2026-02-04T02:22:02.640171Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-53107",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@cyanheads/git-mcp-server",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.1.5"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-3qhf-m339-9g5v",
+   "aliases": [
+    "CVE-2025-53366",
+    "PYSEC-2026-1616"
+   ],
+   "summary": "MCP Python SDK vulnerability in the FastMCP Server causes validation error, leading to DoS",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-248"
+   ],
+   "published": "2025-07-04T22:06:49Z",
+   "modified": "2026-07-16T18:45:48.199122861Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-53366",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.9.4"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-3r68-hf9h-887v",
+   "aliases": [
+    "CVE-2026-77243",
+    "PYSEC-2026-4081"
+   ],
+   "summary": "MCP Atlassian: ENABLED_TOOLS / Toolset authorization bypass",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "cwe": [
+    "CWE-862"
+   ],
+   "published": "2026-09-22T20:34:55Z",
+   "modified": "2026-10-01T17:56:06.890211995Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77243",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-4596-2p6p-28cv",
+   "aliases": [
+    "CVE-2026-77268",
+    "PYSEC-2026-4082"
+   ],
+   "summary": "MCP Atlassian: Insecure File Permissions on OAuth Token Storage",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-732"
+   ],
+   "published": "2026-09-22T20:35:19Z",
+   "modified": "2026-10-01T17:56:05.957453416Z",
+   "url": "https://osv.dev/vulnerability/GHSA-4596-2p6p-28cv",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-46jr-4wx8-v453",
+   "aliases": [
+    "CVE-2026-111768"
+   ],
+   "summary": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+   "cwe": [
+    "CWE-770"
+   ],
+   "published": "2026-10-20T20:06:35Z",
+   "modified": "2026-10-20T20:15:05.222078887Z",
+   "url": "https://osv.dev/vulnerability/GHSA-46jr-4wx8-v453",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@modelcontextprotocol/sdk",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "1.3.0"
+        },
+        {
+         "fixed": "1.32.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-489g-7rxv-6c8q",
+   "aliases": [
+    "CVE-2026-73497"
+   ],
+   "summary": "MCP Atlassian: DNS-rebinding TOCTOU bypass of the SSRF fix (CVE-2026-27826)",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N",
+   "cwe": [
+    "CWE-918"
+   ],
+   "published": "2026-07-10T18:01:22Z",
+   "modified": "2026-09-18T11:56:00.108420927Z",
+   "url": "https://osv.dev/vulnerability/GHSA-489g-7rxv-6c8q",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-49xv-9743-pw8w",
+   "aliases": [
+    "CVE-2026-77265",
+    "PYSEC-2026-4083"
+   ],
+   "summary": "MCP Atlassian: SSRF via DNS Rebinding in Header-Based Authentication Flow",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-918"
+   ],
+   "published": "2026-09-22T20:35:08Z",
+   "modified": "2026-10-01T17:56:07.539087067Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77265",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-4fgq-fpq9-mr3g",
+   "aliases": [
+    "CVE-2025-59536"
+   ],
+   "summary": "Claude Code can execute commands prior to the startup trust dialog ",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-94"
+   ],
+   "published": "2025-10-03T14:16:34Z",
+   "modified": "2025-10-03T14:57:25.457969Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-59536",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.0.111"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-4gh6-j99c-x6g2",
+   "aliases": [
+    "CVE-2026-52001"
+   ],
+   "summary": "mcp-remote: SSE bearer-token origin binding claim requires validity review",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-200"
+   ],
+   "published": "2026-09-24T15:31:34Z",
+   "modified": "2026-12-21T23:00:04.315722593Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52001",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "mcp-remote",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0.1.18"
+        },
+        {
+         "last_affected": "0.1.38"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-4q92-rfm6-2cqx",
+   "aliases": [
+    "CVE-2026-25724"
+   ],
+   "summary": "Claude Code has Permission Deny Bypass Through Symbolic Links",
+   "severity": "LOW",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-285",
+    "CWE-61"
+   ],
+   "published": "2026-02-06T19:08:04Z",
+   "modified": "2026-04-12T05:17:45.956376Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-25724",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.1.7"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-4vp2-6q8c-pvq2",
+   "aliases": [
+    "CVE-2026-46406"
+   ],
+   "summary": "@anthropic-ai/claude-code has an Insecure Temporary File in /copy Command that Enables Response Disclosure and Symlink-Based File Write",
+   "severity": "MODERATE",
+   "cvss": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:A/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-200",
+    "CWE-377",
+    "CWE-59"
+   ],
+   "published": "2026-06-25T16:53:00Z",
+   "modified": "2026-07-09T05:15:08.591063132Z",
+   "url": "https://osv.dev/vulnerability/GHSA-4vp2-6q8c-pvq2",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "2.1.59"
+        },
+        {
+         "fixed": "2.1.128"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-4xqg-gf5c-ghwq",
+   "aliases": [
+    "CVE-2026-39884"
+   ],
+   "summary": "MCP Server Kubernetes has an Argument Injection in port_forward tool via space-splitting",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:L",
+   "cwe": [
+    "CWE-88"
+   ],
+   "published": "2026-04-14T22:32:15Z",
+   "modified": "2026-04-15T21:34:35.875485Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-39884",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "mcp-server-kubernetes",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.5.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-5474-4w2j-mq4c",
+   "aliases": [
+    "CVE-2026-34451"
+   ],
+   "summary": "Claude SDK for TypeScript: Memory Tool Path Validation Allows Sandbox Escape to Sibling Directories",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+   "cwe": [
+    "CWE-22",
+    "CWE-41"
+   ],
+   "published": "2026-04-01T21:16:49Z",
+   "modified": "2026-05-05T16:01:30.184364Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34451",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/sdk",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0.79.0"
+        },
+        {
+         "fixed": "0.81.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-5cgr-j3jf-jw3v",
+   "aliases": [
+    "CVE-2025-68143",
+    "PYSEC-2026-1621"
+   ],
+   "summary": "mcp-server-git's unrestricted git_init tool allows repository creation at arbitrary filesystem locations",
+   "severity": "MODERATE",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:H/SI:H/SA:H",
+   "cwe": [
+    "CWE-22"
+   ],
+   "published": "2025-12-17T19:49:54Z",
+   "modified": "2026-07-07T17:56:32.114633173Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68143",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-server-git",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2025.9.25"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-5cwg-9f6j-9jvx",
+   "aliases": [
+    "CVE-2026-35603"
+   ],
+   "summary": "Claude Code: Insecure System-Wide Configuration Loading Enables Local Privilege Escalation on Windows",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
+   "cwe": [
+    "CWE-426"
+   ],
+   "published": "2026-04-17T22:19:38Z",
+   "modified": "2026-05-05T16:04:01.752628Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-35603",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.1.75"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-5h2m-4q8j-pqpj",
+   "aliases": [
+    "CVE-2025-69196",
+    "PYSEC-2026-2474"
+   ],
+   "summary": "FastMCP OAuth Proxy token reuse across MCP servers",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:A/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-863"
+   ],
+   "published": "2026-03-16T15:14:55Z",
+   "modified": "2026-07-13T16:43:46.045162193Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-69196",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "fastmcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.14.2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-5h93-6whr-6q8j",
+   "aliases": [
+    "CVE-2026-116685"
+   ],
+   "summary": "Model Context Protocol Python SDK: HTTP client transports followed cross-origin redirects carrying custom headers and bodies",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-200"
+   ],
+   "published": "2026-10-27T21:05:34Z",
+   "modified": "2026-10-27T21:15:03.819223133Z",
+   "url": "https://osv.dev/vulnerability/GHSA-5h93-6whr-6q8j",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0.0"
+        },
+        {
+         "fixed": "2.2.0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.8.0"
+        },
+        {
+         "fixed": "1.30.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-5hhx-v7f6-x7gv",
+   "aliases": [
+    "CVE-2025-65099"
+   ],
+   "summary": "Claude Code vulnerable to command execution prior to startup trust dialog",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-94"
+   ],
+   "published": "2025-11-19T20:33:10Z",
+   "modified": "2025-12-22T16:45:06.468644Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-65099",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.0.39"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-5wf4-jqxh-8gm3",
+   "aliases": [
+    "CVE-2026-77267",
+    "PYSEC-2026-4084"
+   ],
+   "summary": "mcp-atlassian has an incomplete SSRF remediation",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N",
+   "cwe": [
+    "CWE-918"
+   ],
+   "published": "2026-09-22T20:36:17Z",
+   "modified": "2026-10-01T17:56:07.799502598Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77267",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-5wmf-76f4-cg47",
+   "aliases": [
+    "CVE-2026-51995"
+   ],
+   "summary": "mcp-remote OAuth authorization-server metadata allows blind SSRF",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-200"
+   ],
+   "published": "2026-09-24T15:31:34Z",
+   "modified": "2026-12-21T23:00:04.319262303Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-51995",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "mcp-remote",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0.1.32"
+        },
+        {
+         "last_affected": "0.1.38"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-5xjx-9qx6-jcrv",
+   "aliases": [
+    "CVE-2026-88968"
+   ],
+   "summary": "Claude Code: TOCTOU Race in Edit Tool Allows File Writes Outside the Workspace",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-367",
+    "CWE-59"
+   ],
+   "published": "2026-11-09T22:42:03Z",
+   "modified": "2026-11-09T23:00:03.851745985Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-88968",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.1.251"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-5xx3-j724-wmx5",
+   "aliases": [
+    "CVE-2026-10690"
+   ],
+   "summary": "DesktopCommanderMCP is vulnerable to SSRF",
+   "severity": "LOW",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+   "cwe": [
+    "CWE-918"
+   ],
+   "published": "2026-06-03T00:30:27Z",
+   "modified": "2026-07-10T17:41:40.672251Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-10690",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@wonderwhy-er/desktop-commander",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "last_affected": "0.2.37"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6529-c226-h328",
+   "aliases": [
+    "CVE-2026-77261",
+    "PYSEC-2026-4085"
+   ],
+   "summary": "MCP Atlassian: SSRF redirect protection missing for basic-auth and OAuth authentication branches",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:L/A:N",
+   "cwe": [
+    "CWE-918"
+   ],
+   "published": "2026-09-22T20:35:13Z",
+   "modified": "2026-10-01T17:55:40.753846272Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77261",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-66m2-gx93-v996",
+   "aliases": [
+    "CVE-2025-59829"
+   ],
+   "summary": "Claude Code permission deny bypass through symlink",
+   "severity": "LOW",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-61"
+   ],
+   "published": "2025-10-03T14:17:58Z",
+   "modified": "2025-10-13T15:10:14Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-59829",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.0.120"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-66q4-vfjg-2qhh",
+   "aliases": [
+    "CVE-2026-25722"
+   ],
+   "summary": "Claude Code Vulnerable to Command Injection via Directory Change Bypasses Write Protection",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-20",
+    "CWE-78"
+   ],
+   "published": "2026-02-06T19:02:41Z",
+   "modified": "2026-02-06T19:56:44.198671Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-25722",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.0.57"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6cr4-ccf3-x7h4",
+   "aliases": [
+    "CVE-2026-77259",
+    "PYSEC-2026-4086"
+   ],
+   "summary": "MCP Atlassian: Arbitrary file read via confluence_upload_attachment allows exfiltration of server credentials",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-22",
+    "CWE-552"
+   ],
+   "published": "2026-09-22T20:35:16Z",
+   "modified": "2026-10-01T17:56:01.738877372Z",
+   "url": "https://osv.dev/vulnerability/GHSA-6cr4-ccf3-x7h4",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6fg3-hvw7-2fwq",
+   "aliases": [
+    "CVE-2025-9611",
+    "GHSA-8rgw-6xp9-2fg3"
+   ],
+   "summary": "Microsoft Playwright MCP Server vulnerable to DNS Rebinding Attack; Allows Attackers Access to All Server Tools",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:H/SC:L/SI:L/SA:L",
+   "cwe": [
+    "CWE-749"
+   ],
+   "published": "2026-01-07T12:31:25Z",
+   "modified": "2026-02-03T03:16:20.816333Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-9611",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@playwright/mcp",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.0.40"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6mx4-4h42-r8vh",
+   "aliases": [
+    "CVE-2026-47250"
+   ],
+   "summary": "MCP Server Kubernetes: kubectl-generic flag injection enables Kubernetes bearer token exfiltration",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-88"
+   ],
+   "published": "2026-06-05T15:40:00Z",
+   "modified": "2026-06-12T19:30:08.332930648Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-47250",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "mcp-server-kubernetes",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.7.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6prh-2h8m-c8cw",
+   "aliases": [
+    "CVE-2026-111769"
+   ],
+   "summary": "MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N",
+   "cwe": [
+    "CWE-200"
+   ],
+   "published": "2026-10-20T18:26:30Z",
+   "modified": "2026-10-20T18:45:09.465104395Z",
+   "url": "https://osv.dev/vulnerability/GHSA-6prh-2h8m-c8cw",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@modelcontextprotocol/sdk",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.32.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6qxp-vccf-f47h",
+   "aliases": [
+    "CVE-2026-104850"
+   ],
+   "summary": "MCP TypeScript SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-345",
+    "CWE-522"
+   ],
+   "published": "2026-10-06T15:35:44Z",
+   "modified": "2026-10-06T15:46:47.143033168Z",
+   "url": "https://osv.dev/vulnerability/GHSA-6qxp-vccf-f47h",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@modelcontextprotocol/sdk",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "1.12.0"
+        },
+        {
+         "fixed": "1.31.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6vmq-24h2-pj7j",
+   "aliases": [
+    "CVE-2026-77271",
+    "PYSEC-2026-4087"
+   ],
+   "summary": "MCP Atlassian: Incomplete path traversal fix allows intra-CWD module overwrite and RCE (bypass of GHSA-xjgw-4wvw-rgm4)",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N",
+   "cwe": [
+    "CWE-22",
+    "CWE-94"
+   ],
+   "published": "2026-09-22T20:36:20Z",
+   "modified": "2026-10-01T17:56:13.038092975Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77271",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6xpm-ggf7-wc3p",
+   "aliases": [
+    "CVE-2025-6514"
+   ],
+   "summary": "mcp-remote exposed to OS command injection via untrusted MCP server connections",
+   "severity": "CRITICAL",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+   "cwe": [
+    "CWE-78"
+   ],
+   "published": "2025-07-09T15:30:44Z",
+   "modified": "2025-07-09T19:42:17.822019Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-6514",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "mcp-remote",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0.0.5"
+        },
+        {
+         "fixed": "0.1.16"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-7835-87q9-rgvv",
+   "aliases": [
+    "CVE-2026-55607"
+   ],
+   "summary": "Claude Code: Sandbox Escape via Git Worktree Path Confusion Allows Unsandboxed Code Execution",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-22",
+    "CWE-59",
+    "CWE-78"
+   ],
+   "published": "2026-07-24T16:54:09Z",
+   "modified": "2026-07-24T17:01:27.902956104Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55607",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "2.1.38"
+        },
+        {
+         "fixed": "2.1.163"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-7f8r-222p-6f5g",
+   "aliases": [
+    "CVE-2025-49596"
+   ],
+   "summary": "MCP Inspector proxy server lacks authentication between the Inspector client and proxy",
+   "severity": "CRITICAL",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
+   "cwe": [
+    "CWE-306"
+   ],
+   "published": "2025-06-13T22:15:26Z",
+   "modified": "2025-07-09T20:18:37Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-49596",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@modelcontextprotocol/inspector",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.14.1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-7mv8-j34q-vp7q",
+   "aliases": [
+    "CVE-2025-64755"
+   ],
+   "summary": "@anthropic-ai/claude-code has Sed Command Validation Bypass that Allows Arbitrary File Writes",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-78"
+   ],
+   "published": "2025-11-20T21:28:08Z",
+   "modified": "2025-11-21T15:32:13Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-64755",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.0.31"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-7r34-79r5-rcc9",
+   "aliases": [
+    "CVE-2026-27826",
+    "PYSEC-2026-2621"
+   ],
+   "summary": "MCP Atlassian has SSRF via unvalidated X-Atlassian-Jira-Url / X-Atlassian-Confluence-Url headers",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:L/A:N",
+   "cwe": [
+    "CWE-918"
+   ],
+   "published": "2026-03-10T18:48:46Z",
+   "modified": "2026-07-13T16:43:48.991534647Z",
+   "url": "https://osv.dev/vulnerability/GHSA-7r34-79r5-rcc9",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.17.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-7w7m-v5vp-w699",
+   "aliases": [
+    "CVE-2026-10175",
+    "PYSEC-2026-2335"
+   ],
+   "summary": "Aider is vulnerable to Code Injection via editor_coder.run function",
+   "severity": "LOW",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+   "cwe": [
+    "CWE-74"
+   ],
+   "published": "2026-05-31T09:31:00Z",
+   "modified": "2026-07-13T16:43:33.775178456Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-10175",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "aider-chat",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "last_affected": "0.86.2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-7xgj-8392-5q4r",
+   "aliases": [],
+   "summary": "FastMCP: Post-transform component authorization is skipped on direct calls",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N",
+   "cwe": [
+    "CWE-862"
+   ],
+   "published": "2026-10-23T21:32:06Z",
+   "modified": "2026-10-23T21:45:04.921838145Z",
+   "url": "https://osv.dev/vulnerability/GHSA-7xgj-8392-5q4r",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "fastmcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "3.0.0"
+        },
+        {
+         "fixed": "3.4.10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ecosystem": "PyPI",
+     "name": "fastmcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "4.0.0"
+        },
+        {
+         "fixed": "4.1.2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-84m7-p3x7-pcfv",
+   "aliases": [
+    "CVE-2026-59951"
+   ],
+   "summary": "MCP Python SDK: Unbounded Session Accumulation in StreamableHTTP Transport Enables Resource Exhaustion",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+   "cwe": [
+    "CWE-400",
+    "CWE-770",
+    "CWE-772"
+   ],
+   "published": "2026-10-15T20:13:13Z",
+   "modified": "2026-10-15T20:30:08.565001293Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59951",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.8.0"
+        },
+        {
+         "fixed": "1.30.0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0.0"
+        },
+        {
+         "fixed": "2.2.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-8qf9-62x2-82pp",
+   "aliases": [
+    "CVE-2026-53766"
+   ],
+   "summary": "chrome-devtools-mcp: validatePath() does not canonicalize symlinks before enforcing roots",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:L",
+   "cwe": [
+    "CWE-22",
+    "CWE-59"
+   ],
+   "published": "2026-08-17T21:56:12Z",
+   "modified": "2026-08-17T22:00:07.057625756Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53766",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "chrome-devtools-mcp",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0.24.0"
+        },
+        {
+         "fixed": "1.1.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-8r9q-7v3j-jr4g",
+   "aliases": [
+    "CVE-2026-0621"
+   ],
+   "summary": "Anthropic's MCP TypeScript SDK has a ReDoS vulnerability",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-1333"
+   ],
+   "published": "2026-01-05T21:30:33Z",
+   "modified": "2026-09-10T03:50:59.009997048Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0621",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@modelcontextprotocol/sdk",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "1.3.0"
+        },
+        {
+         "fixed": "1.25.2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-93xw-j965-9mx3",
+   "aliases": [
+    "CVE-2026-77258",
+    "PYSEC-2026-4088"
+   ],
+   "summary": "MCP Atlassian: Arbitrary file read/exfiltration via upload_attachment missing validate_safe_path()",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-22"
+   ],
+   "published": "2026-09-22T20:36:37Z",
+   "modified": "2026-10-01T17:55:42.597738626Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77258",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-9f65-56v6-gxw7",
+   "aliases": [
+    "CVE-2025-52882"
+   ],
+   "summary": "Claude Code Improper Authorization via websocket connections from arbitrary origins",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N",
+   "cwe": [
+    "CWE-1385",
+    "CWE-285"
+   ],
+   "published": "2025-06-23T21:22:22Z",
+   "modified": "2025-06-27T23:29:44.115529Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-52882",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0.2.116"
+        },
+        {
+         "fixed": "1.0.24"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-9h52-p55h-vw2f",
+   "aliases": [
+    "CVE-2025-66416",
+    "PYSEC-2026-1617"
+   ],
+   "summary": "Model Context Protocol (MCP) Python SDK does not enable DNS rebinding protection by default",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-1188",
+    "CWE-350"
+   ],
+   "published": "2025-12-02T16:52:08Z",
+   "modified": "2026-09-10T03:50:31.741008234Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66416",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.23.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-9xwc-hfwc-8w59",
+   "aliases": [
+    "CVE-2025-68144",
+    "PYSEC-2026-1622"
+   ],
+   "summary": " mcp-server-git argument injection in git_diff and git_checkout functions allows overwriting local files",
+   "severity": "MODERATE",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:N/SI:H/SA:L",
+   "cwe": [
+    "CWE-88"
+   ],
+   "published": "2025-12-17T22:50:29Z",
+   "modified": "2026-07-07T17:56:33.750487025Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68144",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-server-git",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2025.12.18"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-c2jp-c369-7pvx",
+   "aliases": [],
+   "summary": "FastMCP Auth Integration Allows for Confused Deputy Account Takeover",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-287"
+   ],
+   "published": "2025-10-29T15:38:07Z",
+   "modified": "2026-02-03T03:11:14.390341Z",
+   "url": "https://osv.dev/vulnerability/GHSA-c2jp-c369-7pvx",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "fastmcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.13.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-cc5h-2pwp-pvcc",
+   "aliases": [
+    "CVE-2026-77248",
+    "PYSEC-2026-4089"
+   ],
+   "summary": "MCP Atlassian: Unauthenticated arbitrary local file read via upload_attachment file_path, chained with missing auth on streamable-http transport",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-22"
+   ],
+   "published": "2026-09-22T20:34:43Z",
+   "modified": "2026-10-01T17:56:13.146670892Z",
+   "url": "https://osv.dev/vulnerability/GHSA-cc5h-2pwp-pvcc",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-cr22-wjx7-2w6m",
+   "aliases": [
+    "CVE-2026-46519"
+   ],
+   "summary": "MCP Server Kubernetes: Tool Access Control Bypass via Presentation-Layer Filtering Without Execution-Layer Enforcement",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "cwe": [
+    "CWE-863"
+   ],
+   "published": "2026-05-21T20:33:46Z",
+   "modified": "2026-06-12T19:30:11.497746088Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-46519",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "mcp-server-kubernetes",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.6.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-f26r-j276-ggg4",
+   "aliases": [
+    "CVE-2026-77270",
+    "PYSEC-2026-4090"
+   ],
+   "summary": "MCP Atlassian: Arbitrary File Read via Upload Attachment Tools",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-22"
+   ],
+   "published": "2026-09-22T20:35:11Z",
+   "modified": "2026-10-01T17:55:52.611132577Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77270",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-f4p7-qx46-wc5j",
+   "aliases": [
+    "CVE-2026-77260",
+    "PYSEC-2026-4091"
+   ],
+   "summary": "MCP Atlassian: Arbitrary local file READ via unconstrained file_path in upload_attachment (Confluence + Jira)",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N",
+   "cwe": [
+    "CWE-22"
+   ],
+   "published": "2026-09-22T20:35:00Z",
+   "modified": "2026-10-01T17:56:19.547773391Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77260",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-f6pj-qv47-g96w",
+   "aliases": [
+    "CVE-2026-77247",
+    "PYSEC-2026-4092"
+   ],
+   "summary": "MCP Atlassian: Arbitrary server-local file upload to Jira/Confluence attachments via unrestricted file_path parameters",
+   "severity": "HIGH",
+   "cwe": [
+    "CWE-73"
+   ],
+   "published": "2026-09-22T20:36:29Z",
+   "modified": "2026-10-01T17:56:08.340607095Z",
+   "url": "https://osv.dev/vulnerability/GHSA-f6pj-qv47-g96w",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-f897-62hf-6gxq",
+   "aliases": [],
+   "summary": "MCP TypeScript SDK: HTTP server transports and handlers did not limit request body size or JSON-RPC batch length",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+   "cwe": [
+    "CWE-770"
+   ],
+   "published": "2026-10-27T19:02:00Z",
+   "modified": "2026-10-27T19:15:22.388698300Z",
+   "url": "https://osv.dev/vulnerability/GHSA-f897-62hf-6gxq",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@modelcontextprotocol/sdk",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "1.10.0"
+        },
+        {
+         "fixed": "1.30.1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-ff64-7w26-62rf",
+   "aliases": [
+    "CVE-2026-25725"
+   ],
+   "summary": "Claude Code has Sandbox Escape via Persistent Configuration Injection in settings.json",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-501",
+    "CWE-668"
+   ],
+   "published": "2026-02-06T19:14:33Z",
+   "modified": "2026-02-06T22:11:17.245533Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-25725",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.1.2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-fg94-h982-f3mm",
+   "aliases": [
+    "CVE-2026-54316"
+   ],
+   "summary": "Claude Code: Out-of-Band Data Exfiltration via Pre-Approved HuggingFace Domain in WebFetch",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+   "cwe": [
+    "CWE-183",
+    "CWE-200",
+    "CWE-515"
+   ],
+   "published": "2026-06-17T18:06:06Z",
+   "modified": "2026-07-20T21:15:27.462388438Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-54316",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0.2.54"
+        },
+        {
+         "fixed": "2.1.163"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-g2r2-3j32-j27x",
+   "aliases": [
+    "CVE-2026-77272",
+    "PYSEC-2026-4093"
+   ],
+   "summary": "MCP Atlassian: Reflected XSS in OAuth Setup Callback Handler",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+   "cwe": [
+    "CWE-79"
+   ],
+   "published": "2026-09-22T20:35:25Z",
+   "modified": "2026-10-01T17:56:06.097977063Z",
+   "url": "https://osv.dev/vulnerability/GHSA-g2r2-3j32-j27x",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-g5r6-gv6m-f5jv",
+   "aliases": [
+    "CVE-2026-73498",
+    "PYSEC-2026-3683"
+   ],
+   "summary": "mcp-atlassian: Arbitrary file read via missing path validation in confluence_upload_attachment",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-22"
+   ],
+   "published": "2026-07-10T19:34:37Z",
+   "modified": "2026-09-10T03:50:52.098718372Z",
+   "url": "https://osv.dev/vulnerability/GHSA-g5r6-gv6m-f5jv",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-g5xv-mhgm-v5f6",
+   "aliases": [
+    "CVE-2026-77250",
+    "PYSEC-2026-4094"
+   ],
+   "summary": "MCP Atlassian: OAuth fallback token storage writes plaintext access and refresh tokens with group-readable permissions",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
+   "cwe": [
+    "CWE-312"
+   ],
+   "published": "2026-09-22T20:36:34Z",
+   "modified": "2026-10-01T17:56:14.889051764Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77250",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-g9hg-qhmf-q45m",
+   "aliases": [
+    "CVE-2025-58444"
+   ],
+   "summary": "MCP Inspector is Vulnerable to Potential Command Execution via XSS When Connecting to an Untrusted MCP Server",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-79",
+    "CWE-84",
+    "CWE-94"
+   ],
+   "published": "2025-09-08T21:14:23Z",
+   "modified": "2025-09-26T17:07:01Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-58444",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@modelcontextprotocol/inspector",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.16.6"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-gjv4-ghm7-q58q",
+   "aliases": [
+    "CVE-2025-53355"
+   ],
+   "summary": "MCP Server Kubernetes vulnerable to command injection in several tools",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+   "cwe": [
+    "CWE-77"
+   ],
+   "published": "2025-07-08T20:47:53Z",
+   "modified": "2026-02-04T02:27:48.731936Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-53355",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "mcp-server-kubernetes",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.5.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-gxw4-4fc5-9gr5",
+   "aliases": [
+    "CVE-2025-15061",
+    "CVE-2025-53967"
+   ],
+   "summary": "figma-developer-mcp vulnerable to command injection in get_figma_data tool",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+   "cwe": [
+    "CWE-77"
+   ],
+   "published": "2025-09-30T17:01:42Z",
+   "modified": "2026-10-08T02:56:07.754160239Z",
+   "url": "https://osv.dev/vulnerability/GHSA-gxw4-4fc5-9gr5",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "figma-developer-mcp",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.6.3"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-h7wj-5v37-59r2",
+   "aliases": [
+    "CVE-2026-77269",
+    "PYSEC-2026-4095"
+   ],
+   "summary": "MCP Atlassian: Path traversal in upload_attachment allows arbitrary file read (incomplete fix for CVE-2026-27825)",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-22"
+   ],
+   "published": "2026-09-22T20:35:03Z",
+   "modified": "2026-10-01T17:55:48.897968190Z",
+   "url": "https://osv.dev/vulnerability/GHSA-h7wj-5v37-59r2",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-hc55-p739-j48w",
+   "aliases": [
+    "CVE-2025-53110"
+   ],
+   "summary": "@modelcontextprotocol/server-filesystem vulnerability allows for path validation bypass via colliding path prefix",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:H/SC:H/SI:H/SA:H",
+   "cwe": [
+    "CWE-22"
+   ],
+   "published": "2025-07-01T20:14:00Z",
+   "modified": "2025-07-02T18:57:22Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-53110",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@modelcontextprotocol/server-filesystem",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "last_affected": "0.6.2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ecosystem": "npm",
+     "name": "@modelcontextprotocol/server-filesystem",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "2025.1.14"
+        },
+        {
+         "fixed": "2025.7.1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-hchg-qm84-cj9p",
+   "aliases": [
+    "CVE-2026-10177",
+    "PYSEC-2026-2336"
+   ],
+   "summary": "Aider has an SSRF vulnerability through its AWS EC2 Metadata Endpoint",
+   "severity": "LOW",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+   "cwe": [
+    "CWE-918"
+   ],
+   "published": "2026-05-31T12:30:25Z",
+   "modified": "2026-07-13T16:43:45.371322175Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-10177",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "aider-chat",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "last_affected": "0.86.2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-hgcf-4mq8-5266",
+   "aliases": [
+    "CVE-2026-77274",
+    "PYSEC-2026-4096"
+   ],
+   "summary": "MCP Atlassian: SSRF Protection Bypass",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-918"
+   ],
+   "published": "2026-09-22T20:36:22Z",
+   "modified": "2026-10-01T17:56:06.256210312Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77274",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-hhfx-wfvq-7g9c",
+   "aliases": [
+    "CVE-2026-26118",
+    "PYSEC-2026-2669"
+   ],
+   "summary": "Azure MCP Server has Server-Side Request Forgery issue that allows authorized attacker to elevate privileges over a network",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "cwe": [
+    "CWE-918"
+   ],
+   "published": "2026-03-10T18:31:21Z",
+   "modified": "2026-09-10T03:50:39.818542295Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-26118",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@azure/mcp",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "2.0.0-beta.1"
+        },
+        {
+         "fixed": "2.0.0-beta.17"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ecosystem": "npm",
+     "name": "@azure/mcp",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "1.0.0"
+        },
+        {
+         "fixed": "1.0.2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-hvrp-rf83-w775",
+   "aliases": [
+    "CVE-2026-52870",
+    "PYSEC-2026-3481"
+   ],
+   "summary": "MCP Python SDK: Experimental task handlers allow any client to access and cancel other clients' tasks",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:L",
+   "cwe": [
+    "CWE-862"
+   ],
+   "published": "2026-07-16T19:56:12Z",
+   "modified": "2026-09-10T03:51:11.568526826Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52870",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.23.0"
+        },
+        {
+         "fixed": "1.27.2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-j22h-9j4x-23w5",
+   "aliases": [
+    "CVE-2025-68145",
+    "PYSEC-2026-1623"
+   ],
+   "summary": "mcp-server-git has missing path validation when using --repository flag",
+   "severity": "MODERATE",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:H/SI:H/SA:N",
+   "cwe": [
+    "CWE-22"
+   ],
+   "published": "2025-12-17T22:50:38Z",
+   "modified": "2026-07-07T17:57:22.550538418Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68145",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-server-git",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2025.12.18"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-j4h9-wv2m-wrf7",
+   "aliases": [
+    "CVE-2025-59041"
+   ],
+   "summary": "Claude Code vulnerable to arbitrary code execution caused by maliciously configured git email ",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-78",
+    "CWE-94"
+   ],
+   "published": "2025-09-10T20:29:04Z",
+   "modified": "2025-09-25T23:42:37Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-59041",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.0.105"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-j975-95f5-7wqh",
+   "aliases": [
+    "CVE-2025-53365",
+    "PYSEC-2026-1618"
+   ],
+   "summary": "MCP Python SDK has Unhandled Exception in Streamable HTTP Transport, Leading to Denial of Service",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-248"
+   ],
+   "published": "2025-07-04T22:06:31Z",
+   "modified": "2026-07-16T18:45:48.211743797Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-53365",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.10.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-jh7p-qr78-84p7",
+   "aliases": [
+    "CVE-2026-21852"
+   ],
+   "summary": "Claude Code Leaks Data via Malicious Environment Configuration Before Trust Confirmation",
+   "severity": "MODERATE",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-522"
+   ],
+   "published": "2026-01-21T01:00:31Z",
+   "modified": "2026-02-03T03:11:19.470547Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21852",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.0.65"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-jpw9-pfvf-9f58",
+   "aliases": [
+    "CVE-2026-52869",
+    "PYSEC-2026-3482"
+   ],
+   "summary": "MCP Python SDK: HTTP transports serve session requests without verifying the authenticated principal",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:L",
+   "cwe": [
+    "CWE-639"
+   ],
+   "published": "2026-07-16T19:58:53Z",
+   "modified": "2026-09-10T03:50:52.526763662Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52869",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.27.2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-m8x7-r2rg-vh5g",
+   "aliases": [
+    "CVE-2025-64340",
+    "PYSEC-2026-2475"
+   ],
+   "summary": "FastMCP has a Command Injection vulnerability - Gemini CLI",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:H",
+   "cwe": [
+    "CWE-78"
+   ],
+   "published": "2026-03-31T22:24:15Z",
+   "modified": "2026-09-10T03:51:00.538174997Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-64340",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "fastmcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.2.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-mfv2-4wvm-9pgp",
+   "aliases": [
+    "CVE-2026-77266",
+    "PYSEC-2026-4097"
+   ],
+   "summary": "MCP Atlassian: Path traversal in upload_attachment allows arbitrary file read and exfiltration via MCP tool call",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-22"
+   ],
+   "published": "2026-09-22T20:35:06Z",
+   "modified": "2026-10-01T17:55:39.363163041Z",
+   "url": "https://osv.dev/vulnerability/GHSA-mfv2-4wvm-9pgp",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-mhg7-666j-cqg4",
+   "aliases": [
+    "CVE-2026-25723"
+   ],
+   "summary": "Claude Code Vulnerable to Command Injection via Piped sed Command Bypasses File Write Restrictions",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-20",
+    "CWE-78"
+   ],
+   "published": "2026-02-06T19:04:51Z",
+   "modified": "2026-02-06T20:11:41.330395Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-25723",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.0.55"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-mmgp-wc2j-qcv7",
+   "aliases": [
+    "CVE-2026-33068"
+   ],
+   "summary": "Claude Code has a Workspace Trust Dialog Bypass via Repo-Controlled Settings File",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-807"
+   ],
+   "published": "2026-03-19T12:42:09Z",
+   "modified": "2026-03-20T21:33:50.318924Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33068",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.1.53"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-mrq8-fv7v-hhjg",
+   "aliases": [
+    "CVE-2026-77257",
+    "PYSEC-2026-4098"
+   ],
+   "summary": "MCP Atlassian: HTTP upload tools accept arbitrary server-local file paths",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N",
+   "cwe": [
+    "CWE-22"
+   ],
+   "published": "2026-09-22T20:34:58Z",
+   "modified": "2026-10-01T17:55:51.203857191Z",
+   "url": "https://osv.dev/vulnerability/GHSA-mrq8-fv7v-hhjg",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-mxxr-jv3v-6pgc",
+   "aliases": [
+    "CVE-2025-62800",
+    "PYSEC-2026-1364"
+   ],
+   "summary": "FastMCP vulnerable to reflected XSS in client's callback page",
+   "severity": "MODERATE",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N",
+   "cwe": [
+    "CWE-79"
+   ],
+   "published": "2025-10-29T15:38:29Z",
+   "modified": "2026-07-07T17:56:05.411756133Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-62800",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "fastmcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.13.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-p6hp-93wp-fh6p",
+   "aliases": [
+    "CVE-2026-77262",
+    "PYSEC-2026-4099"
+   ],
+   "summary": "MCP Atlassian: Path Traversal / Arbitrary File Read in confluence_upload_attachment MCP tool (incomplete fix of GHSA-xjgw-4wvw-rgm4)",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-22"
+   ],
+   "published": "2026-09-22T20:35:21Z",
+   "modified": "2026-10-01T17:55:57.289330996Z",
+   "url": "https://osv.dev/vulnerability/GHSA-p6hp-93wp-fh6p",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-p7fg-763f-g4gf",
+   "aliases": [
+    "CVE-2026-41686"
+   ],
+   "summary": "Claude SDK for TypeScript has Insecure Default File Permissions in Local Filesystem Memory Tool",
+   "severity": "MODERATE",
+   "cvss": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-732"
+   ],
+   "published": "2026-04-29T22:28:12Z",
+   "modified": "2026-05-08T01:51:09.165218Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41686",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/sdk",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0.79.0"
+        },
+        {
+         "fixed": "0.91.1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-ph6w-f82w-28w6",
+   "aliases": [],
+   "summary": "Claude Code Vulnerable to Arbitrary Code Execution Due to Insufficient Startup Warning",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-94"
+   ],
+   "published": "2025-09-03T18:06:31Z",
+   "modified": "2025-09-03T18:06:59Z",
+   "url": "https://osv.dev/vulnerability/GHSA-ph6w-f82w-28w6",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.0.87"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-pmw4-pwvc-3hx2",
+   "aliases": [
+    "CVE-2025-54794"
+   ],
+   "summary": "Claude Code Research Preview has a Path Restriction Bypass which could allow unauthorized file access",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-22"
+   ],
+   "published": "2025-08-04T15:15:52Z",
+   "modified": "2025-08-05T17:10:27Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54794",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.2.111"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-pq7j-f95f-qfcv",
+   "aliases": [
+    "CVE-2026-86063"
+   ],
+   "summary": "Claude Code: Plugin Hash Pin Bypass Allows Bypass of Hash Pinning",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-494",
+    "CWE-829"
+   ],
+   "published": "2026-10-15T20:22:07Z",
+   "modified": "2026-10-15T20:30:08.558907946Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86063",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.1.179"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-q5hj-mxqh-vv77",
+   "aliases": [
+    "CVE-2026-40068"
+   ],
+   "summary": "Claude Code: Trust Dialog Bypass via Git Worktree Spoofing Allows Arbitrary Code Execution",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-20",
+    "CWE-77"
+   ],
+   "published": "2026-04-24T16:34:03Z",
+   "modified": "2026-05-08T15:50:36.976042Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-40068",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "2.1.63"
+        },
+        {
+         "fixed": "2.1.84"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-q66q-fx2p-7w4m",
+   "aliases": [
+    "CVE-2025-53109"
+   ],
+   "summary": "@modelcontextprotocol/server-filesystem allows for path validation bypass via prefix matching and symlink handling",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:H/SC:H/SI:H/SA:H",
+   "cwe": [
+    "CWE-59"
+   ],
+   "published": "2025-07-01T20:13:56Z",
+   "modified": "2025-07-02T18:56:39Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-53109",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@modelcontextprotocol/server-filesystem",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "last_affected": "0.6.2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ecosystem": "npm",
+     "name": "@modelcontextprotocol/server-filesystem",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "2025.1.14"
+        },
+        {
+         "fixed": "2025.7.1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-q728-gf8j-w49r",
+   "aliases": [
+    "CVE-2026-24053"
+   ],
+   "summary": "Claude Code has a Path Restriction Bypass via ZSH Clobber which Allows Arbitrary File Writes",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-22",
+    "CWE-78"
+   ],
+   "published": "2026-02-03T19:32:01Z",
+   "modified": "2026-02-04T22:42:25.762Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24053",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.0.74"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-qgqw-h4xq-7w8w",
+   "aliases": [
+    "CVE-2026-24887"
+   ],
+   "summary": "Claude Code has a Command Injection in find Command Bypasses User Approval Prompt",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-78",
+    "CWE-94"
+   ],
+   "published": "2026-02-03T19:33:32Z",
+   "modified": "2026-02-03T22:34:25.261494Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24887",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.0.72"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-qx49-fqc8-xw99",
+   "aliases": [
+    "CVE-2026-115563"
+   ],
+   "summary": "Model Context Protocol Python SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-345",
+    "CWE-522"
+   ],
+   "published": "2026-11-19T22:45:40Z",
+   "modified": "2026-11-19T23:00:36.665030140Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115563",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0.0a1"
+        },
+        {
+         "fixed": "2.2.0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.9.1"
+        },
+        {
+         "fixed": "1.30.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-qxfv-fcpc-w36x",
+   "aliases": [
+    "CVE-2025-58764"
+   ],
+   "summary": "Claude Code rg vulnerability does not protect against approval prompt bypass",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-94"
+   ],
+   "published": "2025-09-10T17:10:42Z",
+   "modified": "2025-09-10T21:14:12Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-58764",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.0.105"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-r87g-78mx-3wg4",
+   "aliases": [
+    "CVE-2026-10691"
+   ],
+   "summary": "DesktopCommanderMCP is vulnerable to Uncontrolled Resource Consumption",
+   "severity": "LOW",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+   "cwe": [
+    "CWE-400"
+   ],
+   "published": "2026-06-03T00:30:27Z",
+   "modified": "2026-07-10T17:41:40.763012Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-10691",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@wonderwhy-er/desktop-commander",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.2.39"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-rcfx-77hg-w2wv",
+   "aliases": [],
+   "summary": "FastMCP updated to MCP 1.23+ due to CVE-2025-66416",
+   "severity": "HIGH",
+   "cwe": [],
+   "published": "2025-12-26T23:20:50Z",
+   "modified": "2025-12-26T23:27:27.257304Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66416",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "fastmcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.14.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-rj5c-58rq-j5g5",
+   "aliases": [
+    "CVE-2025-62801",
+    "PYSEC-2026-1365"
+   ],
+   "summary": "FastMCP vulnerable to windows command injection in FastMCP Cursor installer via server_name",
+   "severity": "MODERATE",
+   "cvss": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-78"
+   ],
+   "published": "2025-10-29T15:39:03Z",
+   "modified": "2026-07-07T17:56:56.677841650Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-62801",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "fastmcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.13.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-rvq5-wwqv-78pq",
+   "aliases": [
+    "CVE-2026-111771"
+   ],
+   "summary": "MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another service",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N",
+   "cwe": [
+    "CWE-863"
+   ],
+   "published": "2026-10-20T19:43:36Z",
+   "modified": "2026-10-20T20:00:04.595309934Z",
+   "url": "https://osv.dev/vulnerability/GHSA-rvq5-wwqv-78pq",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@modelcontextprotocol/sdk",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "1.6.0"
+        },
+        {
+         "fixed": "1.32.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-rwrf-2pqf-9j8j",
+   "aliases": [
+    "CVE-2026-116686"
+   ],
+   "summary": "Model Context Protocol Python SDK: Client fetched server-chosen $ref URLs while validating tool results against output schemas",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+   "cwe": [
+    "CWE-918"
+   ],
+   "published": "2026-10-27T21:05:29Z",
+   "modified": "2026-10-27T21:15:03.830660129Z",
+   "url": "https://osv.dev/vulnerability/GHSA-rwrf-2pqf-9j8j",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0.0"
+        },
+        {
+         "fixed": "2.2.0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.10.0"
+        },
+        {
+         "fixed": "1.30.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-rww4-4w9c-7733",
+   "aliases": [
+    "CVE-2026-27124",
+    "PYSEC-2026-2476"
+   ],
+   "summary": "FastMCP: Missing Consent Verification in OAuth Proxy Callback Facilitates Confused Deputy Vulnerabilities",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-441"
+   ],
+   "published": "2026-03-31T22:32:28Z",
+   "modified": "2026-09-10T03:50:40.968939735Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-27124",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "fastmcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.2.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-v9m3-wfh8-5646",
+   "aliases": [
+    "CVE-2026-77249",
+    "PYSEC-2026-4100"
+   ],
+   "summary": "MCP Atlassian:  Incomplete fix for GHSA-7r34-79r5-rcc9: redirect-based SSRF via unhooked requests session in Jira user-permission lookup",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+   "cwe": [
+    "CWE-918"
+   ],
+   "published": "2026-09-22T20:36:31Z",
+   "modified": "2026-10-01T17:55:44.668204651Z",
+   "url": "https://osv.dev/vulnerability/GHSA-v9m3-wfh8-5646",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vc25-24vv-fxxm",
+   "aliases": [
+    "CVE-2026-77253",
+    "PYSEC-2026-4101"
+   ],
+   "summary": "MCP Atlassian: Jira and Confluence attachment upload tools can read arbitrary server-local files",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
+   "cwe": [
+    "CWE-22"
+   ],
+   "published": "2026-09-22T20:34:50Z",
+   "modified": "2026-10-01T17:55:53.636325142Z",
+   "url": "https://osv.dev/vulnerability/GHSA-vc25-24vv-fxxm",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vhw5-3g5m-8ggf",
+   "aliases": [
+    "CVE-2026-24052"
+   ],
+   "summary": "Claude Code has a Domain Validation Bypass which Allows Automatic Requests to Attacker-Controlled Domains",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-601"
+   ],
+   "published": "2026-02-03T19:15:59Z",
+   "modified": "2026-02-03T22:34:25.409039Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24052",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.0.111"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vj7q-gjh5-988w",
+   "aliases": [
+    "CVE-2026-59950",
+    "PYSEC-2026-3483"
+   ],
+   "summary": "MCP Python SDK: WebSocket server transport does not support Host/Origin validation",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-1385",
+    "CWE-346"
+   ],
+   "published": "2026-07-16T20:14:34Z",
+   "modified": "2026-09-10T03:50:53.083568399Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59950",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.28.1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vjqx-cfc4-9h6v",
+   "aliases": [
+    "CVE-2026-27735",
+    "PYSEC-2026-2630"
+   ],
+   "summary": "mcp-server-git : Path traversal in git_add allows staging files outside repository boundaries",
+   "severity": "MODERATE",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:H/SI:H/SA:N",
+   "cwe": [
+    "CWE-22"
+   ],
+   "published": "2026-02-26T15:16:57Z",
+   "modified": "2026-07-13T16:42:29.302272097Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-27735",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-server-git",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2026.1.14"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vp62-r36r-9xqp",
+   "aliases": [
+    "CVE-2026-39861"
+   ],
+   "summary": "Claude Code: Sandbox Escape via Symlink Following Allows Arbitrary File Write Outside Workspace",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "cwe": [
+    "CWE-22",
+    "CWE-61"
+   ],
+   "published": "2026-04-21T18:51:21Z",
+   "modified": "2026-05-05T16:11:17.173956Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-39861",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.1.64"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vqqp-x5qm-5qp4",
+   "aliases": [],
+   "summary": "FastMCP MCP client wrappers construct M2M OAuth providers without issuer binding — client secret redirectable to attacker-advertised authorization server",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-287",
+    "CWE-522"
+   ],
+   "published": "2026-10-23T21:31:30Z",
+   "modified": "2026-10-23T21:45:04.917049730Z",
+   "url": "https://osv.dev/vulnerability/GHSA-vqqp-x5qm-5qp4",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "fastmcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "4.0.0a1"
+        },
+        {
+         "fixed": "4.1.2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vv7q-7jx5-f767",
+   "aliases": [
+    "CVE-2026-32871",
+    "PYSEC-2026-338"
+   ],
+   "summary": "FastMCP OpenAPI Provider has an SSRF & Path Traversal Vulnerability",
+   "severity": "CRITICAL",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "cwe": [
+    "CWE-918"
+   ],
+   "published": "2026-03-31T22:53:21Z",
+   "modified": "2026-10-27T17:00:03.994753522Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-32871",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "fastmcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.2.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-w48q-cv73-mx4w",
+   "aliases": [
+    "CVE-2025-66414"
+   ],
+   "summary": "Model Context Protocol (MCP) TypeScript SDK does not enable DNS rebinding protection by default",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-1188",
+    "CWE-350"
+   ],
+   "published": "2025-12-02T16:51:57Z",
+   "modified": "2026-09-10T03:49:54.319259730Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66414",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@modelcontextprotocol/sdk",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.24.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-w4fh-qvv9-3v23",
+   "aliases": [
+    "CVE-2026-116684"
+   ],
+   "summary": "Model Context Protocol Python SDK: Server bearer-token authentication accepts tokens issued for a different resource server",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N",
+   "cwe": [
+    "CWE-863"
+   ],
+   "published": "2026-10-27T21:06:59Z",
+   "modified": "2026-10-27T21:15:03.825987077Z",
+   "url": "https://osv.dev/vulnerability/GHSA-w4fh-qvv9-3v23",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0.0"
+        },
+        {
+         "fixed": "2.2.0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.10.0"
+        },
+        {
+         "fixed": "1.30.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-w5fx-fh39-j5rw",
+   "aliases": [
+    "CVE-2025-59532"
+   ],
+   "summary": "Codex has sandbox bypass due to bug in path configuration logic",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-20"
+   ],
+   "published": "2025-09-19T17:14:04Z",
+   "modified": "2025-09-22T21:59:01Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-59532",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@openai/codex",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0.2.0"
+        },
+        {
+         "fixed": "0.39.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-w66g-j6c4-hcfc",
+   "aliases": [
+    "CVE-2026-77251",
+    "PYSEC-2026-4102"
+   ],
+   "summary": "MCP Atlassian: JIRA_PROJECTS_FILTER / CONFLUENCE_SPACES_FILTER allow forbidden-project content exfiltration (one LIVE-proven on Atlassian Cloud)",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N",
+   "cwe": [
+    "CWE-1276",
+    "CWE-184",
+    "CWE-693",
+    "CWE-863"
+   ],
+   "published": "2026-09-22T20:34:47Z",
+   "modified": "2026-10-01T17:56:10.289562022Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77251",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-wm45-qh3g-v83f",
+   "aliases": [
+    "CVE-2026-73496"
+   ],
+   "summary": "mcp-atlassian: Arbitrary server-side file read via attachment upload",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-22",
+    "CWE-73"
+   ],
+   "published": "2026-07-10T19:34:30Z",
+   "modified": "2026-09-18T11:56:01.812172705Z",
+   "url": "https://osv.dev/vulnerability/GHSA-wm45-qh3g-v83f",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-wmg3-h8mf-wgvr",
+   "aliases": [
+    "CVE-2026-61459",
+    "PYSEC-2026-3685"
+   ],
+   "summary": "mcp-server-kubernetes argument injection can expose Kubernetes cluster credentials",
+   "severity": "CRITICAL",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "cwe": [
+    "CWE-88"
+   ],
+   "published": "2026-07-10T21:32:32Z",
+   "modified": "2026-10-28T15:15:05.434117744Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61459",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "mcp-server-kubernetes",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.9.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-wpqr-6v78-jr5g",
+   "aliases": [
+    "CVE-2026-12537"
+   ],
+   "summary": "Gemini CLI: Remote Code Execution via workspace trust and tool allowlisting bypasses",
+   "severity": "CRITICAL",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "cwe": [
+    "CWE-20",
+    "CWE-200",
+    "CWE-77",
+    "CWE-78"
+   ],
+   "published": "2026-04-24T19:30:01Z",
+   "modified": "2026-09-25T03:55:55.786134818Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12537",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@google/gemini-cli",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.39.1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ecosystem": "npm",
+     "name": "@google/gemini-cli",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0.40.0-preview.2"
+        },
+        {
+         "fixed": "0.40.0-preview.3"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-wrhw-j3f9-8vc6",
+   "aliases": [
+    "CVE-2026-77244",
+    "PYSEC-2026-4103"
+   ],
+   "summary": "[mcp-atlassian] Authentication bypass in HTTP transport: AtlassianOpaqueTokenVerifier accepts any non-empty token",
+   "severity": "CRITICAL",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
+   "cwe": [
+    "CWE-287",
+    "CWE-303",
+    "CWE-862"
+   ],
+   "published": "2026-09-22T20:36:26Z",
+   "modified": "2026-10-01T17:55:56.993518686Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77244",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-wv8v-v4c5-v75j",
+   "aliases": [
+    "CVE-2026-77246",
+    "PYSEC-2026-4104"
+   ],
+   "summary": "MCP Atlassian: MCP HTTP Client Server-Local File Exfiltration via Unvalidated Attachment Upload Path",
+   "severity": "HIGH",
+   "cvss": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-200",
+    "CWE-22",
+    "CWE-441"
+   ],
+   "published": "2026-09-22T20:34:45Z",
+   "modified": "2026-10-01T17:56:16.294033846Z",
+   "url": "https://osv.dev/vulnerability/GHSA-wv8v-v4c5-v75j",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-wvxp-jp4w-w8wg",
+   "aliases": [
+    "CVE-2025-66404"
+   ],
+   "summary": "mcp-server-kubernetes has potential security issue in exec_in_pod tool",
+   "severity": "MODERATE",
+   "cvss": "CVSS:3.1/AV:N/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:H",
+   "cwe": [
+    "CWE-77"
+   ],
+   "published": "2025-12-03T20:44:45Z",
+   "modified": "2025-12-05T12:28:11.494576Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66404",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "mcp-server-kubernetes",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.9.8"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-x56v-x2h6-7j34",
+   "aliases": [
+    "CVE-2025-54795"
+   ],
+   "summary": "Claude Code echo command allowed bypass of user approval prompt for command execution",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-78"
+   ],
+   "published": "2025-08-04T15:18:03Z",
+   "modified": "2025-08-05T17:10:38Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54795",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.0.20"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-x5gv-jw7f-j6xj",
+   "aliases": [
+    "CVE-2025-55284"
+   ],
+   "summary": "Claude Code's Permissive Default Allowlist Enables Unauthorized File Read and Network Exfiltration in Claude Code",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-78"
+   ],
+   "published": "2025-08-18T18:46:52Z",
+   "modified": "2025-08-18T20:27:29.564350Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-55284",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.0.4"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-xjgw-4wvw-rgm4",
+   "aliases": [
+    "CVE-2026-27825",
+    "PYSEC-2026-408"
+   ],
+   "summary": "MCP Atlassian has an arbitrary file write leading to arbitrary code execution via unconstrained download_path in confluence_download_attachment",
+   "severity": "CRITICAL",
+   "cvss": "CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+   "cwe": [
+    "CWE-22",
+    "CWE-73"
+   ],
+   "published": "2026-03-10T18:56:07Z",
+   "modified": "2026-06-29T12:26:46.987442384Z",
+   "url": "https://osv.dev/vulnerability/GHSA-xjgw-4wvw-rgm4",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.17.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-xq4m-mc3c-vvg3",
+   "aliases": [
+    "CVE-2025-66032"
+   ],
+   "summary": "Claude Code Command Validation Bypass Allows Arbitrary Code Execution",
+   "severity": "HIGH",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [
+    "CWE-20",
+    "CWE-77"
+   ],
+   "published": "2025-12-03T16:27:19Z",
+   "modified": "2025-12-05T12:27:53.035426Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66032",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@anthropic-ai/claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.0.93"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-xrxf-jgv3-qmrm",
+   "aliases": [
+    "CVE-2025-61260"
+   ],
+   "summary": "OpenAI Codex CLI enables code execution through malicious MCP (Model Context Protocol) configuration files",
+   "severity": "CRITICAL",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "cwe": [
+    "CWE-94"
+   ],
+   "published": "2026-04-14T15:30:34Z",
+   "modified": "2026-04-16T23:11:28.675093Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-61260",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "@openai/codex",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "last_affected": "0.23.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "OSV-MCPS-2025-EB70F912",
+   "aliases": [],
+   "summary": "Claude Code reads .env files by default without user consent",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "cwe": [
+    "CWE-200",
+    "CWE-922"
+   ],
+   "published": "2025-07-16T17:58:51.061751Z",
+   "modified": "2025-07-16T17:58:51.061738Z",
+   "url": "https://docs.anthropic.com/en/docs/claude-code/security",
+   "source": "mcp-vulndb",
+   "affected": [
+    {
+     "ecosystem": "npm",
+     "name": "claude-code",
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-1364",
+   "aliases": [
+    "CVE-2025-62800",
+    "GHSA-mxxr-jv3v-6pgc"
+   ],
+   "summary": "FastMCP vulnerable to reflected XSS in client's callback page",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N",
+   "cwe": [],
+   "published": "2026-07-07T16:03:08.608105Z",
+   "modified": "2026-07-07T17:47:12.914598102Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-62800",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "fastmcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.13.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-1365",
+   "aliases": [
+    "CVE-2025-62801",
+    "GHSA-rj5c-58rq-j5g5"
+   ],
+   "summary": "FastMCP vulnerable to windows command injection in FastMCP Cursor installer via server_name",
+   "cvss": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [],
+   "published": "2026-07-07T16:03:08.659725Z",
+   "modified": "2026-07-07T17:47:12.941242351Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-62801",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "fastmcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.13.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-1616",
+   "aliases": [
+    "CVE-2025-53366",
+    "GHSA-3qhf-m339-9g5v"
+   ],
+   "summary": "MCP Python SDK vulnerability in the FastMCP Server causes validation error, leading to DoS",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [],
+   "published": "2026-07-07T16:02:56.172263Z",
+   "modified": "2026-07-07T17:47:03.420621263Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-53366",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.9.4"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-1617",
+   "aliases": [
+    "CVE-2025-66416",
+    "GHSA-9h52-p55h-vw2f"
+   ],
+   "summary": "Model Context Protocol (MCP) Python SDK does not enable DNS rebinding protection by default",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+   "cwe": [],
+   "published": "2026-07-07T16:03:11.859199Z",
+   "modified": "2026-07-07T17:47:04.409703799Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66416",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.23.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-1618",
+   "aliases": [
+    "CVE-2025-53365",
+    "GHSA-j975-95f5-7wqh"
+   ],
+   "summary": "MCP Python SDK has Unhandled Exception in Streamable HTTP Transport, Leading to Denial of Service",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+   "cwe": [],
+   "published": "2026-07-07T16:02:56.105116Z",
+   "modified": "2026-07-07T17:47:04.395676741Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-53365",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.10.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-1621",
+   "aliases": [
+    "CVE-2025-68143",
+    "GHSA-5cgr-j3jf-jw3v"
+   ],
+   "summary": "mcp-server-git's unrestricted git_init tool allows repository creation at arbitrary filesystem locations",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:H/SI:H/SA:H",
+   "cwe": [],
+   "published": "2026-07-07T16:03:13.168871Z",
+   "modified": "2026-07-07T17:47:03.417893940Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68143",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-server-git",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2025.9.25"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-1622",
+   "aliases": [
+    "CVE-2025-68144",
+    "GHSA-9xwc-hfwc-8w59"
+   ],
+   "summary": " mcp-server-git argument injection in git_diff and git_checkout functions allows overwriting local files",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:N/SI:H/SA:L",
+   "cwe": [],
+   "published": "2026-07-07T16:03:13.214568Z",
+   "modified": "2026-07-07T17:47:03.460233612Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68144",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-server-git",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2025.12.18"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-1623",
+   "aliases": [
+    "CVE-2025-68145",
+    "GHSA-j22h-9j4x-23w5"
+   ],
+   "summary": "mcp-server-git has missing path validation when using --repository flag",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:H/SI:H/SA:N",
+   "cwe": [],
+   "published": "2026-07-07T16:03:13.261637Z",
+   "modified": "2026-07-07T17:47:03.465526759Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68145",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-server-git",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2025.12.18"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-2335",
+   "aliases": [
+    "CVE-2026-10175",
+    "GHSA-7w7m-v5vp-w699"
+   ],
+   "summary": "Aider is vulnerable to Code Injection via editor_coder.run function",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+   "cwe": [],
+   "published": "2026-07-13T15:35:22.548218Z",
+   "modified": "2026-07-13T16:31:27.862221774Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-10175",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "aider-chat",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "last_affected": "0.86.2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-2336",
+   "aliases": [
+    "CVE-2026-10177",
+    "GHSA-hchg-qm84-cj9p"
+   ],
+   "summary": "Aider has an SSRF vulnerability through its AWS EC2 Metadata Endpoint",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+   "cwe": [],
+   "published": "2026-07-13T15:35:22.603521Z",
+   "modified": "2026-07-13T16:31:27.900042682Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-10177",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "aider-chat",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "last_affected": "0.86.2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-2474",
+   "aliases": [
+    "CVE-2025-69196",
+    "GHSA-5h2m-4q8j-pqpj"
+   ],
+   "summary": "FastMCP OAuth Proxy token reuse across MCP servers",
+   "cvss": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:A/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+   "cwe": [],
+   "published": "2026-07-13T14:36:42.841072Z",
+   "modified": "2026-07-13T16:31:55.163878658Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-69196",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "fastmcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.14.2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-2475",
+   "aliases": [
+    "CVE-2025-64340",
+    "GHSA-m8x7-r2rg-vh5g"
+   ],
+   "summary": "FastMCP has a Command Injection vulnerability - Gemini CLI",
+   "cvss": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:H",
+   "cwe": [],
+   "published": "2026-07-13T14:36:46.084219Z",
+   "modified": "2026-07-13T16:31:55.161769253Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-64340",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "fastmcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.2.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-2476",
+   "aliases": [
+    "CVE-2026-27124",
+    "GHSA-rww4-4w9c-7733"
+   ],
+   "summary": "FastMCP: Missing Consent Verification in OAuth Proxy Callback Facilitates Confused Deputy Vulnerabilities",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+   "cwe": [],
+   "published": "2026-07-13T14:36:46.223793Z",
+   "modified": "2026-07-13T16:31:55.205498605Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-27124",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "fastmcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.2.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-2621",
+   "aliases": [
+    "CVE-2026-27826",
+    "GHSA-7r34-79r5-rcc9"
+   ],
+   "summary": "MCP Atlassian has SSRF via unvalidated X-Atlassian-Jira-Url / X-Atlassian-Confluence-Url headers",
+   "cvss": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:L/A:N",
+   "cwe": [],
+   "published": "2026-07-13T14:36:41.942079Z",
+   "modified": "2026-07-13T16:32:12.528827078Z",
+   "url": "https://github.com/advisories/GHSA-7r34-79r5-rcc9",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.17.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-2630",
+   "aliases": [
+    "CVE-2026-27735",
+    "GHSA-vjqx-cfc4-9h6v"
+   ],
+   "summary": "mcp-server-git : Path traversal in git_add allows staging files outside repository boundaries",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:H/SI:H/SA:N",
+   "cwe": [],
+   "published": "2026-07-13T14:36:39.269283Z",
+   "modified": "2026-07-13T16:32:13.804937383Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-27735",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-server-git",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2026.1.14"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-338",
+   "aliases": [
+    "CVE-2026-32871",
+    "GHSA-vv7q-7jx5-f767"
+   ],
+   "summary": "FastMCP OpenAPI Provider has an SSRF & Path Traversal Vulnerability",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "cwe": [],
+   "published": "2026-06-29T11:50:45.183289Z",
+   "modified": "2026-07-01T20:22:52.844800Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-32871",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "fastmcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.2.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-3481",
+   "aliases": [
+    "CVE-2026-52870",
+    "GHSA-hvrp-rf83-w775"
+   ],
+   "summary": "MCP Python SDK: Experimental task handlers allow any client to access and cancel other clients' tasks",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:L",
+   "cwe": [],
+   "published": "2026-07-23T11:41:46.409906Z",
+   "modified": "2026-07-23T15:00:13.878977054Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52870",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.23.0"
+        },
+        {
+         "fixed": "1.27.2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-3482",
+   "aliases": [
+    "CVE-2026-52869",
+    "GHSA-jpw9-pfvf-9f58"
+   ],
+   "summary": "MCP Python SDK: HTTP transports serve session requests without verifying the authenticated principal",
+   "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:L",
+   "cwe": [],
+   "published": "2026-07-23T11:41:46.472358Z",
+   "modified": "2026-07-23T15:00:13.853115115Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52869",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.27.2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-3483",
+   "aliases": [
+    "CVE-2026-59950",
+    "GHSA-vj7q-gjh5-988w"
+   ],
+   "summary": "MCP Python SDK: WebSocket server transport does not support Host/Origin validation",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+   "cwe": [],
+   "published": "2026-07-23T11:41:46.534440Z",
+   "modified": "2026-07-23T15:00:13.898863418Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59950",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.28.1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-3683",
+   "aliases": [
+    "CVE-2026-73498",
+    "GHSA-g5r6-gv6m-f5jv"
+   ],
+   "summary": "mcp-atlassian: Arbitrary file read via missing path validation in confluence_upload_attachment",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+   "cwe": [],
+   "published": "2026-08-19T11:56:24.952544Z",
+   "modified": "2026-08-19T12:45:11.382376148Z",
+   "url": "https://github.com/advisories/GHSA-g5r6-gv6m-f5jv",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-408",
+   "aliases": [
+    "CVE-2026-27825",
+    "GHSA-xjgw-4wvw-rgm4"
+   ],
+   "summary": "MCP Atlassian has an arbitrary file write leading to arbitrary code execution via unconstrained download_path in confluence_download_attachment",
+   "cvss": "CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+   "cwe": [],
+   "published": "2026-06-29T11:50:45.547276Z",
+   "modified": "2026-07-01T20:22:57.483176Z",
+   "url": "https://github.com/advisories/GHSA-xjgw-4wvw-rgm4",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.17.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4080",
+   "aliases": [
+    "CVE-2026-77255",
+    "GHSA-2xj6-xx86-cwwc"
+   ],
+   "summary": "MCP Atlassian: Arbitrary File Read & Exfiltration (Confused Deputy) in JIRA update_issue",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:35.131820Z",
+   "modified": "2026-10-01T17:45:06.278418064Z",
+   "url": "https://github.com/advisories/GHSA-2xj6-xx86-cwwc",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4081",
+   "aliases": [
+    "CVE-2026-77243",
+    "GHSA-3r68-hf9h-887v"
+   ],
+   "summary": "MCP Atlassian: ENABLED_TOOLS / Toolset authorization bypass",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "cwe": [],
+   "published": "2026-10-01T16:38:35.193604Z",
+   "modified": "2026-10-01T17:45:10.995873898Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77243",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4082",
+   "aliases": [
+    "CVE-2026-77268",
+    "GHSA-4596-2p6p-28cv"
+   ],
+   "summary": "MCP Atlassian: Insecure File Permissions on OAuth Token Storage",
+   "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:35.862560Z",
+   "modified": "2026-10-01T17:45:09.277859215Z",
+   "url": "https://github.com/advisories/GHSA-4596-2p6p-28cv",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4083",
+   "aliases": [
+    "CVE-2026-77265",
+    "GHSA-49xv-9743-pw8w"
+   ],
+   "summary": "MCP Atlassian: SSRF via DNS Rebinding in Header-Based Authentication Flow",
+   "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:35.564447Z",
+   "modified": "2026-10-01T17:45:06.264941839Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77265",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4084",
+   "aliases": [
+    "CVE-2026-77267",
+    "GHSA-5wf4-jqxh-8gm3"
+   ],
+   "summary": "mcp-atlassian has an incomplete SSRF remediation",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:36.058700Z",
+   "modified": "2026-10-01T17:45:10.027422041Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77267",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4085",
+   "aliases": [
+    "CVE-2026-77261",
+    "GHSA-6529-c226-h328"
+   ],
+   "summary": "MCP Atlassian: SSRF redirect protection missing for basic-auth and OAuth authentication branches",
+   "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:L/A:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:35.699701Z",
+   "modified": "2026-10-01T17:45:10.997320292Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77261",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4086",
+   "aliases": [
+    "CVE-2026-77259",
+    "GHSA-6cr4-ccf3-x7h4"
+   ],
+   "summary": "MCP Atlassian: Arbitrary file read via confluence_upload_attachment allows exfiltration of server credentials",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:35.781045Z",
+   "modified": "2026-10-01T17:45:11.764906241Z",
+   "url": "https://github.com/advisories/GHSA-6cr4-ccf3-x7h4",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4087",
+   "aliases": [
+    "CVE-2026-77271",
+    "GHSA-6vmq-24h2-pj7j"
+   ],
+   "summary": "MCP Atlassian: Incomplete path traversal fix allows intra-CWD module overwrite and RCE (bypass of GHSA-xjgw-4wvw-rgm4)",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:36.150229Z",
+   "modified": "2026-10-01T17:45:11.749239953Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77271",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4088",
+   "aliases": [
+    "CVE-2026-77258",
+    "GHSA-93xw-j965-9mx3"
+   ],
+   "summary": "MCP Atlassian: Arbitrary file read/exfiltration via upload_attachment missing validate_safe_path()",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:36.571517Z",
+   "modified": "2026-10-01T17:45:10.028598626Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77258",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4089",
+   "aliases": [
+    "CVE-2026-77248",
+    "GHSA-cc5h-2pwp-pvcc"
+   ],
+   "summary": "MCP Atlassian: Unauthenticated arbitrary local file read via upload_attachment file_path, chained with missing auth on streamable-http transport",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:34.842921Z",
+   "modified": "2026-10-01T17:45:10.923271578Z",
+   "url": "https://github.com/advisories/GHSA-cc5h-2pwp-pvcc",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4090",
+   "aliases": [
+    "CVE-2026-77270",
+    "GHSA-f26r-j276-ggg4"
+   ],
+   "summary": "MCP Atlassian: Arbitrary File Read via Upload Attachment Tools",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:35.622243Z",
+   "modified": "2026-10-01T17:45:10.987600436Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77270",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4091",
+   "aliases": [
+    "CVE-2026-77260",
+    "GHSA-f4p7-qx46-wc5j"
+   ],
+   "summary": "MCP Atlassian: Arbitrary local file READ via unconstrained file_path in upload_attachment (Confluence + Jira)",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:35.334311Z",
+   "modified": "2026-10-01T17:45:10.995090495Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77260",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4092",
+   "aliases": [
+    "CVE-2026-77247",
+    "GHSA-f6pj-qv47-g96w"
+   ],
+   "summary": "MCP Atlassian: Arbitrary server-local file upload to Jira/Confluence attachments via unrestricted file_path parameters",
+   "cwe": [],
+   "published": "2026-10-01T16:38:36.372301Z",
+   "modified": "2026-10-01T17:45:09.263432302Z",
+   "url": "https://github.com/advisories/GHSA-f6pj-qv47-g96w",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4093",
+   "aliases": [
+    "CVE-2026-77272",
+    "GHSA-g2r2-3j32-j27x"
+   ],
+   "summary": "MCP Atlassian: Reflected XSS in OAuth Setup Callback Handler",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:35.996655Z",
+   "modified": "2026-10-01T17:45:09.287304448Z",
+   "url": "https://github.com/advisories/GHSA-g2r2-3j32-j27x",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4094",
+   "aliases": [
+    "CVE-2026-77250",
+    "GHSA-g5xv-mhgm-v5f6"
+   ],
+   "summary": "MCP Atlassian: OAuth fallback token storage writes plaintext access and refresh tokens with group-readable permissions",
+   "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:36.503532Z",
+   "modified": "2026-10-01T17:45:10.034044556Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77250",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4095",
+   "aliases": [
+    "CVE-2026-77269",
+    "GHSA-h7wj-5v37-59r2"
+   ],
+   "summary": "MCP Atlassian: Path traversal in upload_attachment allows arbitrary file read (incomplete fix for CVE-2026-27825)",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:35.398718Z",
+   "modified": "2026-10-01T17:45:10.021229475Z",
+   "url": "https://github.com/advisories/GHSA-h7wj-5v37-59r2",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4096",
+   "aliases": [
+    "CVE-2026-77274",
+    "GHSA-hgcf-4mq8-5266"
+   ],
+   "summary": "MCP Atlassian: SSRF Protection Bypass",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:36.242055Z",
+   "modified": "2026-10-01T17:45:06.344736175Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77274",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4097",
+   "aliases": [
+    "CVE-2026-77266",
+    "GHSA-mfv2-4wvm-9pgp"
+   ],
+   "summary": "MCP Atlassian: Path traversal in upload_attachment allows arbitrary file read and exfiltration via MCP tool call",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:35.490995Z",
+   "modified": "2026-10-01T17:45:11.772487849Z",
+   "url": "https://github.com/advisories/GHSA-mfv2-4wvm-9pgp",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4098",
+   "aliases": [
+    "CVE-2026-77257",
+    "GHSA-mrq8-fv7v-hhjg"
+   ],
+   "summary": "MCP Atlassian: HTTP upload tools accept arbitrary server-local file paths",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:35.260800Z",
+   "modified": "2026-10-01T17:45:10.993121781Z",
+   "url": "https://github.com/advisories/GHSA-mrq8-fv7v-hhjg",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4099",
+   "aliases": [
+    "CVE-2026-77262",
+    "GHSA-p6hp-93wp-fh6p"
+   ],
+   "summary": "MCP Atlassian: Path Traversal / Arbitrary File Read in confluence_upload_attachment MCP tool (incomplete fix of GHSA-xjgw-4wvw-rgm4)",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:35.937260Z",
+   "modified": "2026-10-01T17:45:10.990289324Z",
+   "url": "https://github.com/advisories/GHSA-p6hp-93wp-fh6p",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4100",
+   "aliases": [
+    "CVE-2026-77249",
+    "GHSA-v9m3-wfh8-5646"
+   ],
+   "summary": "MCP Atlassian:  Incomplete fix for GHSA-7r34-79r5-rcc9: redirect-based SSRF via unhooked requests session in Jira user-permission lookup",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:36.437739Z",
+   "modified": "2026-10-01T17:45:06.263694461Z",
+   "url": "https://github.com/advisories/GHSA-v9m3-wfh8-5646",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4101",
+   "aliases": [
+    "CVE-2026-77253",
+    "GHSA-vc25-24vv-fxxm"
+   ],
+   "summary": "MCP Atlassian: Jira and Confluence attachment upload tools can read arbitrary server-local files",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:35.073729Z",
+   "modified": "2026-10-01T17:45:09.263194109Z",
+   "url": "https://github.com/advisories/GHSA-vc25-24vv-fxxm",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4102",
+   "aliases": [
+    "CVE-2026-77251",
+    "GHSA-w66g-j6c4-hcfc"
+   ],
+   "summary": "MCP Atlassian: JIRA_PROJECTS_FILTER / CONFLUENCE_SPACES_FILTER allow forbidden-project content exfiltration (one LIVE-proven on Atlassian Cloud)",
+   "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:35.013563Z",
+   "modified": "2026-10-01T17:45:10.041452576Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77251",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4103",
+   "aliases": [
+    "CVE-2026-77244",
+    "GHSA-wrhw-j3f9-8vc6"
+   ],
+   "summary": "[mcp-atlassian] Authentication bypass in HTTP transport: AtlassianOpaqueTokenVerifier accepts any non-empty token",
+   "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:36.309780Z",
+   "modified": "2026-10-01T17:45:11.749243966Z",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77244",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-4104",
+   "aliases": [
+    "CVE-2026-77246",
+    "GHSA-wv8v-v4c5-v75j"
+   ],
+   "summary": "MCP Atlassian: MCP HTTP Client Server-Local File Exfiltration via Unvalidated Attachment Upload Path",
+   "cvss": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+   "cwe": [],
+   "published": "2026-10-01T16:38:34.925990Z",
+   "modified": "2026-10-01T17:45:10.043174164Z",
+   "url": "https://github.com/advisories/GHSA-wv8v-v4c5-v75j",
+   "source": "osv",
+   "affected": [
+    {
+     "ecosystem": "PyPI",
+     "name": "mcp-atlassian",
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.22.0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

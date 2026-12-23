@@ -1,0 +1,18 @@
+malagent-scanner
+Copyright (c) 2026 Milk-Ice-Mirage
+Licensed under the MIT License (see LICENSE).
+
+This software bundles third-party data:
+
+1. AVE (Agentic Vulnerability Enumeration) catalog
+   src/data/ave-catalog.json, derived from https://github.com/aveproject/ave
+   Licensed under the Apache License, Version 2.0.
+   Only identifiers, titles, severities, framework mappings and a one-sentence
+   summary are included. mala:ave detection patterns are mala's own work.
+
+2. Vulnerability advisories
+   src/data/osv-snapshot.json, fetched from https://osv.dev, which aggregates
+   sources such as the GitHub Advisory Database (CC-BY 4.0) and the PyPI
+   Advisory Database (CC-BY 4.0), and from
+   https://github.com/ModelContextProtocol-Security/vulnerability-db
+   (Apache-2.0). Each advisory keeps its id, aliases and a link to its source.
