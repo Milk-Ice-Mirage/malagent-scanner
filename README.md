@@ -7,6 +7,7 @@
 Scan agent traces, risky plugins, MCP servers and hooks — before they bite.
 
 [![Status](https://img.shields.io/badge/status-early%20design-orange)](#roadmap)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
 [![GitHub stars](https://img.shields.io/github/stars/Milk-Ice-Mirage/malagent-scanner?style=social)](https://github.com/Milk-Ice-Mirage/malagent-scanner)
 
@@ -32,6 +33,7 @@ English · [简体中文](#简体中文)
 - [FAQ](#faq)
 - [Contributing](#contributing)
 - [Security](#security)
+- [License](#license)
 - [简体中文](#简体中文)
 
 ## Why
@@ -184,7 +186,7 @@ Found a vulnerability in malagent-scanner itself? Please **don't** open a public
 
 ## License
 
-To be decided before the first release.
+[MIT](LICENSE) © Milk-Ice-Mirage
 
 ---
 
