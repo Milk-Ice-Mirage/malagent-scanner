@@ -1,0 +1,22 @@
+README.md
+  s_12f8909b6da461::t_a5271cbb690f37 1-2,5-17,19-20,22,24-35,39-60,62,65-92,95,98-103,106-114,116,120-123,126-135,137,139,141-169,173-209
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "bd7672d7dfe27388ad89766b1c8068aca4cfc6d0",
+  "prompts": {},
+  "sessions": {
+    "s_12f8909b6da461": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef0b5ccd-a0f5-4d70-aeba-2dd3f558a39f",
+        "model": "unknown"
+      },
+      "human_author": "raohai <surgesoft@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_a5271cbb690f37": 10
+  }
+}
