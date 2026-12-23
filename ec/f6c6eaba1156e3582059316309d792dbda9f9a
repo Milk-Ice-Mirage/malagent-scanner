@@ -1,0 +1,21 @@
+LICENSE
+  s_12f8909b6da461::t_e2509d75184e23 1-21
+README.md
+  s_12f8909b6da461::t_5027f3cf9689e5 10,36,189
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "ecf6c6eaba1156e3582059316309d792dbda9f9a",
+  "prompts": {},
+  "sessions": {
+    "s_12f8909b6da461": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef0b5ccd-a0f5-4d70-aeba-2dd3f558a39f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "raohai <surgesoft@gmail.com>"
+    }
+  }
+}
