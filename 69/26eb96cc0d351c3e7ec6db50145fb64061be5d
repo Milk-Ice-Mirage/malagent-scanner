@@ -1,0 +1,172 @@
+src/rules/commands.ts
+  s_12f8909b6da461::t_7906471e92ca0e 4-6,19,22,26-27,32-33,37-38,45,49-50,53-54,58-59,65-66,70-71,73-74,78-82,86-87,90,105
+  s_12f8909b6da461::t_80afa19e659f97 1-3,7-18,20-21,23-25,28-31,34-36,39-44,46-48,51-52,55-57,60-64,67-69,72,75-77,83-85,88-89,91-104
+  s_12f8909b6da461::t_a10c499c759633 106-114
+src/plugins/loader.ts
+  s_12f8909b6da461::t_8affb6365562a8 1-136
+  s_12f8909b6da461::t_e86f95837e757d 137-139
+src/standards.ts
+  s_12f8909b6da461::t_e436bf3fae69f9 1-109
+src/engine.ts
+  s_12f8909b6da461::t_3656aa247cd5ec 1-243
+  s_12f8909b6da461::t_4fe9233553cd6e 244-258
+src/plugins/declarative.ts
+  s_12f8909b6da461::t_978543b512e9f8 1-106
+  s_12f8909b6da461::t_252baf9fd58b6f 107-120
+src/cli.tsx
+  s_12f8909b6da461::t_a0bb3a88203204 1-161
+  s_12f8909b6da461::t_6f8f7d12b05347 162-225
+src/report/sarif.ts
+  s_12f8909b6da461::t_76f10aeaae5534 1-133
+  s_12f8909b6da461::t_30f2e7994e9e24 134
+src/i18n/zh-CN.ts
+  s_12f8909b6da461::t_71496ea572e0f8 1-198
+  s_12f8909b6da461::t_ef6361507d3a83 199-270
+src/rules/settings.ts
+  s_12f8909b6da461::t_c7a97ea8cbd827 1-102
+  s_12f8909b6da461::t_73a1e8a4c944d3 103-109
+src/agents/claude-code.ts
+  s_12f8909b6da461::t_8057f82490da6d 1-257
+  s_12f8909b6da461::t_4edfc8467fce18 258-327
+src/rules/instructions.ts
+  s_12f8909b6da461::t_9021efdc0e3756 1-93
+  s_12f8909b6da461::t_ac4848f5a93457 94-108
+src/report/text.ts
+  s_12f8909b6da461::t_97e2105ea32632 1-53,55,57
+  s_12f8909b6da461::t_39244c1c90a29a 54,56,58-64
+src/ui/App.tsx
+  s_12f8909b6da461::t_797f207bf46af4 1-215
+src/rules/mcp.ts
+  s_12f8909b6da461::t_1c99a41e612f24 1-180
+  s_12f8909b6da461::t_a3c3a8e2459a48 181-185
+src/rules/plugins.ts
+  s_12f8909b6da461::t_18051498a999ed 1-22
+  s_12f8909b6da461::t_6daf9361173fb4 23-24
+src/rules/secrets.ts
+  s_12f8909b6da461::t_e5cac723c81dcf 3-79
+  s_12f8909b6da461::t_17c55bc7b0d0a9 1-2
+src/types.ts
+  s_12f8909b6da461::t_6997f56e6d7108 1-6,9,11,13-15,18-23,26-29,32-39,44,52-53,61-62,145-148,193
+  s_12f8909b6da461::t_857f98169582fc 7-8,10,12,16-17,24-25,30-31,40-43,45-51,54-60,63-144,149-192
+  s_12f8909b6da461::t_166cfdebc2902d 194-242
+src/i18n/index.ts
+  s_12f8909b6da461::t_fedd7db91a3aba 1-66
+src/rules/traces.ts
+  s_12f8909b6da461::t_d6249d04558121 1-19
+  s_12f8909b6da461::t_e6a7185afa8ccc 20-21
+docs/plugins.md
+  s_12f8909b6da461::t_27ff3046fdf18f 1-156
+  s_12f8909b6da461::t_e1c149fa065ef0 157-212
+src/plugins/builtin/cve.ts
+  s_12f8909b6da461::t_ef768f44f09df5 1-95
+src/plugins/builtin/ave.ts
+  s_12f8909b6da461::t_850e69e0d6c55d 1-250
+.github/workflows/ci.yml
+  s_12f8909b6da461::t_84344ba3ecac2a 1-28
+.gitignore
+  s_12f8909b6da461::t_4b51dad8a00947 1-5
+NOTICE
+  s_12f8909b6da461::t_14f940f20885a6 1-18
+README.md
+  s_12f8909b6da461::t_25403dc405e493 9-10,22,32-33,61,64-67,71,74-77,79-80,83,85-88,90,92-116,119-120,124-132,135,139-154,158,160-168,170,176,183-273,285-291,316-343,352,368-383
+crosswalks/mala-to-ave.json
+  s_12f8909b6da461::t_94690d842bb6dd 1-293
+docs/standards.md
+  s_12f8909b6da461::t_01814d2b8308bc 1-79
+examples/plugin.mjs
+  s_12f8909b6da461::t_48b0e8c1ca3f62 1-45
+examples/rule-pack.json
+  s_12f8909b6da461::t_4c6ec67afd5c6d 1-61
+package-lock.json
+  s_12f8909b6da461::t_a39f7a287ae645 1-3549
+package.json
+  s_12f8909b6da461::t_141132fc9c6577 1-69
+scripts/build-data.ts
+  s_12f8909b6da461::t_ae754f0e9afcc8 1-57
+scripts/crosswalk.ts
+  s_12f8909b6da461::t_d29ea080514213 1-55
+src/core.ts
+  s_12f8909b6da461::t_15c30a92b7883c 1-15
+src/data/ave-catalog.json
+  s_12f8909b6da461::t_cd5b65e473038f 1-1508
+src/data/osv-snapshot.json
+  s_12f8909b6da461::t_0a4345bbc6cd5c 1-6082
+src/demo.ts
+  s_12f8909b6da461::t_f4609fe2dfe476 1-40
+src/index.ts
+  s_12f8909b6da461::t_334ceaeff2a9ab 1-13
+src/plugins/builtin/index.ts
+  s_12f8909b6da461::t_e9229e407fddb3 1-12
+src/plugins/builtin/osv.ts
+  s_12f8909b6da461::t_77de64b462a17c 1-228
+src/report/labels.ts
+  s_12f8909b6da461::t_0ebdacd5195045 1-34
+src/score.ts
+  s_12f8909b6da461::t_8c9651304a0522 1-18
+src/util.ts
+  s_12f8909b6da461::t_6d989cd415958d 1-39
+test/builtin.test.ts
+  s_12f8909b6da461::t_ee4fc98a7704b4 1-148
+test/engine.test.ts
+  s_12f8909b6da461::t_5e08c6f61a4df0 1-90
+test/helpers.ts
+  s_12f8909b6da461::t_7013a52e0ed7ce 1-23
+test/i18n.test.ts
+  s_12f8909b6da461::t_6d97990136fdae 1-71
+test/plugins.test.ts
+  s_12f8909b6da461::t_56d662b9629d0f 1-82
+test/rules.test.ts
+  s_12f8909b6da461::t_285c00d446070b 1-110
+test/standards.test.ts
+  s_12f8909b6da461::t_1e43f7e258c6d9 1-54
+test/ui.test.tsx
+  s_12f8909b6da461::t_de432d445a08c0 1-51
+tsconfig.build.json
+  s_12f8909b6da461::t_614a371930e492 1-11
+tsconfig.json
+  s_12f8909b6da461::t_b9d0d856e0cec7 1-16
+tsup.config.ts
+  s_12f8909b6da461::t_301d44836ba584 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "6926eb96cc0d351c3e7ec6db50145fb64061be5d",
+  "prompts": {},
+  "sessions": {
+    "s_12f8909b6da461": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef0b5ccd-a0f5-4d70-aeba-2dd3f558a39f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "raohai <surgesoft@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_18051498a999ed": 14,
+    "t_1c99a41e612f24": 14,
+    "t_27ff3046fdf18f": 14,
+    "t_3656aa247cd5ec": 14,
+    "t_6997f56e6d7108": 14,
+    "t_71496ea572e0f8": 15,
+    "t_76f10aeaae5534": 15,
+    "t_7906471e92ca0e": 14,
+    "t_797f207bf46af4": 14,
+    "t_8057f82490da6d": 14,
+    "t_80afa19e659f97": 14,
+    "t_850e69e0d6c55d": 16,
+    "t_857f98169582fc": 14,
+    "t_8affb6365562a8": 14,
+    "t_9021efdc0e3756": 14,
+    "t_978543b512e9f8": 14,
+    "t_97e2105ea32632": 14,
+    "t_a0bb3a88203204": 14,
+    "t_c7a97ea8cbd827": 14,
+    "t_d6249d04558121": 14,
+    "t_e436bf3fae69f9": 15,
+    "t_e5cac723c81dcf": 14,
+    "t_ef768f44f09df5": 16,
+    "t_fedd7db91a3aba": 15
+  }
+}
