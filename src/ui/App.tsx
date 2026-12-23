@@ -36,7 +36,7 @@ function Bar({ done, total, width = 20 }: { done: number; total: number; width?:
 }
 
 function Stage({ category, state }: { category: Category; state: StageState }) {
-  const label = padDisplay(stageLabel(category), 18);
+  const label = padDisplay(stageLabel(category), 23);
   if (state.status === 'running') {
     return (
       <Text>
