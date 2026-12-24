@@ -27,7 +27,8 @@
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run typecheck && npm test && npm run build",
     "crosswalk": "tsx scripts/crosswalk.ts",
-    "build-data": "tsx scripts/build-data.ts"
+    "build-data": "tsx scripts/build-data.ts",
+    "assets": "tsx scripts/mascot-svg.ts"
   },
   "keywords": [
     "security",

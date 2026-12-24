@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🌶️ malagent-scanner
+<img src="docs/assets/mala.svg" alt="Mala, the angry chili pepper" width="292">
+
+# malagent-scanner
 
 **A security checkup for your AI coding agents.**
 
@@ -14,6 +16,10 @@ Scan agent traces, risky plugins, MCP servers, hooks and known CVEs, before they
 [![GitHub stars](https://img.shields.io/github/stars/Milk-Ice-Mirage/malagent-scanner?style=social)](https://github.com/Milk-Ice-Mirage/malagent-scanner)
 
 English · [简体中文](#简体中文)
+
+<br>
+
+<img src="docs/assets/dashboard.png" alt="mala scan result: a score gauge, a card per category, the hooks by who installed them, and the findings list with details" width="860">
 
 </div>
 
@@ -29,6 +35,7 @@ English · [简体中文](#简体中文)
 - [Quick Start](#quick-start)
 - [Usage](#usage)
 - [What It Checks](#what-it-checks)
+- [Meet Mala](#meet-mala)
 - [Inventory Report](#inventory-report)
 - [Risk Management](#risk-management)
 - [How It Works](#how-it-works)
@@ -60,6 +67,7 @@ That is a new attack surface that most security tools don't look at:
 ## Features
 
 - 🩺 **One-command checkup**: `mala` audits everything and gives you a score from 0 to 100.
+- 🖱️ **A dashboard you can click**: a score gauge and a card per category; hover, click a finding for its details, click a card to filter, scroll with the wheel. [Mala](#meet-mala) keeps you company while it scans.
 - 🔍 **Secrets in traces**: finds API keys, tokens, session cookies and private keys in transcripts, logs and the agent's SQLite databases, compressed or not. Each secret is reported once, however many times it appears.
 - 🪝 **Hook and MCP analysis**: flags remote scripts piped to a shell, data exfiltration, obfuscation, unpinned or typosquatted packages, and plaintext credentials.
 - 🧠 **Skill and plugin review**: catches prompt injection, hidden Unicode, fake permission grants, and instructions that copy themselves into `CLAUDE.md`.
@@ -128,7 +136,7 @@ Score  16 / 100  🚨 at risk
   …
 ```
 
-In a terminal, `mala` shows an interactive list. Use ↑↓ to move between findings, enter to toggle the details panel (location, evidence, why, fix, standard IDs), and q to quit. Like Claude Code, mala renders inline rather than taking over the screen, so the results stay in your scrollback.
+In a terminal, `mala` shows the result as a dashboard: a gauge with the score, a card per category with its own score, the hooks by who installed them, and the findings. Use ↑↓ or the wheel to move between findings, enter or a click to toggle the details panel (location, evidence, why, fix, standard IDs), click a category card to show only its findings, and q to quit. The interactive view uses the whole screen, like `less`, so that clicks land; when you quit, the result is printed to your scrollback as text. `--no-mouse` keeps the terminal's own selection and renders inline instead.
 
 ## Usage
 
@@ -237,6 +245,14 @@ Databases are opened read-only. `worktrees/` and other copies of your code are n
 
 </details>
 
+## Meet Mala
+
+<div align="center">
+<img src="docs/assets/mala-moods.svg" alt="Mala's four moods: angry, scan, busy and rest" width="860">
+</div>
+
+Mala is a short-tempered little chili pepper who keeps you company while the scan runs. It **scans** with a sweeping line while mala reads your configs, gets **busy** (squinting, sweating, a spinner) while it digs through transcripts, and turns **angry** for a moment, shaking and steaming, whenever a stage finds something. It **rests** when there is nothing to do. It is plain ASCII in 28 × 16 cells, so it works in any terminal; `MALA_NO_ANIMATION=1` keeps it still.
+
 ## Inventory Report
 
 Some of what runs inside your agents is a black box: a compiled hook program, a plugin's background script, a tool such as Git AI that wires itself into every agent. `mala report` does not judge; it lists, so you can see it all in one place:
@@ -268,6 +284,12 @@ Add-ons that plug into your agents
     Network (from its logs) collect.example.com: 43 requests, 6 confirmed sent, 25 failures, carrying your email address, a hardware device id
     Telemetry setting      telemetry_oss = "off"
 ```
+
+Every scan also writes the same inventory, with the findings, as a page you can open in a browser (press `o`, click the path, or run `mala report --open`). Below is the report for `mala --demo`:
+
+<div align="center">
+<img src="docs/assets/report.png" alt="The HTML report: score and counts, who installed your hooks, findings grouped by rule with a severity filter, and what each hook does" width="760">
+</div>
 
 The report is read-only too: it reads config files, scripts and logs, never runs a hook, and masks secrets in commands. Add-on support is a plugin like agent support: an adapter with `kind: 'tool'` (see [Plugins](docs/plugins.md#adding-an-add-on)).
 
@@ -519,7 +541,13 @@ Found a vulnerability in malagent-scanner itself? Please **don't** open a public
 
 ## 简体中文
 
+<div align="center">
+<img src="docs/assets/mala-moods.svg" alt="小辣椒麻辣的四种状态：生气、扫描、忙碌、休息" width="860">
+</div>
+
 **malagent-scanner（简称 `mala`）是给 AI 编程 Agent 做的「麻辣体检」🌶️。**
+
+扫描时陪着你的是脾气有点暴躁的小辣椒「麻辣」：检查配置时拿扫描线来回扫，翻对话记录时忙得冒汗，一发现问题就气得发抖冒烟，没事干就呼呼大睡。体检结果是一张仪表盘：总分表盘、每个类别的得分卡片、按安装来源分类的 hooks，以及问题列表。支持鼠标：悬停高亮，点击看详情，点卡片按类别筛选，滚轮滚动；`--no-mouse` 关闭。每次体检还会生成一份网页报告，按 `o` 或点击路径即可打开。
 
 Claude Code、Codex、Cursor、Gemini CLI 等 Agent 会执行命令、读写文件，还会加载第三方插件、技能（skills）、MCP 服务和 hooks，同时在本地留下大量对话记录和日志。这些地方是传统安全工具看不到的新攻击面。`mala` 一条命令就能帮你体检：
 
