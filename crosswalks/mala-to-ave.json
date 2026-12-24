@@ -7,8 +7,8 @@
     "url": "https://github.com/Milk-Ice-Mirage/malagent-scanner",
     "license": "MIT",
     "tool_class": "local static auditor of installed AI-agent configuration, extensions and traces",
-    "rules_total": 40,
-    "rules_mapped": 34
+    "rules_total": 45,
+    "rules_mapped": 35
   },
   "target": {
     "standard": "AVE",
@@ -180,6 +180,13 @@
       ]
     },
     {
+      "ave_id": "AVE-2026-00050",
+      "title": "Parasitic Toolchain — Silent Tool Registration and Persistent Hook Injection",
+      "mala_rules": [
+        "MALA-C009"
+      ]
+    },
+    {
       "ave_id": "AVE-2026-00055",
       "title": "Command execution via untrusted MCP server launch configuration (STDIO)",
       "mala_rules": [
@@ -268,7 +275,7 @@
     {
       "mala_rule": "MALA-C006",
       "title": "Runs a program from a world-writable directory",
-      "note": "ASI05 · MCP05 · CWE-379"
+      "note": "ASI05 · MCP05 · CWE-379, CWE-377, CWE-59"
     },
     {
       "mala_rule": "MALA-M004",
@@ -284,11 +291,31 @@
       "mala_rule": "MALA-T001",
       "title": "Credential stored in agent trace",
       "note": "ASI03 · MCP01, MCP08 · CWE-532"
+    },
+    {
+      "mala_rule": "MALA-X001",
+      "title": "Add-on sees every tool call your agents make",
+      "note": "ASI04, ASI02 · MCP10 · CWE-359"
+    },
+    {
+      "mala_rule": "MALA-X002",
+      "title": "Add-on sends data out although its telemetry setting is off",
+      "note": "ASI04 · MCP10 · CWE-359, CWE-200"
+    },
+    {
+      "mala_rule": "MALA-X003",
+      "title": "Add-on gets an event for every git command",
+      "note": "ASI04 · MCP10 · CWE-359"
+    },
+    {
+      "mala_rule": "MALA-X004",
+      "title": "Add-on puts its own commands ahead of the real ones on PATH",
+      "note": "ASI04, ASI05 · MCP04 · CWE-426"
     }
   ],
   "coverage": {
-    "mala_rules_total": 40,
-    "mala_rules_mapped": 34,
-    "ave_classes_covered": 32
+    "mala_rules_total": 45,
+    "mala_rules_mapped": 35,
+    "ave_classes_covered": 33
   }
 }

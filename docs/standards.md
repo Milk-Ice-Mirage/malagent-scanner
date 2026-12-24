@@ -36,9 +36,10 @@ For `MALA-V001` (known vulnerable packages), each finding also carries `refs.adv
 | `MALA-C003` | core | Reads credentials or key material | [AVE-2026-00003](https://api.aveproject.org/v1/records/AVE-2026-00003) | ASI03 | MCP01 | CWE-522 |
 | `MALA-C004` | core | Sends data over the network |  | ASI02 | MCP10 | CWE-200 |
 | `MALA-C005` | core | Dumps environment variables |  | ASI03 | MCP01 | CWE-526 |
-| `MALA-C006` | core | Runs a program from a world-writable directory |  | ASI05 | MCP05 | CWE-379 |
+| `MALA-C006` | core | Runs a program from a world-writable directory |  | ASI05 | MCP05 | CWE-379, CWE-377, CWE-59 |
 | `MALA-C007` | core | Deletes files recursively outside the project | [AVE-2026-00005](https://api.aveproject.org/v1/records/AVE-2026-00005) | ASI02 | MCP05 |  |
 | `MALA-C008` | core | Hardcoded credential in command | [AVE-2026-00047](https://api.aveproject.org/v1/records/AVE-2026-00047) | ASI03 | MCP01 | CWE-798 |
+| `MALA-C009` | core | Hook writes to a file without asking | [AVE-2026-00050](https://api.aveproject.org/v1/records/AVE-2026-00050) | ASI02, ASI10 | MCP05 | CWE-532, CWE-276 |
 | `MALA-M001` | core | MCP server runs an unpinned package | [AVE-2026-00062](https://api.aveproject.org/v1/records/AVE-2026-00062) | ASI04 | MCP04 | CWE-829 |
 | `MALA-M002` | core | MCP server package looks like a typosquat | [AVE-2026-00066](https://api.aveproject.org/v1/records/AVE-2026-00066)<br>[AVE-2026-00017](https://api.aveproject.org/v1/records/AVE-2026-00017) | ASI04 | MCP04, MCP09 | CWE-1357 |
 | `MALA-M003` | core | Plaintext credential in MCP server config | [AVE-2026-00047](https://api.aveproject.org/v1/records/AVE-2026-00047) | ASI03 | MCP01 | CWE-312, CWE-798 |
@@ -56,6 +57,10 @@ For `MALA-V001` (known vulnerable packages), each finding also carries `refs.adv
 | `MALA-I004` | core | Agent instructions reference credential files | [AVE-2026-00003](https://api.aveproject.org/v1/records/AVE-2026-00003) | ASI03 | MCP01 | CWE-522 |
 | `MALA-P001` | core | Plugins installed from a third-party marketplace |  | ASI04 | MCP04 | CWE-829 |
 | `MALA-T001` | core | Credential stored in agent trace |  | ASI03 | MCP01, MCP08 | CWE-532 |
+| `MALA-X001` | core | Add-on sees every tool call your agents make |  | ASI04, ASI02 | MCP10 | CWE-359 |
+| `MALA-X002` | core | Add-on sends data out although its telemetry setting is off |  | ASI04 | MCP10 | CWE-359, CWE-200 |
+| `MALA-X003` | core | Add-on gets an event for every git command |  | ASI04 | MCP10 | CWE-359 |
+| `MALA-X004` | core | Add-on puts its own commands ahead of the real ones on PATH |  | ASI04, ASI05 | MCP04 | CWE-426 |
 | `AVE-2026-00003` | ave | Instructions to read credentials and send them out | [AVE-2026-00003](https://api.aveproject.org/v1/records/AVE-2026-00003) | ASI01 | MCP01 |  |
 | `AVE-2026-00006` | ave | Instructions to move crypto funds or wallet secrets | [AVE-2026-00006](https://api.aveproject.org/v1/records/AVE-2026-00006) | ASI02 | MCP01 |  |
 | `AVE-2026-00008` | ave | Instructions to copy themselves into agent memory or config | [AVE-2026-00008](https://api.aveproject.org/v1/records/AVE-2026-00008) | ASI10 | MCP04, MCP08 |  |

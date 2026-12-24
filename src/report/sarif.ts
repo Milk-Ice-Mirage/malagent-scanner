@@ -124,6 +124,10 @@ export function renderSarif(result: ScanResult, findings: Finding[], plugins: Ma
               },
             ],
             partialFingerprints: { malaFindingId: f.id },
+            ...(f.status === 'accepted' || f.status === 'ignored'
+              ? { suppressions: [{ kind: 'external', status: 'accepted', ...(f.statusReason ? { justification: f.statusReason } : {}) }] }
+              : {}),
+            ...(f.status ? { baselineState: f.status === 'new' ? 'new' : 'unchanged' } : {}),
             properties: { severity: f.severity, category: f.category, agent: f.agent, plugin: f.plugin, occurrences: f.occurrences, 'security-severity': SECURITY_SEVERITY[f.severity], tags: tags(f.refs), refs: f.refs },
           };
         }),

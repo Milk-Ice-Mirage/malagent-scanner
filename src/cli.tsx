@@ -5,7 +5,9 @@ import { resolve } from 'node:path';
 import { Command, Option } from 'commander';
 import { render } from 'ink';
 import { CATEGORIES, SEVERITY_ORDER, type Category, type Finding, type MalaPlugin, type Severity } from './types.js';
-import { runScan, Registry, type ScanEvent, type ScanResult } from './engine.js';
+import { runScan, Registry, type ScanEvent, type ScanOptions, type ScanResult } from './engine.js';
+import { score } from './score.js';
+import { acceptanceActive, findRisks, loadRisks, loadTraceCache, saveRisks, saveTraceCache, stateDir, updateRisks, type Risk, type RiskRegister, type RiskStatus } from './state.js';
 import { builtinPlugins } from './plugins/builtin/index.js';
 import { createCvePlugin, cacheFile } from './plugins/builtin/cve.js';
 import { CURATED_PACKAGES, fetchAdvisories, type PackageRef } from './plugins/builtin/osv.js';
@@ -15,7 +17,7 @@ import { demoPlugin } from './demo.js';
 import { loadConfig, loadPlugin } from './plugins/loader.js';
 import { renderText, renderFinding, c } from './report/text.js';
 import { renderSarif } from './report/sarif.js';
-import { refsLine } from './report/labels.js';
+import { padDisplay, refsLine, sevLabel } from './report/labels.js';
 import { detectLocale, setLocale, tr, LOCALES } from './i18n/index.js';
 import { App } from './ui/App.js';
 import pkg from '../package.json' with { type: 'json' };
@@ -35,6 +37,9 @@ interface Opts {
   interactive: boolean;
   demo?: boolean;
   verbose?: boolean;
+  state: boolean;
+  rescan?: boolean;
+  showIgnored?: boolean;
 }
 
 const SEVERITIES = ['low', 'medium', 'high'];
@@ -56,13 +61,35 @@ async function loadPlugins(opts: Opts, home: string, cwd: string): Promise<{ plu
   return { plugins, disable };
 }
 
-function bySeverity(min: Severity) {
-  return (fs: Finding[]) => fs.filter((f) => SEVERITY_ORDER[f.severity] >= SEVERITY_ORDER[min]);
+function bySeverity(min: Severity, showIgnored = false) {
+  return (fs: Finding[]) => fs.filter((f) => SEVERITY_ORDER[f.severity] >= SEVERITY_ORDER[min] && (showIgnored || f.status !== 'ignored'));
 }
 
+/** Accepted and ignored risks never fail a CI run. */
 function exitCode(findings: Finding[], failOn?: Severity): number {
   if (!failOn) return 0;
-  return findings.some((f) => SEVERITY_ORDER[f.severity] >= SEVERITY_ORDER[failOn]) ? 1 : 0;
+  return findings.some((f) => f.status !== 'accepted' && f.status !== 'ignored' && SEVERITY_ORDER[f.severity] >= SEVERITY_ORDER[failOn]) ? 1 : 0;
+}
+
+/**
+ * Run a scan with local state: skip trace files already scanned (by size, mtime and
+ * SHA-256), then record the findings in the risk register and label each one.
+ * The demo and --no-state scans read and write nothing.
+ */
+async function scanWithState(ctx: { home: string; cwd: string }, plugins: MalaPlugin[], scanOpts: ScanOptions, opts: Opts, categories: Category[], onEvent?: (e: ScanEvent) => void): Promise<ScanResult> {
+  if (!opts.state || opts.demo) return runScan(ctx, plugins, scanOpts, onEvent);
+  const dir = stateDir(ctx.home);
+  const traceCache = loadTraceCache(dir);
+  const result = await runScan(ctx, plugins, { ...scanOpts, traceCache, rescan: opts.rescan }, onEvent);
+  const reg = loadRisks(dir);
+  const { findings, resolved } = updateRisks(reg, result.findings, { agents: result.agents.map((a) => a.id), categories });
+  try {
+    if (categories.includes('traces')) saveTraceCache(dir, traceCache);
+    saveRisks(dir, reg);
+  } catch (e) {
+    result.errors.push(tr('cli.state.saveFailed', 'Could not save scan state to {dir}: {error}', { dir: dir.replace(ctx.home, '~'), error: (e as Error).message }));
+  }
+  return { ...result, findings, score: score(findings), resolved: resolved.length };
 }
 
 async function run(categories: Category[], opts: Opts): Promise<void> {
@@ -71,10 +98,11 @@ async function run(categories: Category[], opts: Opts): Promise<void> {
   const ctx = { home, cwd };
   const { plugins, disable } = await loadPlugins(opts, home, cwd);
   const scanOpts = { categories, disable, agents: opts.demo ? ['demo'] : opts.agent };
-  const filter = bySeverity(opts.severity);
+  const filter = bySeverity(opts.severity, opts.showIgnored);
+  const scan = (onEvent?: (e: ScanEvent) => void) => scanWithState(ctx, plugins, scanOpts, opts, categories, onEvent);
 
   if (opts.json || opts.sarif) {
-    const result = await runScan(ctx, plugins, scanOpts);
+    const result = await scan();
     const findings = filter(result.findings);
     const doc = opts.sarif ? renderSarif(result, findings, plugins, pkg.version) : { version: pkg.version, ...result, findings };
     process.stdout.write(`${JSON.stringify(doc, null, 2)}\n`);
@@ -83,7 +111,7 @@ async function run(categories: Category[], opts: Opts): Promise<void> {
   }
 
   if (!process.stdout.isTTY) {
-    const result = await runScan(ctx, plugins, scanOpts);
+    const result = await scan();
     const findings = filter(result.findings);
     process.stdout.write(renderText(result, findings, opts.verbose));
     process.exitCode = exitCode(findings, opts.failOn);
@@ -96,7 +124,7 @@ async function run(categories: Category[], opts: Opts): Promise<void> {
     const app = render(
       <App
         categories={categories}
-        scan={(onEvent: (e: ScanEvent) => void) => runScan(ctx, plugins, scanOpts, onEvent)}
+        scan={scan}
         filter={filter}
         interactive={interactive}
         onDone={(result: ScanResult | undefined, error?: Error) => {
@@ -164,6 +192,9 @@ function withScanOptions(cmd: Command): Command {
     .option('--no-interactive', tr('cli.opt.noInteractive', 'print results and exit without the interactive list'))
     .option('--demo', tr('cli.opt.demo', 'scan a built-in fake agent with deliberately bad config'))
     .option('-v, --verbose', tr('cli.opt.verbose', 'include why/fix in plain-text output'))
+    .option('--rescan', tr('cli.opt.rescan', 'scan every trace file again, even the ones unchanged since the last scan'))
+    .option('--no-state', tr('cli.opt.noState', 'do not read or write scan records and the risk register (~/.local/state/mala)'))
+    .option('--show-ignored', tr('cli.opt.showIgnored', 'also list findings you marked as false positives'))
     .addOption(new Option('--lang <locale>', tr('cli.opt.lang', 'interface language: en or zh-CN (default: from system)')).choices(LOCALES));
 }
 
@@ -210,6 +241,158 @@ program
     writeFileSync(file, JSON.stringify(db));
     const total = createCvePlugin(home).db.advisories;
     process.stdout.write(`${c.green('✔')} ${tr('cli.updateDb.done', 'Saved {count} advisories to {file} ({total} with the bundled snapshot).', { count: db.advisories.length, file: file.replace(home, '~'), total })}\n`);
+  });
+
+// ---------------------------------------------------------------------------
+// Inventory report
+// ---------------------------------------------------------------------------
+
+program
+  .command('report')
+  .description(tr('cli.cmd.report', 'inventory of what is wired into your agents: hooks and what they do, MCP servers, add-ons such as Git AI'))
+  .option('--json', tr('cli.opt.json', 'machine-readable JSON output'))
+  .option('--md', tr('cli.opt.md', 'Markdown output, e.g. mala report --md > agents.md'))
+  .option('--path <dir>', tr('cli.opt.path', 'project directory for project-level configs'), process.cwd())
+  .option('--agent <id...>', tr('cli.opt.agent', 'only scan these agents (e.g. claude-code)'))
+  .option('--plugin <spec...>', tr('cli.opt.plugin', 'load a plugin: npm package, .js/.mjs module or .json rule pack'))
+  .option('--no-config', tr('cli.opt.noConfig', 'ignore ~/.config/mala/config.json and .malarc.json'))
+  .addOption(new Option('--lang <locale>', tr('cli.opt.lang', 'interface language: en or zh-CN (default: from system)')).choices(LOCALES))
+  .action(async (opts: Opts & { md?: boolean }) => {
+    const home = homedir();
+    const cwd = resolve(opts.path);
+    const { plugins } = await loadPlugins({ ...opts, severity: 'low', interactive: false, state: false }, home, cwd);
+    const { buildInventory } = await import('./inventory.js');
+    const inv = await buildInventory({ home, cwd }, plugins, { agents: opts.agent });
+    if (opts.json) process.stdout.write(`${JSON.stringify(inv, null, 2)}\n`);
+    else {
+      const { renderInventoryText, renderInventoryMarkdown } = await import('./report/inventory.js');
+      process.stdout.write(opts.md ? renderInventoryMarkdown(inv, home) : renderInventoryText(inv, home));
+    }
+  });
+
+// ---------------------------------------------------------------------------
+// Risk register
+// ---------------------------------------------------------------------------
+
+const STATUS_COLOR: Record<RiskStatus, (s: string) => string> = { open: c.yellow, accepted: c.cyan, ignored: c.gray, resolved: c.green };
+const STATUS_EN: Record<RiskStatus, string> = { open: 'open', accepted: 'accepted', ignored: 'ignored', resolved: 'resolved' };
+const statusLabel = (s: RiskStatus) => tr(`risk.status.${s}`, STATUS_EN[s]);
+
+function riskLine(r: Risk): string {
+  const sev = r.severity === 'high' ? c.red : r.severity === 'medium' ? c.yellow : c.cyan;
+  const head = `  ${c.bold(r.id.padEnd(18))} ${STATUS_COLOR[r.status](padDisplay(statusLabel(r.status), 9))} ${sev(padDisplay(sevLabel(r.severity), 7))} ${r.title}`;
+  const lines = [head, `${' '.repeat(21)}${c.gray(r.location)}`];
+  const seen = tr('risk.seen', 'first seen {first} · last seen {last}', { first: r.firstSeen.slice(0, 10), last: r.lastSeen.slice(0, 10) });
+  const decided = r.reason ? ` · ${tr('risk.reason', 'reason: {reason}', { reason: r.reason })}` : '';
+  const until = r.until ? ` · ${tr('risk.until', 'until {date}', { date: r.until })}` : '';
+  const resolvedAt = r.resolvedAt ? ` · ${tr('risk.resolvedAt', 'gone since {date}', { date: r.resolvedAt.slice(0, 10) })}` : '';
+  lines.push(`${' '.repeat(21)}${c.gray(seen + decided + until + resolvedAt)}`);
+  return lines.join('\n');
+}
+
+function withRegister(fn: (reg: RiskRegister, dir: string) => void | boolean): void {
+  const dir = stateDir(homedir());
+  const reg = loadRisks(dir);
+  if (fn(reg, dir) !== false) saveRisks(dir, reg);
+}
+
+program
+  .command('risks')
+  .addOption(new Option('--lang <locale>', tr('cli.opt.lang', 'interface language: en or zh-CN (default: from system)')).choices(LOCALES))
+  .description(tr('cli.cmd.risks', 'list the risk register: every finding seen and what you decided about it'))
+  .addOption(new Option('--status <status...>', tr('cli.opt.status', 'only these statuses')).choices(['open', 'accepted', 'ignored', 'resolved']))
+  .option('--all', tr('cli.opt.allRisks', 'include resolved risks'))
+  .option('--json', tr('cli.opt.json', 'machine-readable JSON output'))
+  .action((opts: { status?: RiskStatus[]; all?: boolean; json?: boolean }) => {
+    const reg = loadRisks(stateDir(homedir()));
+    const wanted = new Set<RiskStatus>(opts.status ?? (opts.all ? ['open', 'accepted', 'ignored', 'resolved'] : ['open', 'accepted', 'ignored']));
+    const now = new Date();
+    const risks = Object.values(reg.risks)
+      .map((r) => (r.status === 'accepted' && !acceptanceActive(r, now) ? { ...r, status: 'open' as RiskStatus } : r))
+      .filter((r) => wanted.has(r.status))
+      .sort((a, b) => SEVERITY_ORDER[b.severity] - SEVERITY_ORDER[a.severity] || a.status.localeCompare(b.status) || a.title.localeCompare(b.title));
+    if (opts.json) {
+      process.stdout.write(`${JSON.stringify(risks, null, 2)}\n`);
+      return;
+    }
+    if (risks.length === 0) {
+      process.stdout.write(`${tr('risk.none', 'No risks recorded yet. Run `mala scan` first.')}\n`);
+      return;
+    }
+    const counts = new Map<RiskStatus, number>();
+    for (const r of Object.values(reg.risks)) counts.set(r.status, (counts.get(r.status) ?? 0) + 1);
+    process.stdout.write(`\n${risks.map(riskLine).join('\n\n')}\n\n`);
+    const summary = (['open', 'accepted', 'ignored', 'resolved'] as RiskStatus[]).map((s) => `${counts.get(s) ?? 0} ${statusLabel(s)}`).join(' · ');
+    process.stdout.write(`${c.gray(`  ${summary}`)}\n${c.gray(`  ${tr('risk.hint', 'mala accept <id> --reason "…"  ·  mala ignore <id> --reason "…"  ·  mala reopen <id>')}`)}\n\n`);
+  });
+
+function decide(ids: string[], apply: (r: Risk) => void, done: [key: string, en: string]): void {
+  withRegister((reg) => {
+    const { found, missing, ambiguous } = findRisks(reg, ids);
+    for (const id of missing) process.stderr.write(`${c.red('✖')} ${tr('risk.missing', 'No risk with id {id}. Run `mala risks` to see the ids.', { id })}\n`);
+    for (const id of ambiguous) process.stderr.write(`${c.red('✖')} ${tr('risk.ambiguous', '{id} matches more than one risk. Use more of the id.', { id })}\n`);
+    if (missing.length || ambiguous.length) process.exitCode = 1;
+    const stamp = new Date().toISOString();
+    for (const r of found) {
+      apply(r);
+      r.decidedAt = stamp;
+      process.stdout.write(`${c.green('✔')} ${tr(done[0], done[1], { id: r.id, title: r.title })}\n`);
+    }
+    return found.length > 0;
+  });
+}
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+program
+  .command('accept <id...>')
+  .addOption(new Option('--lang <locale>', tr('cli.opt.lang', 'interface language: en or zh-CN (default: from system)')).choices(LOCALES))
+  .description(tr('cli.cmd.accept', 'accept a known risk: it stays listed but no longer counts against the score or --fail-on'))
+  .requiredOption('--reason <text>', tr('cli.opt.reason', 'why (kept in the register)'))
+  .option('--until <date>', tr('cli.opt.until', 'the acceptance expires on this date (YYYY-MM-DD) and the risk is open again'))
+  .action((ids: string[], opts: { reason: string; until?: string }) => {
+    if (opts.until && !DATE.test(opts.until)) throw new Error(tr('risk.badDate', '--until takes a date like 2027-03-31'));
+    decide(ids, (r) => {
+      r.status = 'accepted';
+      r.reason = opts.reason;
+      if (opts.until) r.until = opts.until;
+      else delete r.until;
+    }, ['risk.accepted', 'Accepted {id}: {title}']);
+  });
+
+program
+  .command('ignore <id...>')
+  .addOption(new Option('--lang <locale>', tr('cli.opt.lang', 'interface language: en or zh-CN (default: from system)')).choices(LOCALES))
+  .description(tr('cli.cmd.ignore', 'mark a finding as a false positive: it is hidden and no longer counts'))
+  .requiredOption('--reason <text>', tr('cli.opt.reason', 'why (kept in the register)'))
+  .action((ids: string[], opts: { reason: string }) => {
+    decide(ids, (r) => {
+      r.status = 'ignored';
+      r.reason = opts.reason;
+      delete r.until;
+    }, ['risk.ignored', 'Marked {id} as a false positive: {title}']);
+  });
+
+program
+  .command('reopen <id...>')
+  .addOption(new Option('--lang <locale>', tr('cli.opt.lang', 'interface language: en or zh-CN (default: from system)')).choices(LOCALES))
+  .description(tr('cli.cmd.reopen', 'undo accept or ignore'))
+  .action((ids: string[]) => {
+    decide(ids, (r) => {
+      if (r.status !== 'resolved') r.status = 'open';
+      delete r.reason;
+      delete r.until;
+    }, ['risk.reopened', 'Reopened {id}: {title}']);
+  });
+
+program
+  .command('forget')
+  .addOption(new Option('--lang <locale>', tr('cli.opt.lang', 'interface language: en or zh-CN (default: from system)')).choices(LOCALES))
+  .description(tr('cli.cmd.forget', 'delete the scan records so the next scan reads every trace file again (the risk register is kept)'))
+  .action(() => {
+    const dir = stateDir(homedir());
+    saveTraceCache(dir, { version: 1, rules: '', files: {} });
+    process.stdout.write(`${c.green('✔')} ${tr('cli.forget.done', 'Scan records cleared.')}\n`);
   });
 
 program

@@ -50,6 +50,14 @@ export interface Finding {
   plugin: string;
   /** Taxonomy cross-references from the rule. */
   refs: Refs;
+  /**
+   * Where the finding stands in the risk register (set when mala keeps state):
+   * new (first seen in this scan), open, accepted (a known risk you chose to live with)
+   * or ignored (a false positive). Accepted and ignored findings do not count against the score.
+   */
+  status?: 'new' | 'open' | 'accepted' | 'ignored';
+  /** Reason given when the finding was accepted or ignored. */
+  statusReason?: string;
 }
 
 export interface ScanContext {
@@ -79,6 +87,8 @@ export interface CommandTarget extends TargetBase {
   source: 'hook' | 'mcp' | 'statusline' | 'other';
   /** Hook event name, when source is "hook". */
   event?: string;
+  /** Tool-name matcher of the hook group, e.g. "Bash" or "Write|Edit". */
+  matcher?: string;
 }
 
 /** An MCP server definition. */
@@ -143,7 +153,44 @@ export interface TraceLineTarget extends TargetBase {
   section?: string;
 }
 
+/**
+ * A third-party tool that plugs into agents from the outside, such as Git AI: a black box
+ * whose footprint mala can still measure. Collected by an adapter with `kind: 'tool'`.
+ */
+export interface ToolTarget extends TargetBase {
+  kind: 'tool';
+  /** e.g. "git-ai" */
+  id: string;
+  name: string;
+  version?: string;
+  homepage?: string;
+  /** Where it lives, e.g. "~/.git-ai". */
+  home: string;
+  /** Hooks it installed into agents, per config file. */
+  integrations: Array<{ agent: string; file: string; hooks: number; events: string[] }>;
+  /** Lines it added to shell startup files. */
+  shellRc: Array<{ file: string; line: number; text: string }>;
+  /** Global git config entries that point at it. */
+  gitConfig: Array<{ file: string; key: string; value: string }>;
+  /** Commands it puts ahead of the system's on PATH, e.g. its own `git`. */
+  shims: string[];
+  /** Where it keeps data, with sizes; SQLite stores list their tables and row counts. */
+  dataStores: Array<{ path: string; bytes: number; tables?: Array<{ name: string; rows: number }> }>;
+  /** Its own settings, as read from its config file. */
+  settings: Record<string, unknown>;
+  /** The settings say telemetry is off. */
+  telemetryOff?: boolean;
+  /**
+   * Hosts its logs show it contacting: log lines with a request to the host, lines saying
+   * a request failed or went through, what the requests carried, and the event names logged.
+   */
+  network: Array<{ host: string; requests: number; failed: number; sent: number; carries: string[]; events: string[] }>;
+  /** Its processes running now. */
+  processes: Array<{ pid: number; command: string }>;
+}
+
 export type Target =
+  | ToolTarget
   | CommandTarget
   | McpServerTarget
   | SettingsTarget
@@ -208,6 +255,14 @@ export interface AgentAdapter {
   id: string;
   /** e.g. "Claude Code" */
   name: string;
+  /**
+   * "agent" (default) for a coding agent; "tool" for something that plugs into agents
+   * from the outside (Git AI). Tools are listed apart from agents, and `owns` lets the
+   * report attribute the hooks they installed.
+   */
+  kind?: 'agent' | 'tool';
+  /** For tools: whether a hook or MCP command found in an agent's config belongs to this tool. */
+  owns?(command: string): boolean;
   /** Whether the agent is installed / has config on this machine. */
   detect(ctx: ScanContext): Promise<boolean>;
   /** Collect config-level targets: commands, MCP servers, settings, instructions, plugins. */

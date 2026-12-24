@@ -40,7 +40,7 @@ export interface DeclarativePack {
   rules: DeclarativeRule[];
 }
 
-const KINDS: TargetKind[] = ['command', 'mcp-server', 'settings', 'instruction', 'plugin', 'package', 'trace-line'];
+const KINDS: TargetKind[] = ['command', 'mcp-server', 'settings', 'instruction', 'plugin', 'package', 'trace-line', 'tool'];
 const SEVERITIES: Severity[] = ['high', 'medium', 'low'];
 
 /** The text a declarative rule matches against, per target kind. */
@@ -64,6 +64,8 @@ function subject(t: Target, field?: DeclarativeRule['field']): string {
       return `${t.ecosystem}:${t.name}${t.version ? `@${t.version}` : ''}`;
     case 'trace-line':
       return t.text;
+    case 'tool':
+      return [t.id, t.name, ...t.network.map((n) => n.host)].join(' ');
   }
 }
 

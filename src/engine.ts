@@ -1,4 +1,6 @@
 import { createReadStream } from 'node:fs';
+import { stat } from 'node:fs/promises';
+import { createHash, type Hash } from 'node:crypto';
 import { createInterface } from 'node:readline';
 import * as zlib from 'node:zlib';
 import {
@@ -18,7 +20,9 @@ import {
 } from './types.js';
 import { shortHash, tildify } from './util.js';
 import { score } from './score.js';
-import { addMessages, tr } from './i18n/index.js';
+import { addMessages, getLocale, tr } from './i18n/index.js';
+import type { CachedFinding, ScannedFile, TraceCache } from './state.js';
+import { isSqliteFile, loadSqlite, type SqliteModule } from './sqlite.js';
 
 export interface ScanOptions {
   /** Categories to scan. Defaults to all. */
@@ -27,19 +31,34 @@ export interface ScanOptions {
   disable?: string[];
   /** Agent ids to scan. Defaults to every detected agent. */
   agents?: string[];
+  /**
+   * Trace files scanned before (see state.ts). Unchanged files are skipped and their
+   * recorded findings reused; logs that only grew are scanned from where the last scan stopped.
+   * The object is updated in place; the caller saves it.
+   */
+  traceCache?: TraceCache;
+  /** Ignore what traceCache says and scan every file again (it is still updated). */
+  rescan?: boolean;
 }
 
 export type ScanEvent =
-  | { type: 'agents'; agents: Array<{ id: string; name: string }> }
+  | { type: 'agents'; agents: Array<{ id: string; name: string; kind?: 'agent' | 'tool' }> }
   | { type: 'stage'; category: Category; status: 'running' | 'done'; count?: number }
   | { type: 'progress'; category: Category; done: number; total: number };
 
 export interface ScanResult {
   findings: Finding[];
   score: number;
-  agents: Array<{ id: string; name: string }>;
+  /** Detected agents, and tools that plug into them (kind "tool"). */
+  agents: Array<{ id: string; name: string; kind?: 'agent' | 'tool' }>;
   plugins: Array<{ name: string; version?: string; rules: number; agents: number }>;
-  stats: { targets: number; traceFiles: number; traceLines: number; rules: number };
+  /**
+   * traceLines counts lines read in this scan; traceCached counts files skipped
+   * because they had not changed since the last scan.
+   */
+  stats: { targets: number; traceFiles: number; traceLines: number; traceCached: number; rules: number };
+  /** Risks from the register that were open last time and are no longer found (set by the CLI). */
+  resolved?: number;
   /** Rules that threw. A broken plugin rule never aborts the scan. */
   errors: string[];
   durationMs: number;
@@ -61,6 +80,7 @@ export function defaultCategory(t: Target): Category {
       return 'perms';
     case 'instruction':
     case 'plugin':
+    case 'tool':
       return 'plugins';
     case 'package':
       return 'vulns';
@@ -120,10 +140,38 @@ export class Registry {
 
 class Collector {
   private readonly byKey = new Map<string, Finding>();
-  readonly errors: string[] = [];
-  private readonly noted = new Set<string>();
+  readonly errors: string[];
+  private readonly noted: Set<string>;
 
-  constructor(private readonly categories: Set<Category>) {}
+  /** A child collector (one per trace file) shares its parent's errors. */
+  constructor(
+    private readonly categories: Set<Category>,
+    parent?: Collector,
+  ) {
+    this.errors = parent?.errors ?? [];
+    this.noted = parent?.noted ?? new Set();
+  }
+
+  child(): Collector {
+    return new Collector(this.categories, this);
+  }
+
+  /** Findings with the keys they dedupe on, to record per file. */
+  entries(): CachedFinding[] {
+    return [...this.byKey].map(([dedupe, finding]) => ({ dedupe, finding }));
+  }
+
+  /** Add findings recorded elsewhere (another file, an earlier scan), collapsing duplicates. */
+  merge(entries: CachedFinding[]): void {
+    for (const { dedupe, finding } of entries) {
+      const existing = this.byKey.get(dedupe);
+      if (existing) existing.occurrences += finding.occurrences;
+      else {
+        this.byKey.set(dedupe, { ...finding, refs: { ...finding.refs } });
+        this.ids.add(finding.id);
+      }
+    }
+  }
 
   /** Record a message once per key. */
   note(key: string, message: string): void {
@@ -157,7 +205,7 @@ class Collector {
       return;
     }
     this.byKey.set(dedupe, {
-      id: `${rule.id}-${shortHash(dedupe).slice(0, 6)}`,
+      id: this.stableId(rule.id, m.key !== undefined ? `k\0${shortHash(m.key)}` : `${location}\0${m.evidence ?? ''}`),
       rule: rule.id,
       severity: m.severity ?? rule.severity,
       category,
@@ -173,6 +221,21 @@ class Collector {
     });
   }
 
+  private readonly ids = new Set<string>();
+
+  /**
+   * Finding ids are what the risk register remembers, so they must not change with the
+   * interface language: they hash the rule, location and evidence, never the (translated)
+   * title. Two different matches with the same location and evidence get -2, -3, ….
+   */
+  private stableId(rule: string, basis: string): string {
+    const base = `${rule}-${shortHash(`${rule}\0${basis}`).slice(0, 6)}`;
+    let id = base;
+    for (let n = 2; this.ids.has(id); n++) id = `${base}-${n}`;
+    this.ids.add(id);
+    return id;
+  }
+
   findings(): Finding[] {
     return [...this.byKey.values()].sort(
       (a, b) => SEVERITY_ORDER[b.severity] - SEVERITY_ORDER[a.severity] || CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category) || a.title.localeCompare(b.title),
@@ -185,25 +248,97 @@ function traceLocation(t: Extract<Target, { kind: 'trace-line' }>): string {
   return t.line > 1 ? `${t.location} → ${t.section}, line ${t.line}` : `${t.location} → ${t.section}`;
 }
 
-/** Trace files that are SQLite databases (Codex keeps thread history and logs this way). */
-export function isSqliteFile(file: string): boolean {
-  return /\.(?:sqlite3?|db)$/.test(file);
+export { isSqliteFile } from './sqlite.js';
+
+/** Where a plain-text log was left off: bytes and lines up to the last complete line, and their SHA-256. */
+interface Resume {
+  offset: number;
+  lines: number;
+  sha256: string;
 }
 
-async function scanTraceFile(file: string, agent: string, ctx: ScanContext, rules: Registered[], out: Collector): Promise<number> {
-  if (isSqliteFile(file)) return scanSqliteFile(file, agent, ctx, rules, out);
-  const location = tildify(file, ctx.home);
-  // Compressed transcripts (Codex stores sessions as .jsonl.zst) are decompressed on the fly.
+interface Scanned {
+  /** Lines read in this scan. */
+  read: number;
+  record?: Pick<ScannedFile, 'sha256' | 'offset' | 'lines' | 'tables'>;
+  /** The file no longer starts with what the last scan saw. */
+  mismatch?: boolean;
+}
+
+const isCompressed = (file: string) => file.endsWith('.zst') || file.endsWith('.gz');
+
+/**
+ * Plain-text traces, split on newlines by hand so the byte offset of every line is known.
+ * With `resume`, the first `resume.offset` bytes are only hashed: if they match the last
+ * scan, rules run on the rest; if not, the caller scans the file again from the start.
+ */
+async function scanPlainFile(file: string, agent: string, location: string, rules: Registered[], out: Collector, resume?: Resume): Promise<Scanned> {
+  const hash = createHash('sha256');
+  let offset = 0; // bytes hashed, always ending at a newline
+  let line = resume?.lines ?? 0;
+  let read = 0;
+  let pending: Buffer = Buffer.alloc(0);
+  const skip = resume?.offset ?? 0;
+  const emit = (buf: Buffer, from: number, to: number) => {
+    const end = to > from && buf[to - 1] === 0x0d ? to - 1 : to;
+    line++;
+    read++;
+    const target: Target = { kind: 'trace-line', agent, file, line, text: buf.toString('utf8', from, end), location };
+    for (const r of rules) out.apply(r, target);
+  };
+  const stream = createReadStream(file);
+  try {
+    for await (const chunk of stream as AsyncIterable<Buffer>) {
+      let buf = chunk;
+      if (offset < skip) {
+        const take = Math.min(skip - offset, buf.length);
+        hash.update(buf.subarray(0, take));
+        offset += take;
+        buf = buf.subarray(take);
+        if (offset < skip) continue;
+        if (hash.copy().digest('hex') !== resume!.sha256) {
+          stream.destroy();
+          return { read: 0, mismatch: true };
+        }
+        if (buf.length === 0) continue;
+      }
+      if (pending.length > 0) buf = Buffer.concat([pending, buf]);
+      let from = 0;
+      for (let nl = buf.indexOf(0x0a); nl !== -1; nl = buf.indexOf(0x0a, from)) {
+        emit(buf, from, nl);
+        from = nl + 1;
+      }
+      if (from > 0) {
+        hash.update(buf.subarray(0, from));
+        offset += from;
+      }
+      pending = from === 0 ? buf : buf.subarray(from);
+    }
+  } catch {
+    /* unreadable or vanished mid-scan: keep what we have, record nothing */
+    return { read };
+  }
+  if (offset < skip) return { read: 0, mismatch: true }; // file shrank
+  const complete = line;
+  // A last line without a newline may still be being written: scan it now, and again next time.
+  if (pending.length > 0) emit(pending, 0, pending.length);
+  return { read, record: { sha256: hash.digest('hex'), offset, lines: complete } };
+}
+
+/** Compressed traces (Codex stores sessions as .jsonl.zst), decompressed on the fly; the hash covers the compressed bytes. */
+async function scanCompressedFile(file: string, agent: string, location: string, rules: Registered[], out: Collector): Promise<Scanned> {
   const raw = createReadStream(file);
-  let input: NodeJS.ReadableStream & { setEncoding(e: BufferEncoding): unknown } = raw;
+  const hash = createHash('sha256');
+  raw.on('data', (c) => hash.update(c));
+  let input: NodeJS.ReadableStream & { setEncoding(e: BufferEncoding): unknown };
   if (file.endsWith('.zst')) {
     if (typeof zlib.createZstdDecompress !== 'function') {
       raw.destroy();
       out.note('zstd', `Skipped .zst traces: Node ${process.versions.node} has no zstd support (needs 22.15+).`);
-      return 0;
+      return { read: 0 };
     }
     input = raw.pipe(zlib.createZstdDecompress());
-  } else if (file.endsWith('.gz')) input = raw.pipe(zlib.createGunzip());
+  } else input = raw.pipe(zlib.createGunzip());
   input.setEncoding('utf8');
   const rl = createInterface({ input, crlfDelay: Infinity });
   let line = 0;
@@ -214,34 +349,102 @@ async function scanTraceFile(file: string, agent: string, ctx: ScanContext, rule
       for (const r of rules) out.apply(r, target);
     }
   } catch {
-    /* unreadable or vanished mid-scan: keep what we have */
+    return { read: line };
   }
-  return line;
+  return { read: line, record: { sha256: hash.digest('hex'), lines: line } };
 }
 
-type SqliteModule = typeof import('node:sqlite');
-let sqliteModule: Promise<SqliteModule | undefined> | undefined;
+async function statOf(file: string): Promise<{ size: number; mtimeMs: number } | undefined> {
+  try {
+    const s = await stat(file);
+    return { size: s.size, mtimeMs: s.mtimeMs };
+  } catch {
+    return undefined;
+  }
+}
 
-/** node:sqlite, loaded on first use with its experimental warning silenced (it would garble the TUI). */
-function loadSqlite(): Promise<SqliteModule | undefined> {
-  sqliteModule ??= (async () => {
-    const emit = process.emitWarning;
-    process.emitWarning = ((warning: string | Error, ...rest: unknown[]) => {
-      const text = typeof warning === 'string' ? warning : warning.message;
-      if (/SQLite/i.test(text)) return;
-      return (emit as (...a: unknown[]) => void).call(process, warning, ...rest);
-    }) as typeof process.emitWarning;
-    try {
-      // Built at runtime: bundlers strip the node: prefix, and node:sqlite only exists with it.
-      const specifier = ['node', 'sqlite'].join(':');
-      return (await import(specifier)) as SqliteModule;
-    } catch {
-      return undefined;
-    } finally {
-      process.emitWarning = emit;
+/**
+ * Scan one trace file, reusing the last scan when the file has not changed:
+ *   same size and mtime        → skipped without reading;
+ *   same SHA-256               → skipped after hashing (touched, not changed);
+ *   plain-text log that grew   → only the new lines are scanned;
+ *   anything else              → scanned again from the start.
+ */
+async function scanTraceFile(
+  file: string,
+  agent: string,
+  ctx: ScanContext,
+  rules: Registered[],
+  out: Collector,
+  cache?: TraceCache,
+  rescan = false,
+): Promise<{ read: number; cached: boolean }> {
+  const location = tildify(file, ctx.home);
+  const st = await statOf(file);
+  if (!st) {
+    if (cache) delete cache.files[file];
+    return { read: 0, cached: false };
+  }
+  const sqlite = isSqliteFile(file);
+  const wal = sqlite ? await statOf(`${file}-wal`) : undefined;
+  const prev = cache && !rescan ? cache.files[file] : undefined;
+  const reuse = prev && prev.agent === agent ? prev : undefined;
+  const sameWal = (a?: { size: number; mtimeMs: number }, b?: { size: number; mtimeMs: number }) => (a?.size ?? -1) === (b?.size ?? -1) && (a?.mtimeMs ?? -1) === (b?.mtimeMs ?? -1);
+  const keep = (r: ScannedFile) => {
+    out.merge(r.findings);
+    if (cache) cache.files[file] = { ...r, size: st.size, mtimeMs: st.mtimeMs, ...(wal ? { wal } : {}) };
+    return { read: 0, cached: true };
+  };
+
+  if (reuse && reuse.size === st.size && reuse.mtimeMs === st.mtimeMs && sameWal(reuse.wal, wal)) return keep(reuse);
+
+  let fileOut = out.child();
+  let result: Scanned;
+  if (sqlite) {
+    const r = await scanSqliteFile(file, agent, location, rules, fileOut, reuse?.tables);
+    if (r) for (const t of Object.values(r.tables)) fileOut.merge(t.findings);
+    // The hash of the whole file is the hash of its table hashes.
+    const sha256 = r ? createHash('sha256').update(Object.entries(r.tables).map(([n, t]) => `${n}:${t.maxRowid}:${t.sha256}`).sort().join('\n')).digest('hex') : '';
+    result = { read: r?.lines ?? 0, record: r ? { sha256, lines: r.lines, tables: r.tables } : undefined };
+  } else if (isCompressed(file)) {
+    result = await scanCompressedFile(file, agent, location, rules, fileOut);
+    if (reuse && result.record?.sha256 === reuse.sha256) {
+      // Same bytes, new mtime: the findings are the ones already recorded.
+      return { ...keep(reuse), read: result.read };
     }
-  })();
-  return sqliteModule;
+  } else {
+    const resume = reuse?.offset !== undefined && st.size >= reuse.offset ? { offset: reuse.offset, lines: reuse.lines, sha256: reuse.sha256 } : undefined;
+    if (resume) {
+      // Earlier lines keep their findings; a partial last line from the last scan is in the tail.
+      result = await scanPlainFile(file, agent, location, rules, fileOut, resume);
+      if (!result.mismatch && result.record) {
+        if (result.read === 0 && result.record.offset === reuse!.offset) return keep(reuse!);
+        // Earlier findings first, so a repeated secret keeps the location where it first appeared.
+        const combined = out.child();
+        combined.merge(reuse!.findings.filter((f) => !isPartialLine(f.finding, location, reuse!.lines)));
+        combined.merge(fileOut.entries());
+        fileOut = combined;
+      } else fileOut = out.child();
+    } else result = { read: 0, mismatch: true };
+    if (result.mismatch) result = await scanPlainFile(file, agent, location, rules, fileOut);
+  }
+
+  const entries = fileOut.entries();
+  out.merge(entries);
+  if (cache) {
+    if (result.record) cache.files[file] = { agent, size: st.size, mtimeMs: st.mtimeMs, ...(wal ? { wal } : {}), ...result.record, scannedAt: new Date().toISOString(), findings: entries };
+    else delete cache.files[file];
+  }
+  return { read: result.read, cached: false };
+}
+
+/**
+ * A finding the last scan made on a last line that had no newline yet. That line is read
+ * again with the tail, so its old finding is dropped. Keyed findings (secrets) carry the
+ * location of their first occurrence only; a repeat there may count once more.
+ */
+function isPartialLine(f: Finding, location: string, lines: number): boolean {
+  return f.location === `${location}:${lines + 1}`;
 }
 
 /** Text of a cell: strings as is; blobs decompressed (zstd, gzip) and decoded when they hold text. */
@@ -262,58 +465,164 @@ function cellText(v: unknown): string | undefined {
 
 const quoteIdent = (s: string) => `"${s.replace(/"/g, '""')}"`;
 
-async function scanSqliteFile(file: string, agent: string, ctx: ScanContext, rules: Registered[], out: Collector): Promise<number> {
+export interface SqliteTables {
+  /** Per table: the highest rowid scanned, the SHA-256 of every row up to it, and the table's findings. */
+  [table: string]: { maxRowid: number; sha256: string; findings: CachedFinding[] };
+}
+
+function hashRow(hash: Hash, id: unknown, row: Record<string, unknown>): void {
+  hash.update(String(id));
+  for (const v of Object.values(row)) {
+    hash.update('\x1f');
+    if (v instanceof Uint8Array) hash.update(v);
+    else hash.update(String(v));
+  }
+  hash.update('\x1e');
+}
+
+/**
+ * SQLite traces, read-only. Tables with a rowid resume where the last scan stopped:
+ * rows up to the recorded rowid are only hashed, and if they are unchanged, rules run
+ * on the newer rows alone. A table whose old rows changed is scanned again in full.
+ * Returns undefined when the database could not be read (so nothing is recorded for it).
+ */
+async function scanSqliteFile(
+  file: string,
+  agent: string,
+  location: string,
+  rules: Registered[],
+  out: Collector,
+  prev?: SqliteTables,
+): Promise<{ lines: number; tables: SqliteTables } | undefined> {
   const sqlite = await loadSqlite();
   if (!sqlite) {
     out.note('sqlite', `Skipped SQLite traces: Node ${process.versions.node} has no node:sqlite (needs 22.13+).`);
-    return 0;
+    return undefined;
   }
-  const location = tildify(file, ctx.home);
   let db: InstanceType<SqliteModule['DatabaseSync']>;
   try {
     db = new sqlite.DatabaseSync(file, { readOnly: true });
   } catch {
-    return 0; // locked, encrypted or not a database
+    return undefined; // locked, encrypted or not a database
   }
   let lines = 0;
   let rows = 0;
+  const tables: SqliteTables = {};
+  let tableOut = out.child();
+  const scanRow = (name: string, id: unknown, row: Record<string, unknown>) => {
+    for (const [col, v] of Object.entries(row)) {
+      if (col === '__mala_rowid') continue;
+      const text = cellText(v);
+      if (!text) continue;
+      const section = `${name}.${col} row ${String(id)}`;
+      let line = 0;
+      for (const t of text.split('\n')) {
+        line++;
+        const target: Target = { kind: 'trace-line', agent, file, line, text: t, location, section };
+        for (const r of rules) tableOut.apply(r, target);
+      }
+      lines += line;
+    }
+  };
+  // Let the TUI repaint during big databases.
+  const tick = async () => {
+    if (++rows % 5000 === 0) await new Promise((r) => setImmediate(r));
+  };
   try {
-    const tables = db.prepare("SELECT name, sql FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_sqlx_%'").all() as Array<{ name: string; sql: string | null }>;
-    for (const { name, sql } of tables) {
-      const withoutRowid = /WITHOUT\s+ROWID/i.test(sql ?? '');
+    const list = db.prepare("SELECT name, sql FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_sqlx_%'").all() as Array<{ name: string; sql: string | null }>;
+    for (const { name, sql } of list) {
+      tableOut = out.child();
+      if (/WITHOUT\s+ROWID/i.test(sql ?? '')) {
+        let stmt;
+        try {
+          stmt = db.prepare(`SELECT * FROM ${quoteIdent(name)}`);
+          stmt.setReadBigInts(true); // integers past 2^53 (nanosecond timestamps) would throw
+        } catch {
+          continue;
+        }
+        let ordinal = 0;
+        for (const row of stmt.iterate() as Iterable<Record<string, unknown>>) {
+          scanRow(name, ++ordinal, row);
+          await tick();
+        }
+        tables[name] = { maxRowid: 0, sha256: '', findings: tableOut.entries() };
+        continue;
+      }
       let stmt;
       try {
-        stmt = db.prepare(`SELECT ${withoutRowid ? '' : 'rowid AS __mala_rowid, '}* FROM ${quoteIdent(name)}`);
+        stmt = db.prepare(`SELECT rowid AS __mala_rowid, * FROM ${quoteIdent(name)} ORDER BY rowid`);
+        stmt.setReadBigInts(true); // integers past 2^53 (nanosecond timestamps) would throw
       } catch {
         continue; // virtual tables without their module, etc.
       }
-      let ordinal = 0;
+      const before = prev?.[name];
+      const hash = createHash('sha256');
+      let maxRowid = 0;
+      let resumed = !before; // nothing to check: scan every row
+      let full = false;
       for (const row of stmt.iterate() as Iterable<Record<string, unknown>>) {
-        ordinal++;
-        const id = withoutRowid ? ordinal : row.__mala_rowid;
-        for (const [col, v] of Object.entries(row)) {
-          if (col === '__mala_rowid') continue;
-          const text = cellText(v);
-          if (!text) continue;
-          const section = `${name}.${col} row ${String(id)}`;
-          let line = 0;
-          for (const t of text.split('\n')) {
-            line++;
-            const target: Target = { kind: 'trace-line', agent, file, line, text: t, location, section };
-            for (const r of rules) out.apply(r, target);
+        const id = Number(row.__mala_rowid);
+        if (!resumed && id > before!.maxRowid) {
+          if (hash.copy().digest('hex') !== before!.sha256) {
+            full = true;
+            break;
           }
-          lines += line;
+          resumed = true;
         }
-        // Let the TUI repaint during big databases.
-        if (++rows % 5000 === 0) await new Promise((r) => setImmediate(r));
+        hashRow(hash, id, row);
+        maxRowid = id;
+        if (resumed) scanRow(name, id, row);
+        await tick();
       }
+      if (!full && !resumed) {
+        // No new rows: unchanged only if the old rows hash the same.
+        if (hash.copy().digest('hex') === before!.sha256 && maxRowid === before!.maxRowid) {
+          tables[name] = before!;
+          continue;
+        }
+        full = true;
+      }
+      if (full) {
+        // Old rows changed: scan the whole table again.
+        tableOut = out.child();
+        const again = createHash('sha256');
+        maxRowid = 0;
+        for (const row of stmt.iterate() as Iterable<Record<string, unknown>>) {
+          const id = Number(row.__mala_rowid);
+          hashRow(again, id, row);
+          maxRowid = id;
+          scanRow(name, id, row);
+          await tick();
+        }
+        tables[name] = { maxRowid, sha256: again.digest('hex'), findings: tableOut.entries() };
+        continue;
+      }
+      // Old rows unchanged: their findings stay, before the new rows' (a repeated secret keeps its first place).
+      const merged = out.child();
+      if (before) merged.merge(before.findings);
+      merged.merge(tableOut.entries());
+      tables[name] = { maxRowid, sha256: hash.digest('hex'), findings: merged.entries() };
     }
   } catch (e) {
     out.note(`sqlite:${file}`, `${location}: ${(e as Error).message}`);
+    return undefined;
   } finally {
     db.close();
   }
-  return lines;
+  return { lines, tables };
+}
+
+/** Bump when the way traces are read or findings are recorded changes. */
+const TRACE_FORMAT = 2;
+
+/**
+ * Fingerprint of everything that decides a trace file's findings: the rules (their code
+ * included), plugin versions, scanned categories and the language findings are written in.
+ */
+export function traceRulesFingerprint(rules: Registered[], registry: Registry, categories: Set<Category>): string {
+  const versions = new Map(registry.plugins.map((p) => [p.name, p.version ?? '']));
+  const parts = rules.map(({ rule, plugin }) => `${plugin}@${versions.get(plugin)}:${rule.id}:${rule.severity}:${rule.category ?? ''}:${shortHash(String(rule.check))}`);
+  return shortHash([TRACE_FORMAT, getLocale(), [...categories].sort().join(','), ...parts.sort()].join('\n'));
 }
 
 export async function runScan(ctx: ScanContext, plugins: MalaPlugin[], options: ScanOptions = {}, onEvent: (e: ScanEvent) => void = () => {}): Promise<ScanResult> {
@@ -331,7 +640,7 @@ export async function runScan(ctx: ScanContext, plugins: MalaPlugin[], options: 
       out.errors.push(`agent ${a.id} detect: ${(e as Error).message}`);
     }
   }
-  onEvent({ type: 'agents', agents: agents.map((a) => ({ id: a.id, name: a.name })) });
+  onEvent({ type: 'agents', agents: agents.map((a) => ({ id: a.id, name: a.name, ...(a.kind ? { kind: a.kind } : {}) })) });
 
   // Config-level targets.
   const targets: Target[] = [];
@@ -353,6 +662,7 @@ export async function runScan(ctx: ScanContext, plugins: MalaPlugin[], options: 
   // Traces, streamed line by line.
   let traceFiles = 0;
   let traceLines = 0;
+  let traceCached = 0;
   const traceRules = registry.rulesByKind.get('trace-line') ?? [];
   if (categories.has('traces')) {
     onEvent({ type: 'stage', category: 'traces', status: 'running' });
@@ -365,11 +675,29 @@ export async function runScan(ctx: ScanContext, plugins: MalaPlugin[], options: 
       }
     }
     traceFiles = files.length;
+    const cache = options.traceCache;
+    if (cache) {
+      const fp = traceRulesFingerprint(traceRules, registry, categories);
+      if (cache.rules !== fp) {
+        cache.rules = fp;
+        cache.files = {};
+      }
+    }
     let done = 0;
     for (const { file, agent } of files) {
-      if (traceRules.length > 0) traceLines += await scanTraceFile(file, agent, ctx, traceRules, out);
+      if (traceRules.length > 0) {
+        const r = await scanTraceFile(file, agent, ctx, traceRules, out, cache, options.rescan);
+        traceLines += r.read;
+        if (r.cached) traceCached++;
+      }
       done++;
       onEvent({ type: 'progress', category: 'traces', done, total: files.length });
+    }
+    // Forget files the scanned agents no longer list (deleted sessions, rotated logs).
+    if (cache) {
+      const listed = new Set(files.map((f) => f.file));
+      const scanned = new Set(agents.map((a) => a.id));
+      for (const [file, rec] of Object.entries(cache.files)) if (!listed.has(file) && scanned.has(rec.agent)) delete cache.files[file];
     }
     onEvent({ type: 'stage', category: 'traces', status: 'done', count: counts('traces') });
   }
@@ -378,9 +706,9 @@ export async function runScan(ctx: ScanContext, plugins: MalaPlugin[], options: 
   return {
     findings,
     score: score(findings),
-    agents: agents.map((a) => ({ id: a.id, name: a.name })),
+    agents: agents.map((a) => ({ id: a.id, name: a.name, ...(a.kind ? { kind: a.kind } : {}) })),
     plugins: registry.plugins,
-    stats: { targets: targets.length, traceFiles, traceLines, rules: registry.ruleCount },
+    stats: { targets: targets.length, traceFiles, traceLines, traceCached, rules: registry.ruleCount },
     errors: out.errors,
     durationMs: Date.now() - started,
   };

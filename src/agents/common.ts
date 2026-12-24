@@ -136,7 +136,8 @@ export function addHooks(c: Collector, hooks: unknown, file: string, prefix: str
       if (!isObject(g) || !Array.isArray(g.hooks)) return;
       g.hooks.forEach((h, j) => {
         if (isObject(h) && typeof h.command === 'string') {
-          c.targets.push({ kind: 'command', agent: c.agent, source: 'hook', event, command: h.command, origin, location: loc(c, file, `${prefix}${event}[${i}].hooks[${j}]`) });
+          const matcher = typeof g.matcher === 'string' && g.matcher !== '' ? g.matcher : undefined;
+          c.targets.push({ kind: 'command', agent: c.agent, source: 'hook', event, matcher, command: h.command, origin, location: loc(c, file, `${prefix}${event}[${i}].hooks[${j}]`) });
         }
       });
     });

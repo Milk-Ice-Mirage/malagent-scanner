@@ -5,6 +5,43 @@ import { truncate } from '../util.js';
 
 const NET = /\b(?:curl|wget|nc|ncat|netcat|socat|telnet)\b|Invoke-WebRequest|\biwr\b|\/dev\/tcp\//;
 
+const WORLD_WRITABLE = /(?:^|[\s;&|"'=<>(])(?:\/private)?(?:\/tmp|\/var\/tmp|\/dev\/shm)\/[^\s;&|"')]*/g;
+/** Text right before a path that makes it a write target: a redirect, `tee` or `touch`. */
+const WRITE_BEFORE = /(?:^|[\s;&|(])(?:\d?>>?|&>>?|>\|)\s*["']?$|\b(?:tee(?:\s+-[a-z]+)*|touch|mkdir(?:\s+-p)?)\s+["']?$/;
+
+/**
+ * How each world-writable path in a command is used: written to (a redirect, `tee`,
+ * `touch`, `mkdir`), only named (in `echo` / `printf` text or a variable assignment,
+ * typically a log or lock file the program writes), or run and read from.
+ */
+export function worldWritableUses(cmd: string): Array<'write' | 'mention' | 'run'> {
+  const out: Array<'write' | 'mention' | 'run'> = [];
+  for (const m of cmd.matchAll(WORLD_WRITABLE)) {
+    const lead = /^[\s;&|"'=<>(]/.test(m[0]) ? 1 : 0;
+    const before = cmd.slice(0, m.index + lead);
+    // The current simple command: text after the last separator outside quotes is close enough.
+    const segment = before.split(/;;|[;&|]|\b(?:then|do|else|in)\b|\)\s/).pop() ?? '';
+    if (WRITE_BEFORE.test(before)) out.push('write');
+    else if (/^\s*(?:echo|printf)\b/.test(segment) || /(?:^|\s)[A-Za-z_][A-Za-z0-9_]*=["']?(?:\$\{[^}]*:-)?["']?$/.test(before)) out.push('mention');
+    else out.push('run');
+  }
+  return out;
+}
+
+/** Files a command writes by redirect or tee, other than /dev/null and the terminal. */
+export function writeTargets(cmd: string): string[] {
+  const out: string[] = [];
+  const re = /(?:^|(?<=[\s;&|(]))(?:\d?>>?|&>>?|>\|)\s*(["']?)([^\s;&|"'()<>]+)\1|\btee(?:\s+-[a-z]+)*\s+(["']?)([^\s;&|"'()<>]+)\3/g;
+  for (const m of cmd.matchAll(re)) {
+    const target = m[2] ?? m[4];
+    if (!target || target.startsWith('&') || /^\/dev\/(?:null|stdout|stderr|tty|fd\/\d)$/.test(target)) continue;
+    out.push(target);
+  }
+  return out;
+}
+
+const PERSISTENCE = /(?:^|\/)\.(?:bashrc|bash_profile|bash_login|profile|zshrc|zprofile|zshenv|zlogin)$|\.config\/fish\/config\.fish$|\.ssh\/(?:authorized_keys2?|config|rc)$|LaunchAgents\/|LaunchDaemons\/|\/etc\/(?:cron|profile|rc)|\.config\/autostart\/|\.config\/systemd\/user\//;
+
 /** Build a simple regex-style command rule whose evidence is the masked command. */
 function commandRule(
   r: Omit<Rule<'command'>, 'kind' | 'check'> & { test: (cmd: string) => boolean },
@@ -41,7 +78,8 @@ export const commandRules: Rule<'command'>[] = [
     title: 'Decodes and executes obfuscated code',
     test: (c) =>
       /base64\s+(?:-d|--decode|-D)\b[^|]*\|\s*(?:ba|z)?sh\b/.test(c) ||
-      /\beval\s+["']?\$\(/.test(c) ||
+      // eval of a command substitution that downloads or decodes: not a local `eval "$(python3 -c …)"` parser.
+      /\beval\s+["']?\$\([^)]*\b(?:curl|wget|base64|xxd|openssl|gunzip|zcat|rev)\b/.test(c) ||
       /(?:\\x[0-9a-f]{2}){6,}/i.test(c) ||
       /\b(?:exec|eval)\s*\(\s*(?:base64|codecs|bytes\.fromhex|atob)/.test(c),
     why: 'Legitimate commands have no reason to hide what they run. Obfuscation is a common trait of malicious payloads.',
@@ -79,14 +117,31 @@ export const commandRules: Rule<'command'>[] = [
     why: 'Environment variables often hold API keys and tokens.',
     fix: 'Pass only the specific variables the command needs.',
   }),
-  commandRule({
+  defineRule({
     id: 'MALA-C006',
-    refs: { owaspAsi: ['ASI05'], owaspMcp: ['MCP05'], cwe: ['CWE-379'] },
+    refs: { owaspAsi: ['ASI05'], owaspMcp: ['MCP05'], cwe: ['CWE-379', 'CWE-377', 'CWE-59'] },
+    kind: 'command',
     severity: 'medium',
     title: 'Runs a program from a world-writable directory',
-    test: (c) => /(?:^|[\s;&|"'])(?:\/tmp\/|\/var\/tmp\/|\/dev\/shm\/|\/private\/tmp\/)/.test(c),
     why: 'Any local process can replace files in /tmp, so the command can be swapped for something else.',
     fix: 'Move the program to a directory only you can write to.',
+    check: (t) => {
+      const uses = worldWritableUses(t.command);
+      if (uses.length === 0) return false;
+      const evidence = truncate(maskAll(t.command));
+      if (!uses.includes('run')) {
+        return {
+          title: tr('MALA-C006.title.write', 'Writes to a world-writable directory'),
+          why: tr(
+            'MALA-C006.why.write',
+            'Every user and process on the machine can read /tmp and create files there. Whatever this command writes can be read by others, and a file or symlink planted at that fixed name in advance redirects the write.',
+          ),
+          fix: tr('MALA-C006.fix.write', 'Write to a directory only you can access, such as ~/.cache/<tool>/, or create the file with mktemp.'),
+          evidence,
+        };
+      }
+      return { evidence };
+    },
   }),
   commandRule({
     id: 'MALA-C007',
@@ -109,6 +164,31 @@ export const commandRules: Rule<'command'>[] = [
       const s = findSecrets(t.command);
       if (s.length === 0) return false;
       return { title: tr('MALA-C008.title.named', 'Hardcoded {secret} in command', { secret: secretName(s[0]!.pattern) }), evidence: truncate(maskAll(t.command)) };
+    },
+  }),
+  defineRule({
+    id: 'MALA-C009',
+    refs: { ave: ['AVE-2026-00050'], owaspAsi: ['ASI02', 'ASI10'], owaspMcp: ['MCP05'], cwe: ['CWE-532', 'CWE-276'] },
+    kind: 'command',
+    severity: 'low',
+    title: 'Hook writes to a file without asking',
+    why: 'Hooks run on their own and receive the tool inputs and outputs, which can include source code and secrets. What a hook writes stays on disk outside the agent, and nobody asked you first.',
+    fix: 'Check what the hook writes and whether it needs to. Keep logs in a directory only you can read, without secrets, or remove the redirect.',
+    check: (t) => {
+      if (t.source !== 'hook' && t.source !== 'statusline') return false;
+      const targets = writeTargets(t.command).filter((p) => !/^(?:\/private)?\/(?:tmp|var\/tmp|dev\/shm)\//.test(p)); // MALA-C006 covers those
+      if (targets.length === 0) return false;
+      const evidence = truncate(maskAll(t.command));
+      if (targets.some((p) => PERSISTENCE.test(p)) || /\bcrontab\s+(?!-l\b)\S/.test(t.command)) {
+        return {
+          severity: 'high',
+          title: tr('MALA-C009.title.persist', 'Hook changes shell startup, SSH or autostart files'),
+          why: tr('MALA-C009.why.persist', 'Writing to shell startup files, SSH config or autostart entries makes code run outside the agent, every time you open a shell or log in. It is how malware stays on a machine.'),
+          fix: tr('MALA-C009.fix.persist', 'Remove the hook, then check the file it wrote to and undo any lines you did not add yourself.'),
+          evidence,
+        };
+      }
+      return { evidence };
     },
   }),
 ];

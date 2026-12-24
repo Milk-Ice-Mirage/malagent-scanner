@@ -5,7 +5,7 @@ import type { Category, Finding, Severity } from '../types.js';
 import type { ScanEvent, ScanResult } from '../engine.js';
 import { grade } from '../score.js';
 import { tr } from '../i18n/index.js';
-import { catLabel, findingsCount, gradeLabel, padDisplay, refsLine, sevLabel, stageLabel } from '../report/labels.js';
+import { catLabel, findingsCount, gradeLabel, padDisplay, refsLine, sevLabel, stageLabel, stateSummary, statusTag } from '../report/labels.js';
 
 const SEV_COLOR: Record<Severity, string> = { high: 'red', medium: 'yellow', low: 'cyan' };
 
@@ -81,15 +81,20 @@ function Score({ score }: { score: number }) {
 }
 
 function Row({ f, selected }: { f: Finding; selected: boolean }) {
+  const tag = statusTag(f);
+  const muted = f.status === 'accepted' || f.status === 'ignored';
   return (
     <Text wrap="truncate-end">
       <Text color="cyan">{selected ? '❯ ' : '  '}</Text>
-      <Text color={SEV_COLOR[f.severity]} bold={selected}>
+      <Text color={muted ? 'gray' : SEV_COLOR[f.severity]} bold={selected}>
         {padDisplay(sevLabel(f.severity), 7)}
       </Text>
       <Text color="gray">{padDisplay(catLabel(f.category), 8)}</Text>
-      <Text bold={selected}>{f.title}</Text>
+      <Text bold={selected} dimColor={muted}>
+        {f.title}
+      </Text>
       {f.occurrences > 1 && <Text color="gray"> ×{f.occurrences}</Text>}
+      {tag && <Text color={f.status === 'new' ? 'green' : 'gray'}> [{tag}]</Text>}
     </Text>
   );
 }
@@ -109,8 +114,9 @@ function Details({ f }: { f: Finding }) {
         <Text bold>{tr('ui.fix', 'Fix')} </Text>
         {f.fix}
       </Text>
+      {f.statusReason && <Text color="gray">{tr('ui.statusReason', 'Reason: {reason}', { reason: f.statusReason })}</Text>}
       <Text color="gray">
-        {f.rule} · {f.plugin}
+        {f.id} · {f.rule} · {f.plugin}
         {f.occurrences > 1 ? ` · ${tr('ui.foundIn', 'found in {count} places', { count: f.occurrences })}` : ''}
       </Text>
       {refsLine(f.refs) && (
@@ -125,6 +131,7 @@ function Details({ f }: { f: Finding }) {
 export function App({ categories, scan, filter, interactive, onDone }: AppProps) {
   const { exit } = useApp();
   const [agents, setAgents] = useState<string[] | undefined>();
+  const [tools, setTools] = useState<string[]>([]);
   const [stages, setStages] = useState<Record<string, StageState>>(() => Object.fromEntries(categories.map((c) => [c, { status: 'pending' }])));
   const [result, setResult] = useState<ScanResult | undefined>();
   const [error, setError] = useState<Error | undefined>();
@@ -137,7 +144,10 @@ export function App({ categories, scan, filter, interactive, onDone }: AppProps)
 
   useEffect(() => {
     scan((e) => {
-      if (e.type === 'agents') setAgents(e.agents.map((a) => a.name));
+      if (e.type === 'agents') {
+        setAgents(e.agents.filter((a) => a.kind !== 'tool').map((a) => a.name));
+        setTools(e.agents.filter((a) => a.kind === 'tool').map((a) => a.name));
+      }
       else if (e.type === 'stage') setStages((s) => ({ ...s, [e.category]: { ...s[e.category], status: e.status, count: e.count } }));
       else if (e.type === 'progress') setStages((s) => ({ ...s, [e.category]: { ...s[e.category]!, done: e.done, total: e.total } }));
     }).then(setResult, setError);
@@ -177,6 +187,7 @@ export function App({ categories, scan, filter, interactive, onDone }: AppProps)
       </Text>
       <Text color="gray">
         {tr('ui.agents', 'Agents')}: {agents === undefined ? tr('ui.detecting', 'detecting…') : agents.length > 0 ? agents.join(', ') : tr('ui.noneFound', 'none found')}
+        {tools.length > 0 && ` · ${tr('ui.addons', 'Add-ons')}: ${tools.join(', ')}`}
       </Text>
       <Box flexDirection="column" marginTop={1}>
         {categories.map((c) => (
@@ -194,6 +205,7 @@ export function App({ categories, scan, filter, interactive, onDone }: AppProps)
         <Box flexDirection="column" marginTop={1}>
           <Text color="gray">{'─'.repeat(Math.min(60, (process.stdout.columns || 60) - 2))}</Text>
           <Score score={result.score} />
+          {stateSummary(result).length > 0 && <Text color="gray">{stateSummary(result).join(' · ')}</Text>}
           {findings.length === 0 ? (
             <Text color="green">{tr('ui.noFindings', 'No findings.')} 🌶️</Text>
           ) : !interactive ? null : (
