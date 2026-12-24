@@ -1,5 +1,5 @@
 {
-  "name": "malagent-scanner",
+  "name": "malax",
   "version": "0.1.0",
   "description": "A security checkup for your AI coding agents: scan agent traces, risky plugins, MCP servers and hooks.",
   "type": "module",
@@ -11,7 +11,8 @@
   },
   "types": "./dist/types/index.d.ts",
   "bin": {
-    "mala": "dist/cli.js"
+    "malax": "dist/cli.js",
+    "malax": "dist/cli.js"
   },
   "files": [
     "dist",
@@ -41,14 +42,14 @@
     "secrets",
     "cli",
     "tui",
-    "mala-plugin-api"
+    "malax-plugin-api"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Milk-Ice-Mirage/malagent-scanner.git"
+    "url": "git+https://github.com/Milk-Ice-Mirage/malax.git"
   },
-  "homepage": "https://github.com/Milk-Ice-Mirage/malagent-scanner#readme",
-  "bugs": "https://github.com/Milk-Ice-Mirage/malagent-scanner/issues",
+  "homepage": "https://github.com/Milk-Ice-Mirage/malax#readme",
+  "bugs": "https://github.com/Milk-Ice-Mirage/malax/issues",
   "license": "MIT",
   "dependencies": {
     "commander": "^15.1.0",

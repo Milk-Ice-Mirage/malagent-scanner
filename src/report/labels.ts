@@ -85,13 +85,13 @@ export function hookBar(owners: Record<HookOwnerKey, number>, total: number, max
   return parts.map(({ key, cells: n }) => ({ key, cells: n }));
 }
 
-export const hookBoxesLine = (n: number) => tr('ui.hooks.boxesShort', '{count} compiled programs run on their own, and mala cannot see what they do', { count: n });
+export const hookBoxesLine = (n: number) => tr('ui.hooks.boxesShort', '{count} compiled programs run on their own, and malax cannot see what they do', { count: n });
 /**
  * A clickable link (OSC 8) in terminals that support it; others show the text alone.
- * Off when output is not a terminal, with TERM=dumb, or with MALA_NO_LINKS set.
+ * Off when output is not a terminal, with TERM=dumb, or with MALAX_NO_LINKS set.
  */
 export function termLink(text: string, url: string, tty = !!process.stdout.isTTY): string {
-  if (!tty || process.env.TERM === 'dumb' || process.env.MALA_NO_LINKS) return text;
+  if (!tty || process.env.TERM === 'dumb' || process.env.MALAX_NO_LINKS) return text;
   return `\x1b]8;;${url}\x07${text}\x1b]8;;\x07`;
 }
 

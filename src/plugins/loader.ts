@@ -2,21 +2,21 @@ import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import type { MalaPlugin } from '../types.js';
+import type { MalaxPlugin } from '../types.js';
 import { exists, isObject, readJson } from '../util.js';
 import { compilePack, validatePack } from './declarative.js';
 
-export interface MalaConfig {
+export interface MalaxConfig {
   /** Plugin specs: npm package names, or paths to .js/.mjs plugins or .json rule packs. */
   plugins?: string[];
   /** Rule ids to turn off. */
   disable?: string[];
-  /** Built-in plugins to turn off, e.g. "mala:cve". */
+  /** Built-in plugins to turn off, e.g. "malax:cve". */
   disablePlugins?: string[];
 }
 
 export interface LoadedConfig {
-  config: MalaConfig;
+  config: MalaxConfig;
   /** Directory relative plugin paths resolve against, per spec. */
   bases: Map<string, string>;
   files: string[];
@@ -24,11 +24,11 @@ export interface LoadedConfig {
 
 /** Config files, lowest precedence first. Plugins are merged; nothing is auto-discovered. */
 export function configFiles(home: string, cwd: string): string[] {
-  return [join(home, '.config', 'mala', 'config.json'), join(cwd, '.malarc.json')];
+  return [join(home, '.config', 'malax', 'config.json'), join(cwd, '.malaxrc.json')];
 }
 
 export async function loadConfig(home: string, cwd: string): Promise<LoadedConfig> {
-  const config: MalaConfig = { plugins: [], disable: [], disablePlugins: [] };
+  const config: MalaxConfig = { plugins: [], disable: [], disablePlugins: [] };
   const bases = new Map<string, string>();
   const files: string[] = [];
   for (const file of configFiles(home, cwd)) {
@@ -93,9 +93,9 @@ function exportEntry(exp: unknown): string | undefined {
   return undefined;
 }
 
-export function validatePlugin(mod: unknown, origin: string): MalaPlugin {
+export function validatePlugin(mod: unknown, origin: string): MalaxPlugin {
   const m = isObject(mod) ? mod : {};
-  const p = (isObject(m.default) ? m.default : isObject(m.plugin) ? m.plugin : m) as Partial<MalaPlugin>;
+  const p = (isObject(m.default) ? m.default : isObject(m.plugin) ? m.plugin : m) as Partial<MalaxPlugin>;
   const fail = (msg: string): never => {
     throw new Error(`Invalid plugin ${origin}: ${msg}`);
   };
@@ -112,7 +112,7 @@ export function validatePlugin(mod: unknown, origin: string): MalaPlugin {
       fail(`agents[${i}] needs "id", "detect" and "collect"`);
     }
   });
-  return p as MalaPlugin;
+  return p as MalaxPlugin;
 }
 
 /**
@@ -121,7 +121,7 @@ export function validatePlugin(mod: unknown, origin: string): MalaPlugin {
  * - other paths → JS/TS module, default export or `plugin` export
  * - bare names → npm package
  */
-export async function loadPlugin(spec: string, base: string, home: string): Promise<MalaPlugin> {
+export async function loadPlugin(spec: string, base: string, home: string): Promise<MalaxPlugin> {
   if (isPathSpec(spec)) {
     const file = spec.startsWith('~') ? join(home, spec.slice(1)) : resolve(base, spec);
     if (!(await exists(file))) throw new Error(`Plugin not found: ${file}`);

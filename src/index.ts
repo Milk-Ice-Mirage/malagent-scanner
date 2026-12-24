@@ -1,7 +1,7 @@
 /**
  * Public API for plugin authors and programmatic use.
  *
- *   import { definePlugin, defineRule } from 'malagent-scanner';
+ *   import { definePlugin, defineRule } from 'malax';
  */
 export * from './types.js';
 export { runScan, Registry, defaultCategory, type ScanOptions, type ScanEvent, type ScanResult } from './engine.js';

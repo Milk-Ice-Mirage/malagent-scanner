@@ -24,7 +24,7 @@ describe('taxonomy refs', () => {
 
   it('copies refs onto findings', async () => {
     const result = await runScan({ home: '/x', cwd: '/x' }, [corePlugin, demoPlugin], { agents: ['demo'] });
-    expect(result.findings.find((f) => f.rule === 'MALA-C001')!.refs.ave).toContain('AVE-2026-00004');
+    expect(result.findings.find((f) => f.rule === 'MALAX-C001')!.refs.ave).toContain('AVE-2026-00004');
   });
 });
 
@@ -44,7 +44,7 @@ describe('SARIF', () => {
     expect(run.results).toHaveLength(result.findings.length);
     const names = run.taxonomies.map((t: any) => t.name);
     expect(names).toEqual(expect.arrayContaining(['AVE', 'OWASP Top 10 for Agentic Applications', 'OWASP MCP Top 10', 'CWE']));
-    const c001 = run.tool.driver.rules.find((r: any) => r.id === 'MALA-C001');
+    const c001 = run.tool.driver.rules.find((r: any) => r.id === 'MALAX-C001');
     expect(c001.properties['security-severity']).toBe('8.0');
     expect(c001.relationships.map((x: any) => x.target.id)).toContain('AVE-2026-00004');
     const ave = run.taxonomies.find((t: any) => t.name === 'AVE');

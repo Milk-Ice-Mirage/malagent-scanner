@@ -17,9 +17,9 @@ describe('locale detection', () => {
     expect(normalizeLocale('fr_FR')).toBeUndefined();
   });
 
-  it('prefers --lang, then MALA_LANG, then LC_ALL / LANG', () => {
+  it('prefers --lang, then MALAX_LANG, then LC_ALL / LANG', () => {
     expect(detectLocale('zh-CN', { LANG: 'en_US.UTF-8' })).toBe('zh-CN');
-    expect(detectLocale(undefined, { MALA_LANG: 'zh', LC_ALL: 'en_US.UTF-8' })).toBe('zh-CN');
+    expect(detectLocale(undefined, { MALAX_LANG: 'zh', LC_ALL: 'en_US.UTF-8' })).toBe('zh-CN');
     expect(detectLocale(undefined, { LC_ALL: 'zh_CN.UTF-8', LANG: 'en_US.UTF-8' })).toBe('zh-CN');
     expect(detectLocale(undefined, { LC_ALL: 'C', LANG: 'zh_CN.UTF-8' })).toBe('zh-CN');
   });
@@ -27,7 +27,7 @@ describe('locale detection', () => {
 
 describe('translations', () => {
   it('falls back to English and interpolates', () => {
-    expect(tr('nope', 'Hello {name}', { name: 'mala' })).toBe('Hello mala');
+    expect(tr('nope', 'Hello {name}', { name: 'malax' })).toBe('Hello malax');
     setLocale('zh-CN');
     expect(tr('ui.score', 'Score')).toBe('得分');
   });
@@ -48,12 +48,12 @@ describe('translations', () => {
   it('localizes findings, including dynamic titles', async () => {
     setLocale('zh-CN');
     const result = await runScan({ home: '/nonexistent', cwd: '/nonexistent' }, [corePlugin, demoPlugin], { agents: ['demo'] });
-    const c001 = result.findings.find((f) => f.rule === 'MALA-C001')!;
+    const c001 = result.findings.find((f) => f.rule === 'MALAX-C001')!;
     expect(c001.title).toBe('把远程脚本直接管道给 shell 执行');
     expect(c001.fix).toContain('下载');
-    const m001 = result.findings.find((f) => f.rule === 'MALA-M001')!;
+    const m001 = result.findings.find((f) => f.rule === 'MALAX-M001')!;
     expect(m001.title).toMatch(/^MCP 服务「fs」运行未锁定版本的包/);
-    const t001 = result.findings.find((f) => f.rule === 'MALA-T001')!;
+    const t001 = result.findings.find((f) => f.rule === 'MALAX-T001')!;
     expect(t001.title).toBe('Agent 痕迹中发现 Anthropic API 密钥');
   });
 

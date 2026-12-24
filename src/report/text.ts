@@ -68,10 +68,10 @@ export function renderFinding(f: Finding, verbose = false): string {
 
 export function renderText(result: ScanResult, findings: Finding[], verbose = false): string {
   const out: string[] = [];
-  out.push('', `🌶️  ${c.bold('mala')} — ${tr('ui.header', 'agent security checkup')}`, '');
+  out.push('', `🌶️  ${c.bold('malax')} — ${tr('ui.header', 'agent security checkup')}`, '');
   out.push(`  ${padDisplay(tr('text.agentsFound', 'Agents found'), 16)} ${result.agents.filter((a) => a.kind !== 'tool').map((a) => a.name).join(', ') || c.gray(tr('ui.noneFound', 'none found'))}`);
   const tools = result.agents.filter((a) => a.kind === 'tool');
-  if (tools.length) out.push(`  ${padDisplay(tr('ui.addons', 'Add-ons'), 16)} ${tools.map((a) => a.name).join(', ')}  ${c.gray(tr('text.reportHint', '(mala report shows what they do)'))}`);
+  if (tools.length) out.push(`  ${padDisplay(tr('ui.addons', 'Add-ons'), 16)} ${tools.map((a) => a.name).join(', ')}  ${c.gray(tr('text.reportHint', '(malax report shows what they do)'))}`);
   const panel = renderHookPanel(result.hooks);
   if (panel.length) out.push('', ...panel, '');
   out.push(`  ${padDisplay(tr('ui.score', 'Score'), 16)} ${scoreLine(result.score)}`);

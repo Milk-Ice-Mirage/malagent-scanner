@@ -71,12 +71,12 @@ describe('config', () => {
     const home = await tempDir();
     const cwd = join(home, 'project');
     await writeTree(home, {
-      '.config/mala/config.json': { plugins: ['./user-rules.json'], disable: ['MALA-P001'] },
-      'project/.malarc.json': { plugins: ['./project-rules.json'], disable: ['MALA-C005'] },
+      '.config/malax/config.json': { plugins: ['./user-rules.json'], disable: ['MALAX-P001'] },
+      'project/.malaxrc.json': { plugins: ['./project-rules.json'], disable: ['MALAX-C005'] },
     });
     const { config, bases } = await loadConfig(home, cwd);
     expect(config.plugins).toEqual(['./user-rules.json', './project-rules.json']);
-    expect(config.disable).toEqual(['MALA-P001', 'MALA-C005']);
+    expect(config.disable).toEqual(['MALAX-P001', 'MALAX-C005']);
     expect(bases.get('./project-rules.json')).toBe(cwd);
   });
 });

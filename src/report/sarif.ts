@@ -1,4 +1,4 @@
-import type { AnyRule, Finding, MalaPlugin, Refs, Severity } from '../types.js';
+import type { AnyRule, Finding, MalaxPlugin, Refs, Severity } from '../types.js';
 import type { ScanResult } from '../engine.js';
 import { TAXONOMIES } from '../standards.js';
 import { tr } from '../i18n/index.js';
@@ -52,7 +52,7 @@ function tags(refs: Refs | undefined): string[] {
   return t;
 }
 
-export function renderSarif(result: ScanResult, findings: Finding[], plugins: MalaPlugin[], version: string): object {
+export function renderSarif(result: ScanResult, findings: Finding[], plugins: MalaxPlugin[], version: string): object {
   const rules: AnyRule[] = plugins.flatMap((p) => p.rules ?? []);
   const used = new Set(findings.map((f) => f.rule));
   const ruleList = rules.filter((r) => used.has(r.id));
@@ -88,11 +88,11 @@ export function renderSarif(result: ScanResult, findings: Finding[], plugins: Ma
       {
         tool: {
           driver: {
-            name: 'mala',
-            fullName: 'malagent-scanner',
+            name: 'malax',
+            fullName: 'malax (malicious agent x-ray)',
             version,
             semanticVersion: version,
-            informationUri: 'https://github.com/Milk-Ice-Mirage/malagent-scanner',
+            informationUri: 'https://github.com/Milk-Ice-Mirage/malax',
             rules: ruleList.map((r) => ({
               id: r.id,
               name: r.id,
@@ -123,7 +123,7 @@ export function renderSarif(result: ScanResult, findings: Finding[], plugins: Ma
                 ...(loc.detail ? { logicalLocations: [{ fullyQualifiedName: loc.detail, kind: 'member' }] } : {}),
               },
             ],
-            partialFingerprints: { malaFindingId: f.id },
+            partialFingerprints: { malaxFindingId: f.id },
             ...(f.status === 'accepted' || f.status === 'ignored'
               ? { suppressions: [{ kind: 'external', status: 'accepted', ...(f.statusReason ? { justification: f.statusReason } : {}) }] }
               : {}),

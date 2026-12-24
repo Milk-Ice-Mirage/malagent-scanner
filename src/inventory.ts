@@ -2,14 +2,14 @@ import { execFile } from 'node:child_process';
 import { closeSync, existsSync, openSync, readSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import type { AgentAdapter, CommandTarget, InstructionTarget, MalaPlugin, ScanContext, Target, ToolTarget } from './types.js';
+import type { AgentAdapter, CommandTarget, InstructionTarget, MalaxPlugin, ScanContext, Target, ToolTarget } from './types.js';
 import { commandRules, worldWritableUses } from './rules/commands.js';
 import { maskAll } from './rules/secrets.js';
 import { truncate } from './util.js';
 
 /**
- * The inventory report (`mala report`): what is wired into each agent, and what it does.
- * Unlike a scan it lists everything, not only problems: every hook with the behaviors mala
+ * The inventory report (`malax report`): what is wired into each agent, and what it does.
+ * Unlike a scan it lists everything, not only problems: every hook with the behaviors malax
  * can see in its command and in the script it runs, every MCP server, and the footprint
  * of add-ons such as Git AI. Read-only; nothing is executed.
  */
@@ -32,13 +32,13 @@ export type Behavior =
   | 'runs-agent';
 
 const RULE_BEHAVIOR: Record<string, Behavior> = {
-  'MALA-C001': 'remote-script',
-  'MALA-C002': 'obfuscated',
-  'MALA-C003': 'reads-credentials',
-  'MALA-C004': 'uploads',
-  'MALA-C005': 'env-dump',
-  'MALA-C007': 'deletes',
-  'MALA-C008': 'hardcoded-credential',
+  'MALAX-C001': 'remote-script',
+  'MALAX-C002': 'obfuscated',
+  'MALAX-C003': 'reads-credentials',
+  'MALAX-C004': 'uploads',
+  'MALAX-C005': 'env-dump',
+  'MALAX-C007': 'deletes',
+  'MALAX-C008': 'hardcoded-credential',
 };
 
 const NET = /\b(?:curl|wget|nc|ncat|netcat|socat|telnet|fetch\(|axios|requests\.(?:get|post)|urllib|http\.request|https?\.request)\b|https?:\/\//;
@@ -58,8 +58,8 @@ export function behaviors(text: string): Behavior[] {
     }
     if (!m) continue;
     const match = Array.isArray(m) ? m[0] : m === true ? {} : m;
-    if (rule.id === 'MALA-C006') out.add(worldWritableUses(text).includes('run') ? 'runs-from-tmp' : 'writes-tmp');
-    else if (rule.id === 'MALA-C009') out.add(match?.severity === 'high' ? 'persistence' : 'writes-files');
+    if (rule.id === 'MALAX-C006') out.add(worldWritableUses(text).includes('run') ? 'runs-from-tmp' : 'writes-tmp');
+    else if (rule.id === 'MALAX-C009') out.add(match?.severity === 'high' ? 'persistence' : 'writes-files');
     else if (RULE_BEHAVIOR[rule.id]) out.add(RULE_BEHAVIOR[rule.id]!);
   }
   if (NET.test(text) && !out.has('uploads') && !out.has('remote-script')) out.add('network');
@@ -71,7 +71,7 @@ export function behaviors(text: string): Behavior[] {
 export interface Executable {
   /** As written, e.g. "${CLAUDE_PLUGIN_ROOT}/hooks/start.sh". */
   path: string;
-  /** script: text mala read; binary: compiled, a black box; missing: not found. */
+  /** script: text malax read; binary: compiled, a black box; missing: not found. */
   type: 'script' | 'binary' | 'missing';
   bytes?: number;
   /** For scripts: what the script itself does. */
@@ -252,7 +252,7 @@ export interface Inventory {
   generatedAt: string;
   agents: AgentSummary[];
   hooks: HookEntry[];
-  /** Compiled programs the agents run on their own: mala cannot read them, only say who signed them and where they hook in. */
+  /** Compiled programs the agents run on their own: malax cannot read them, only say who signed them and where they hook in. */
   blackBoxes: Array<{ path: string; bytes: number; signer?: Signer; uses: Array<{ agent: string; events: number; owner: Owner }> }>;
   mcpServers: Array<{ agent: string; name: string; transport: string; target: string; owner: Owner; location: string }>;
   tools: ToolTarget[];
@@ -290,7 +290,7 @@ export interface HookCounts {
   owners: { user: number; managed: number; plugin: number; tool: number };
 }
 
-/** Hooks per agent by owner, and how many distinct compiled programs they run: the short version of `mala report`. */
+/** Hooks per agent by owner, and how many distinct compiled programs they run: the short version of `malax report`. */
 export function hookSummary(adapters: AgentAdapter[], targets: Target[], ctx: ScanContext): { agents: HookCounts[]; blackBoxes: number } {
   const tools = adapters.filter((a) => a.kind === 'tool');
   const agents: HookCounts[] = adapters.filter((a) => a.kind !== 'tool').map((a) => ({ id: a.id, name: a.name, total: 0, owners: { user: 0, managed: 0, plugin: 0, tool: 0 } }));
@@ -304,7 +304,7 @@ export function hookSummary(adapters: AgentAdapter[], targets: Target[], ctx: Sc
       a.total++;
       a.owners[hookOwner(t, t.command, tools).type]++;
     }
-    // Black boxes count every command the agent runs on its own, as `mala report` does.
+    // Black boxes count every command the agent runs on its own, as `malax report` does.
     if (seen.has(t.command)) continue;
     seen.add(t.command);
     for (const p of executables(t.command, hookVars(t.location, ctx))) if (isBinary(p)) binaries.add(p);
@@ -312,7 +312,7 @@ export function hookSummary(adapters: AgentAdapter[], targets: Target[], ctx: Sc
   return { agents: agents.filter((a) => a.total > 0), blackBoxes: binaries.size };
 }
 
-export async function buildInventory(ctx: ScanContext, plugins: MalaPlugin[], options: { agents?: string[] } = {}): Promise<Inventory> {
+export async function buildInventory(ctx: ScanContext, plugins: MalaxPlugin[], options: { agents?: string[] } = {}): Promise<Inventory> {
   const { Registry } = await import('./engine.js');
   const registry = new Registry(plugins);
   const adapters: AgentAdapter[] = [];

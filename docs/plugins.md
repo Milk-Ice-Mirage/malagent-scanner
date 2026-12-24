@@ -1,6 +1,6 @@
 # Writing plugins
 
-Every rule in mala, including the built-in ones, comes from a plugin. mala ships three built-in plugins, `mala:core`, `mala:ave` and `mala:cve`, and they use the same API as yours. Their source in [`src/core.ts`](../src/core.ts) and [`src/plugins/builtin/`](../src/plugins/builtin) is a good reference.
+Every rule in malax, including the built-in ones, comes from a plugin. malax ships three built-in plugins, `malax:core`, `malax:ave` and `malax:cve`, and they use the same API as yours. Their source in [`src/core.ts`](../src/core.ts) and [`src/plugins/builtin/`](../src/plugins/builtin) is a good reference.
 
 There are two kinds of plugin:
 
@@ -16,23 +16,23 @@ Prefer a JSON rule pack when a regex is enough: it can't run code on your machin
 
 ## Loading plugins
 
-mala never auto-discovers plugins. It loads only what you list:
+malax never auto-discovers plugins. It loads only what you list:
 
 ```bash
-mala --plugin ./my-rules.json --plugin mala-plugin-acme
+malax --plugin ./my-rules.json --plugin malax-plugin-acme
 ```
 
 or in a config file. Paths are relative to the config file.
 
 ```jsonc
-// ~/.config/mala/config.json (user) or .malarc.json (project)
+// ~/.config/malax/config.json (user) or .malaxrc.json (project)
 {
-  "plugins": ["./rules/acme.json", "mala-plugin-acme"],
-  "disable": ["MALA-P001"]
+  "plugins": ["./rules/acme.json", "malax-plugin-acme"],
+  "disable": ["MALAX-P001"]
 }
 ```
 
-Both config files are merged. `--no-config` ignores them. `mala rules` lists every loaded rule and which plugin it comes from.
+Both config files are merged. `--no-config` ignores them. `malax rules` lists every loaded rule and which plugin it comes from.
 
 > A JavaScript plugin runs with your permissions, just like an agent plugin. Only load plugins you trust. That is the whole point of this tool.
 
@@ -94,10 +94,10 @@ See [`examples/rule-pack.json`](../examples/rule-pack.json).
 ## JavaScript plugins
 
 ```js
-import { definePlugin, defineRule } from 'malagent-scanner';
+import { definePlugin, defineRule } from 'malax';
 
 export default definePlugin({
-  name: 'mala-plugin-acme',
+  name: 'malax-plugin-acme',
   rules: [
     defineRule({
       id: 'ACME-010',
@@ -131,15 +131,15 @@ interface Match {
 }
 ```
 
-Use `key` when the same thing can show up in many places. For example, the built-in trace rule passes the secret value as `key`, so one API key found in 40 transcripts is one finding with `×40`. mala hashes the key and never stores or prints it.
+Use `key` when the same thing can show up in many places. For example, the built-in trace rule passes the secret value as `key`, so one API key found in 40 transcripts is one finding with `×40`. malax hashes the key and never stores or prints it.
 
-If a rule throws, mala records the error and keeps scanning.
+If a rule throws, malax records the error and keeps scanning.
 
 See [`examples/plugin.mjs`](../examples/plugin.mjs).
 
 ## Taxonomy refs
 
-Tag rules with public taxonomy IDs so their findings line up with other tools. mala copies them onto every finding (`refs` in JSON) and into SARIF as `relationships` to the matching taxonomy.
+Tag rules with public taxonomy IDs so their findings line up with other tools. malax copies them onto every finding (`refs` in JSON) and into SARIF as `relationships` to the matching taxonomy.
 
 ```js
 defineRule({
@@ -161,11 +161,11 @@ See [Standards](standards.md) for how the built-in rules map.
 
 ## Translations
 
-mala ships English and Simplified Chinese (`--lang zh-CN`, or `MALA_LANG` / `LANG`). Write your rules in English, then add translations by key:
+malax ships English and Simplified Chinese (`--lang zh-CN`, or `MALAX_LANG` / `LANG`). Write your rules in English, then add translations by key:
 
 ```js
 export default definePlugin({
-  name: 'mala-plugin-acme',
+  name: 'malax-plugin-acme',
   rules: [/* ACME-010 … */],
   messages: {
     'zh-CN': {
@@ -180,7 +180,7 @@ export default definePlugin({
 For dynamic titles, call `tr` with your own key, the English template and parameters. A missing translation falls back to the English template.
 
 ```js
-import { tr } from 'malagent-scanner';
+import { tr } from 'malax';
 
 check: (t) => ({ title: tr('ACME-010.title.cmd', 'Hook runs {cmd} with sudo', { cmd: t.command.split(' ')[1] }) }),
 ```
@@ -189,10 +189,10 @@ JSON rule packs use an `i18n` field per rule instead (see the table above).
 
 ## Adding an agent
 
-Agent support is a plugin too. An adapter tells mala where an agent keeps its config and traces:
+Agent support is a plugin too. An adapter tells malax where an agent keeps its config and traces:
 
 ```ts
-import type { AgentAdapter } from 'malagent-scanner';
+import type { AgentAdapter } from 'malax';
 
 const myAgent: AgentAdapter = {
   id: 'my-agent',
@@ -212,7 +212,7 @@ Every rule, built-in or from any plugin, then runs on the new agent's targets au
 
 **Incremental scans.** Trace files are scanned once and their findings recorded (see [Risk Management](../README.md#risk-management)): an unchanged file is skipped and its recorded findings reused, and a growing log or table is scanned only from where the last scan stopped. So a `trace-line` rule must judge each line on its own, with no state carried across lines or files. The records are dropped whenever a trace rule changes (its id, severity, plugin version or the source of its `check`), so editing a rule takes effect on the next scan.
 
-**Finding ids.** The id of a finding (`MALA-C006-868cca`) is built from the rule id, the location and the masked evidence, or from the hashed `key` when the match has one. It is what the risk register remembers, so keep `location` and `evidence` stable from scan to scan, and do not put the time or a counter in them.
+**Finding ids.** The id of a finding (`MALAX-C006-868cca`) is built from the rule id, the location and the masked evidence, or from the hashed `key` when the match has one. It is what the risk register remembers, so keep `location` and `evidence` stable from scan to scan, and do not put the time or a counter in them.
 
 **Shared helpers.** `adapterKit` exports the building blocks the built-in adapters use: `walk`, `addHooks` (the Claude Code / Codex hook shape), `addMcpServers` (which also adds the server's command and package targets), `addInstruction`, `addInstructionDirs`, `addPluginContents` and `addAgentPackage`.
 
@@ -223,16 +223,16 @@ Every rule, built-in or from any plugin, then runs on the new agent's targets au
 Some tools are not agents but plug into them from outside: Git AI installs hooks into Claude Code, Codex, Cursor and Gemini CLI, adds itself to PATH and to git's trace2, and keeps its own databases. An adapter with `kind: 'tool'` describes one:
 
 ```js
-import { definePlugin, toolKit } from 'malagent-scanner';
+import { definePlugin, toolKit } from 'malax';
 
 const home = (ctx) => `${ctx.home}/.acme-ai`;
 const owns = (cmd) => /acme-ai\s+hook\b/.test(cmd);
 
 export default definePlugin({
-  name: 'mala-plugin-acme-ai',
+  name: 'malax-plugin-acme-ai',
   agents: [{
     id: 'acme-ai', name: 'Acme AI', kind: 'tool',
-    owns,                                        // lets `mala report` attribute its hooks
+    owns,                                        // lets `malax report` attribute its hooks
     detect: async (ctx) => toolKit.dataStores(ctx, home(ctx)).then((d) => d.length > 0),
     async collect(ctx) {
       return [{
@@ -251,8 +251,8 @@ export default definePlugin({
 });
 ```
 
-The `MALA-X*` rules then apply to it, the scan lists it under **Add-ons**, and `mala report` shows its footprint. `toolKit` helpers only read: they never run the tool. `processes` lists running processes with `ps`, and `mala report` reads code signatures with `codesign -dv`; neither runs the program.
+The `MALAX-X*` rules then apply to it, the scan lists it under **Add-ons**, and `malax report` shows its footprint. `toolKit` helpers only read: they never run the tool. `processes` lists running processes with `ps`, and `malax report` reads code signatures with `codesign -dv`; neither runs the program.
 
 ## Publishing
 
-Name npm packages `mala-plugin-<name>` and add the `mala-plugin` keyword so people can find them.
+Name npm packages `malax-plugin-<name>` and add the `malax-plugin` keyword so people can find them.

@@ -10,7 +10,7 @@ import {
   type AnyRule,
   type Category,
   type Finding,
-  type MalaPlugin,
+  type MalaxPlugin,
   type Match,
   type Refs,
   type RuleResult,
@@ -58,7 +58,7 @@ export interface ScanResult {
    * because they had not changed since the last scan.
    */
   stats: { targets: number; traceFiles: number; traceLines: number; traceCached: number; rules: number };
-  /** Hooks per agent by who installed them, and the number of compiled programs they run (details: `mala report`). */
+  /** Hooks per agent by who installed them, and the number of compiled programs they run (details: `malax report`). */
   hooks?: { agents: HookCounts[]; blackBoxes: number };
   /** The HTML report written after the scan (set by the CLI). */
   reportFile?: string;
@@ -117,7 +117,7 @@ export class Registry {
   readonly plugins: ScanResult['plugins'] = [];
   private readonly ruleIds = new Map<string, string>();
 
-  constructor(plugins: MalaPlugin[], disable: string[] = []) {
+  constructor(plugins: MalaxPlugin[], disable: string[] = []) {
     const off = new Set(disable);
     for (const p of plugins) {
       for (const [locale, messages] of Object.entries(p.messages ?? {})) addMessages(locale, messages);
@@ -518,7 +518,7 @@ async function scanSqliteFile(
   let tableOut = out.child();
   const scanRow = (name: string, id: unknown, row: Record<string, unknown>) => {
     for (const [col, v] of Object.entries(row)) {
-      if (col === '__mala_rowid') continue;
+      if (col === '__malax_rowid') continue;
       const text = cellText(v);
       if (!text) continue;
       const section = `${name}.${col} row ${String(id)}`;
@@ -557,7 +557,7 @@ async function scanSqliteFile(
       }
       let stmt;
       try {
-        stmt = db.prepare(`SELECT rowid AS __mala_rowid, * FROM ${quoteIdent(name)} ORDER BY rowid`);
+        stmt = db.prepare(`SELECT rowid AS __malax_rowid, * FROM ${quoteIdent(name)} ORDER BY rowid`);
         stmt.setReadBigInts(true); // integers past 2^53 (nanosecond timestamps) would throw
       } catch {
         continue; // virtual tables without their module, etc.
@@ -568,7 +568,7 @@ async function scanSqliteFile(
       let resumed = !before; // nothing to check: scan every row
       let full = false;
       for (const row of stmt.iterate() as Iterable<Record<string, unknown>>) {
-        const id = Number(row.__mala_rowid);
+        const id = Number(row.__malax_rowid);
         if (!resumed && id > before!.maxRowid) {
           if (hash.copy().digest('hex') !== before!.sha256) {
             full = true;
@@ -595,7 +595,7 @@ async function scanSqliteFile(
         const again = createHash('sha256');
         maxRowid = 0;
         for (const row of stmt.iterate() as Iterable<Record<string, unknown>>) {
-          const id = Number(row.__mala_rowid);
+          const id = Number(row.__malax_rowid);
           hashRow(again, id, row);
           maxRowid = id;
           scanRow(name, id, row);
@@ -632,7 +632,7 @@ export function traceRulesFingerprint(rules: Registered[], registry: Registry, c
   return shortHash([TRACE_FORMAT, getLocale(), [...categories].sort().join(','), ...parts.sort()].join('\n'));
 }
 
-export async function runScan(ctx: ScanContext, plugins: MalaPlugin[], options: ScanOptions = {}, onEvent: (e: ScanEvent) => void = () => {}): Promise<ScanResult> {
+export async function runScan(ctx: ScanContext, plugins: MalaxPlugin[], options: ScanOptions = {}, onEvent: (e: ScanEvent) => void = () => {}): Promise<ScanResult> {
   const started = Date.now();
   const registry = new Registry(plugins, options.disable);
   const categories = new Set(options.categories?.length ? options.categories : CATEGORIES);

@@ -28,7 +28,7 @@ export interface Refs {
 export interface Finding {
   /** Stable id, unique within one scan. */
   id: string;
-  /** Rule id, e.g. MALA-C001. */
+  /** Rule id, e.g. MALAX-C001. */
   rule: string;
   severity: Severity;
   category: Category;
@@ -51,7 +51,7 @@ export interface Finding {
   /** Taxonomy cross-references from the rule. */
   refs: Refs;
   /**
-   * Where the finding stands in the risk register (set when mala keeps state):
+   * Where the finding stands in the risk register (set when malax keeps state):
    * new (first seen in this scan), open, accepted (a known risk you chose to live with)
    * or ignored (a false positive). Accepted and ignored findings do not count against the score.
    */
@@ -155,7 +155,7 @@ export interface TraceLineTarget extends TargetBase {
 
 /**
  * A third-party tool that plugs into agents from the outside, such as Git AI: a black box
- * whose footprint mala can still measure. Collected by an adapter with `kind: 'tool'`.
+ * whose footprint malax can still measure. Collected by an adapter with `kind: 'tool'`.
  */
 export interface ToolTarget extends TargetBase {
   kind: 'tool';
@@ -275,8 +275,8 @@ export interface AgentAdapter {
 // Plugins
 // ---------------------------------------------------------------------------
 
-export interface MalaPlugin {
-  /** Unique plugin name, e.g. "mala-plugin-acme". */
+export interface MalaxPlugin {
+  /** Unique plugin name, e.g. "malax-plugin-acme". */
   name: string;
   version?: string;
   rules?: AnyRule[];
@@ -289,7 +289,7 @@ export interface MalaPlugin {
   messages?: Record<string, Record<string, string>>;
 }
 
-export function definePlugin(plugin: MalaPlugin): MalaPlugin {
+export function definePlugin(plugin: MalaxPlugin): MalaxPlugin {
   return plugin;
 }
 

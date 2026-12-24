@@ -7,11 +7,11 @@ import { definePlugin } from './types.js';
 const FAKE_KEY = ['sk', 'ant', 'api03', 'DEMO'.repeat(22)].join('-');
 
 /**
- * `mala --demo`: an in-memory agent with deliberately bad config,
+ * `malax --demo`: an in-memory agent with deliberately bad config,
  * run through the real rules. Nothing on your machine is read.
  */
 export const demoPlugin = definePlugin({
-  name: 'mala:demo',
+  name: 'malax:demo',
   agents: [
     {
       id: 'demo',
@@ -29,7 +29,7 @@ export const demoPlugin = definePlugin({
         { kind: 'plugin', agent: 'demo', name: 'cool-tools@random-market', version: '0.0.1', source: 'github:someone/random-market', location: '~/.demo/plugins.json' },
       ],
       traceFiles: async () => {
-        const dir = await mkdtemp(join(tmpdir(), 'mala-demo-'));
+        const dir = await mkdtemp(join(tmpdir(), 'malax-demo-'));
         const file = join(dir, 'session.jsonl');
         const line = JSON.stringify({ role: 'user', content: `here is my key ${FAKE_KEY}` });
         await writeFile(file, `${line}\n${line}\n${line}\n`);

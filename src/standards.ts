@@ -2,7 +2,7 @@ import type { Refs } from './types.js';
 import aveCatalog from './data/ave-catalog.json' with { type: 'json' };
 
 /**
- * Public taxonomies mala maps its rules to.
+ * Public taxonomies malax maps its rules to.
  * Names are copied from the upstream sources (checked 2026-12-22).
  */
 
@@ -68,7 +68,7 @@ export const AVE: Taxonomy = {
   names: Object.fromEntries(aveCatalog.records.map((r) => [r.id, r.title])),
 };
 
-/** https://cwe.mitre.org/ — only the entries mala maps to. */
+/** https://cwe.mitre.org/ — only the entries malax maps to. */
 export const CWE: Taxonomy = {
   name: 'CWE',
   organization: 'MITRE',

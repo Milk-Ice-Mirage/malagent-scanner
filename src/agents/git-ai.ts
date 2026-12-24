@@ -9,7 +9,7 @@ import { dataStores, gitConfigEntries, hookIntegrations, logFiles, networkFromLo
 /**
  * Git AI (https://usegitai.com): a git extension that records which lines AI agents wrote.
  * It installs hooks into Claude Code, Codex, Cursor and others that hand it every tool call,
- * adds itself to PATH, hooks git through trace2, and runs a background daemon. mala reports
+ * adds itself to PATH, hooks git through trace2, and runs a background daemon. malax reports
  * that footprint and scans what it stores (agent commands, metrics) like any other trace.
  */
 const home = (ctx: ScanContext) => join(ctx.home, '.git-ai');

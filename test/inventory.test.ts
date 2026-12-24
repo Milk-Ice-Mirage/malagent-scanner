@@ -64,12 +64,12 @@ describe('Git AI', () => {
     const result = await runScan({ home: h, cwd: h }, [corePlugin]);
     expect(result.agents.find((a) => a.id === 'git-ai')).toMatchObject({ kind: 'tool', name: 'Git AI' });
     const rules = result.findings.map((f) => f.rule);
-    expect(rules).toEqual(expect.arrayContaining(['MALA-X001', 'MALA-X002', 'MALA-X003']));
-    expect(result.findings.find((f) => f.rule === 'MALA-X002')!.severity).toBe('medium');
-    expect(result.findings.find((f) => f.rule === 'MALA-X002')!.evidence).toContain('your email address');
+    expect(rules).toEqual(expect.arrayContaining(['MALAX-X001', 'MALAX-X002', 'MALAX-X003']));
+    expect(result.findings.find((f) => f.rule === 'MALAX-X002')!.severity).toBe('medium');
+    expect(result.findings.find((f) => f.rule === 'MALAX-X002')!.evidence).toContain('your email address');
     expect(JSON.stringify(result)).not.toContain('someone@');
     // the secret in the extension-less SQLite store, past the BigInt column
-    const t = result.findings.find((f) => f.rule === 'MALA-T001' && f.agent === 'git-ai')!;
+    const t = result.findings.find((f) => f.rule === 'MALAX-T001' && f.agent === 'git-ai')!;
     expect(t.location).toContain('bash-checkpoints-db → bash_checkpoint_calls.command row 1');
     expect(result.errors).toEqual([]);
   });

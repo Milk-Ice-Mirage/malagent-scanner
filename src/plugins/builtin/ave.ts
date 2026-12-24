@@ -1,11 +1,11 @@
 /**
- * mala:ave: rules for AVE (Agentic Vulnerability Enumeration) classes, one rule per
+ * malax:ave: rules for AVE (Agentic Vulnerability Enumeration) classes, one rule per
  * AVE record, with the AVE id as the rule id.
  *
  * AVE records describe behavior and indicators, not detection patterns. The
- * patterns below are mala's own static checks, written from each record's
+ * patterns below are malax's own static checks, written from each record's
  * indicators and kept narrow to avoid false positives. Classes already covered
- * by mala:core (e.g. shell pipes, hidden Unicode, unpinned packages) are mapped
+ * by malax:core (e.g. shell pipes, hidden Unicode, unpinned packages) are mapped
  * there through `refs.ave` and not duplicated here.
  *
  * AVE data: https://github.com/aveproject/ave (Apache-2.0)
@@ -260,4 +260,4 @@ export const aveRules: AnyRule[] = [
   }),
 ];
 
-export const avePlugin = definePlugin({ name: 'mala:ave', version: aveCatalog.meta.fetched.slice(0, 10), rules: aveRules });
+export const avePlugin = definePlugin({ name: 'malax:ave', version: aveCatalog.meta.fetched.slice(0, 10), rules: aveRules });

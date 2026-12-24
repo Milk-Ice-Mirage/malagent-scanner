@@ -1,6 +1,6 @@
 /**
- * Draws Mala for the README: docs/assets/mala.svg (animated, all four moods in turn) and
- * docs/assets/mala-moods.svg (the four moods side by side).  npx tsx scripts/mascot-svg.ts
+ * Draws Malax for the README: docs/assets/malax.svg (animated, all four moods in turn) and
+ * docs/assets/malax-moods.svg (the four moods side by side).  npx tsx scripts/mascot-svg.ts
  */
 import { writeFileSync } from 'node:fs';
 import { MASCOT_H, MASCOT_STATES, MASCOT_W, mascotCells, type MascotState } from '../src/ui/Mascot.js';
@@ -36,8 +36,8 @@ const total = frames.length * step;
 const anim = `${STYLE}.f{visibility:hidden;animation:show ${total.toFixed(2)}s steps(1) infinite}@keyframes show{0%{visibility:visible}${((100 / frames.length) * 1).toFixed(3)}%{visibility:hidden}100%{visibility:hidden}}`;
 const groups = frames.map(([s, t], i) => `<g class="f" style="animation-delay:${(i * step).toFixed(2)}s">${frame(s, t, 12)}</g>`).join('');
 writeFileSync(
-  'docs/assets/mala.svg',
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mala, the angry chili pepper"><style>${anim}</style><rect width="100%" height="100%" rx="12" fill="#101217"/><g transform="translate(0,4)">${groups}</g></svg>\n`,
+  'docs/assets/malax.svg',
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Malax, the angry chili pepper"><style>${anim}</style><rect width="100%" height="100%" rx="12" fill="#101217"/><g transform="translate(0,4)">${groups}</g></svg>\n`,
 );
 
 // Static: the four moods with their names.
@@ -52,6 +52,6 @@ const cols = MASCOT_STATES.map(
     (i ? `<line x1="${8 + i * colW}" y1="16" x2="${8 + i * colW}" y2="${sh - 16}" stroke="#2a2f3a"/>` : ''),
 ).join('');
 writeFileSync(
-  'docs/assets/mala-moods.svg',
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${sw}" height="${sh}" viewBox="0 0 ${sw} ${sh}" role="img" aria-label="Mala's four moods: angry, scan, busy and rest"><style>${STYLE}</style><rect width="100%" height="100%" rx="12" fill="#101217"/>${cols}</svg>\n`,
+  'docs/assets/malax-moods.svg',
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${sw}" height="${sh}" viewBox="0 0 ${sw} ${sh}" role="img" aria-label="Malax's four moods: angry, scan, busy and rest"><style>${STYLE}</style><rect width="100%" height="100%" rx="12" fill="#101217"/>${cols}</svg>\n`,
 );

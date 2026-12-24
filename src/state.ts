@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import type { Finding } from './types.js';
 
 /**
- * Local state kept between scans, under $XDG_STATE_HOME/mala (default ~/.local/state/mala):
+ * Local state kept between scans, under $XDG_STATE_HOME/malax (default ~/.local/state/malax):
  *
  *   scanned.json  every trace file already scanned: size, mtime, SHA-256 and its findings,
  *                 so unchanged files are skipped and append-only logs only scan their new tail.
@@ -13,7 +13,7 @@ import type { Finding } from './types.js';
  */
 export function stateDir(home: string): string {
   const xdg = home === process.env.HOME ? process.env.XDG_STATE_HOME : undefined;
-  return join(xdg || join(home, '.local', 'state'), 'mala');
+  return join(xdg || join(home, '.local', 'state'), 'malax');
 }
 
 function readState<T>(file: string, version: number): T | undefined {
@@ -137,7 +137,7 @@ export interface RiskUpdate {
  * Record this scan's findings in the register and label each one:
  * new (first time seen), open, accepted or ignored. A risk that was open
  * and is no longer found is marked resolved, but only when the scan covered
- * its agent and category, so a partial scan (`mala hooks`) resolves nothing else.
+ * its agent and category, so a partial scan (`malax hooks`) resolves nothing else.
  */
 export function updateRisks(reg: RiskRegister, findings: Finding[], scope: { agents: string[]; categories: string[] }, now = new Date()): RiskUpdate {
   const stamp = now.toISOString();

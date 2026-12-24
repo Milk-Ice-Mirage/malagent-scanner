@@ -45,7 +45,7 @@ describe('OSV version matching', () => {
   });
 });
 
-describe('mala:cve', () => {
+describe('malax:cve', () => {
   const pkg = (name: string, version?: string, extra: Partial<PackageTarget> = {}): PackageTarget => ({ kind: 'package', agent: 't', ecosystem: 'npm', name, version, role: 'mcp-server', location: 'x', ...extra });
 
   it('finds CVE-2025-6514 in mcp-remote from the bundled snapshot', () => {
@@ -66,8 +66,8 @@ describe('mala:cve', () => {
   it('merges advisories from the update-db cache', async () => {
     const home = await tempDir();
     const adv: Advisory = { id: 'GHSA-test-0000-0000', aliases: ['CVE-2099-0001'], summary: 'Test vuln', severity: 'LOW', cwe: [], url: 'https://example.com', source: 'osv', modified: '2099-01-01', affected: [{ ecosystem: 'npm', name: 'my-mcp', ranges: [{ type: 'SEMVER', events: [{ introduced: '0' }, { fixed: '2.0.0' }] }] }] };
-    await writeTree(home, { '.cache/mala/osv.json': { meta: { fetched: '2099-01-01', sources: [], packages: 1, advisories: 1 }, advisories: [adv] } });
-    expect(cacheFile(home)).toBe(join(home, '.cache', 'mala', 'osv.json'));
+    await writeTree(home, { '.cache/malax/osv.json': { meta: { fetched: '2099-01-01', sources: [], packages: 1, advisories: 1 }, advisories: [adv] } });
+    expect(cacheFile(home)).toBe(join(home, '.cache', 'malax', 'osv.json'));
     const plugin = createCvePlugin(home);
     expect(plugin.db.cacheFetched).toBe('2099-01-01');
     const m = plugin.rules![0]!.check(pkg('my-mcp', '1.0.0') as never) as any;
@@ -83,13 +83,13 @@ describe('mala:cve', () => {
       '.npm/_npx/abc123/node_modules/mcp-remote/package.json': { name: 'mcp-remote', version: '0.1.12' },
     });
     const result = await runScan({ home, cwd: home }, builtinPlugins(home), { categories: ['vulns'] });
-    const f = result.findings.find((x) => x.rule === 'MALA-V001')!;
+    const f = result.findings.find((x) => x.rule === 'MALAX-V001')!;
     expect(f.title).toContain('mcp-remote 0.1.12');
     expect(f.fix).toContain('npx cache');
   });
 });
 
-describe('mala:ave', () => {
+describe('malax:ave', () => {
   const ins = (text: string): InstructionTarget => ({ kind: 'instruction', agent: 't', type: 'skill', name: 's', text, location: 'x' });
   const hits = (text: string) => aveRules.filter((r) => r.kind === 'instruction' && (r as any).check(ins(text))).map((r) => r.id);
 
@@ -134,8 +134,8 @@ describe('mala:ave', () => {
 
 describe('built-in plugins', () => {
   it('load by default and can be turned off', () => {
-    expect(builtinPlugins('/x').map((p) => p.name)).toEqual(['mala:core', 'mala:ave', 'mala:cve']);
-    expect(builtinPlugins('/x', ['mala:cve']).map((p) => p.name)).toEqual(['mala:core', 'mala:ave']);
+    expect(builtinPlugins('/x').map((p) => p.name)).toEqual(['malax:core', 'malax:ave', 'malax:cve']);
+    expect(builtinPlugins('/x', ['malax:cve']).map((p) => p.name)).toEqual(['malax:core', 'malax:ave']);
   });
 
   it('have Chinese translations for every rule', () => {

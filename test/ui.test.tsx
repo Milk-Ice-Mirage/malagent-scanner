@@ -38,8 +38,8 @@ describe('TUI', () => {
     expect(frame).toMatch(/at risk|needs attention|good/); // the gauge's grade
     expect(frame).toContain('Agent traces'); // a category card
     expect(frame).toMatch(/\d+ open findings/);
-    // while scanning, Mala shows up with what it is looking at
-    expect(frames.join('\n')).toMatch(/Mala is .*…/);
+    // while scanning, Malax shows up with what it is looking at
+    expect(frames.join('\n')).toMatch(/Malax is .*…/);
     expect(frame).not.toContain('DEMODEMODEMO');
   });
 
