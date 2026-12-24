@@ -1,0 +1,16 @@
+package-lock.json
+  h_781d4c96da1db8 3,9
+package.json
+  h_781d4c96da1db8 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "f857aad7feb291a63cef910079de41f96e00fecc",
+  "prompts": {},
+  "humans": {
+    "h_781d4c96da1db8": {
+      "author": "raohai <surgesoft@gmail.com>"
+    }
+  }
+}
