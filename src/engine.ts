@@ -23,6 +23,7 @@ import { score } from './score.js';
 import { addMessages, getLocale, tr } from './i18n/index.js';
 import type { CachedFinding, ScannedFile, TraceCache } from './state.js';
 import { isSqliteFile, loadSqlite, type SqliteModule } from './sqlite.js';
+import { hookSummary, type HookCounts } from './inventory.js';
 
 export interface ScanOptions {
   /** Categories to scan. Defaults to all. */
@@ -57,6 +58,12 @@ export interface ScanResult {
    * because they had not changed since the last scan.
    */
   stats: { targets: number; traceFiles: number; traceLines: number; traceCached: number; rules: number };
+  /** Hooks per agent by who installed them, and the number of compiled programs they run (details: `mala report`). */
+  hooks?: { agents: HookCounts[]; blackBoxes: number };
+  /** The HTML report written after the scan (set by the CLI). */
+  reportFile?: string;
+  /** Why the HTML report could not be written. */
+  reportError?: string;
   /** Risks from the register that were open last time and are no longer found (set by the CLI). */
   resolved?: number;
   /** Rules that threw. A broken plugin rule never aborts the scan. */
@@ -708,6 +715,7 @@ export async function runScan(ctx: ScanContext, plugins: MalaPlugin[], options: 
     score: score(findings),
     agents: agents.map((a) => ({ id: a.id, name: a.name, ...(a.kind ? { kind: a.kind } : {}) })),
     plugins: registry.plugins,
+    hooks: hookSummary(agents, targets, ctx),
     stats: { targets: targets.length, traceFiles, traceLines, traceCached, rules: registry.ruleCount },
     errors: out.errors,
     durationMs: Date.now() - started,

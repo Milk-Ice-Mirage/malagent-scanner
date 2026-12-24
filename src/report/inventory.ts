@@ -21,7 +21,7 @@ const BEHAVIOR_EN: Record<Behavior, string> = {
   background: 'keeps running in the background',
   'runs-agent': 'starts an agent itself',
 };
-const RISKY: Behavior[] = ['remote-script', 'obfuscated', 'reads-credentials', 'uploads', 'persistence', 'runs-from-tmp', 'deletes', 'hardcoded-credential'];
+export const RISKY: Behavior[] = ['remote-script', 'obfuscated', 'reads-credentials', 'uploads', 'persistence', 'runs-from-tmp', 'deletes', 'hardcoded-credential'];
 export const behaviorLabel = (b: Behavior) => tr(`inv.does.${b}`, BEHAVIOR_EN[b]);
 
 /** What the hook is handed, by event. */
@@ -47,7 +47,7 @@ const eventLabel = (e?: string) => {
 const SENSITIVE = ['userpromptsubmit', 'pretooluse', 'posttooluse', 'beforetool', 'aftertool'];
 
 /** "PreToolUse [Bash], PostToolUse", or for many: "29 events: UserPromptSubmit, PreToolUse, PostToolUse, …" */
-function whenLabel(h: HookEntry): string {
+export function whenLabel(h: HookEntry): string {
   const source = h.source === 'statusline' ? tr('inv.source.statusline', 'status line') : h.source === 'other' ? tr('inv.source.other', 'other command (notify, helper)') : h.source;
   const name = (e: HookEntry['events'][number]) => `${e.event ?? source}${e.matcher && e.matcher !== '*' && e.matcher !== '.*' ? ` [${e.matcher}]` : ''}`;
   // The same command can be hooked on one event several times: count it once, with ×n.
@@ -63,15 +63,15 @@ const rank = (e?: string) => {
 };
 
 /** What a hook sees, over all its events: the most telling ones. */
-function getsLabel(h: HookEntry): string {
+export function getsLabel(h: HookEntry): string {
   const keys = [...new Set(h.events.map((e) => (e.event ?? '').toLowerCase()))].filter((k) => EVENT_EN[k]).sort((a, b) => rank(a) - rank(b));
   const top = keys.filter((k) => SENSITIVE.includes(k));
   return (top.length ? top : keys.slice(0, 2)).map((k) => eventLabel(k)).join(' · ');
 }
 
-const ownerLabel = (o: Owner) => (o.type === 'user' ? tr('inv.owner.user', 'you') : o.type === 'managed' ? tr('inv.owner.managed', 'your organization (managed settings)') : o.type === 'plugin' ? tr('inv.owner.plugin', 'plugin {name}', { name: o.name ?? '' }) : tr('inv.owner.tool', 'add-on {name}', { name: o.name ?? '' }));
+export const ownerLabel = (o: Owner) => (o.type === 'user' ? tr('inv.owner.user', 'you') : o.type === 'managed' ? tr('inv.owner.managed', 'your organization (managed settings)') : o.type === 'plugin' ? tr('inv.owner.plugin', 'plugin {name}', { name: o.name ?? '' }) : tr('inv.owner.tool', 'add-on {name}', { name: o.name ?? '' }));
 
-function runLabel(r: Executable): string {
+export function runLabel(r: Executable): string {
   if (r.type === 'missing') return tr('inv.run.missing', '{path} (not found)', { path: r.path });
   if (r.type === 'binary') return tr('inv.run.binary', '{path} (compiled program, {size}, {signer}: mala cannot see what it does)', { path: r.path, size: formatBytes(r.bytes ?? 0), signer: signerLabel(r.signer) });
   const does = r.does?.length ? r.does.map(behaviorLabel).join(' · ') : r.does ? tr('inv.run.nothing', 'nothing mala flags') : tr('inv.run.tooBig', 'too large to read');
@@ -88,7 +88,7 @@ export function signerLabel(s?: Executable['signer']): string {
 
 const tilde = (p: string, home: string) => (home && p.startsWith(home) ? `~${p.slice(home.length)}` : p);
 
-function toolLines(t: ToolTarget, home: string): Array<[label: string, value: string]> {
+export function toolLines(t: ToolTarget, home: string): Array<[label: string, value: string]> {
   const rows: Array<[string, string]> = [];
   if (t.integrations.length) {
     rows.push([tr('inv.tool.hooks', 'Hooks into'), t.integrations.map((i) => `${agentName(i.agent)}: ${tr('tool.hooks', '{count} hooks', { count: i.hooks })} (${i.events.join(', ')})`).join(' · ')]);
@@ -117,12 +117,12 @@ function toolLines(t: ToolTarget, home: string): Array<[label: string, value: st
   return rows;
 }
 
-function instructionsCount(i: Inventory['agents'][number]['instructions']): number {
+export function instructionsCount(i: Inventory['agents'][number]['instructions']): number {
   return Object.values(i).reduce((n, v) => n + (v ?? 0), 0);
 }
 
 /** Hooks that see the most come first: content events, then the number of events. */
-function sortHooks(hs: HookEntry[]): HookEntry[] {
+export function sortHooks(hs: HookEntry[]): HookEntry[] {
   const weight = (h: HookEntry) => Math.min(...h.events.map((e) => rank(e.event))) * 1000 - h.events.length;
   return [...hs].sort((a, b) => weight(a) - weight(b));
 }

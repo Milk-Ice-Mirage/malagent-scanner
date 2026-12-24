@@ -3,7 +3,6 @@ import { closeSync, existsSync, openSync, readSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import type { AgentAdapter, CommandTarget, InstructionTarget, MalaPlugin, ScanContext, Target, ToolTarget } from './types.js';
-import { Registry } from './engine.js';
 import { commandRules, worldWritableUses } from './rules/commands.js';
 import { maskAll } from './rules/secrets.js';
 import { truncate } from './util.js';
@@ -161,7 +160,7 @@ export function executables(cmd: string, vars: Record<string, string>): string[]
 
 const MAGIC = [Buffer.from([0xfe, 0xed, 0xfa, 0xce]), Buffer.from([0xfe, 0xed, 0xfa, 0xcf]), Buffer.from([0xce, 0xfa, 0xed, 0xfe]), Buffer.from([0xcf, 0xfa, 0xed, 0xfe]), Buffer.from([0xca, 0xfe, 0xba, 0xbe]), Buffer.from([0x7f, 0x45, 0x4c, 0x46])];
 
-function isBinary(file: string): boolean {
+export function isBinary(file: string): boolean {
   let fd: number | undefined;
   try {
     fd = openSync(file, 'r');
@@ -260,14 +259,61 @@ export interface Inventory {
 }
 
 /** Root of the plugin a target came from, for ${CLAUDE_PLUGIN_ROOT}: the folder above hooks/hooks.json or .mcp.json. */
-function pluginRoot(location: string, home: string): string | undefined {
+export function pluginRoot(location: string, home: string): string | undefined {
   const file = location.split(' → ')[0]!.replace(/^~(?=\/)/, home);
   if (/\/hooks\/hooks\.json$/.test(file)) return dirname(dirname(file));
   if (/\/\.mcp\.json$/.test(file)) return dirname(file);
   return undefined;
 }
 
+const MANAGED = /^(?:\/Library\/Application Support\/ClaudeCode\/|\/etc\/claude-code\/|\/etc\/codex\/|C:\\ProgramData\\)/;
+
+/** Who installed a hook or MCP server: an add-on (by its `owns`), a plugin, your organization's managed settings, or you. */
+export function hookOwner(t: { origin?: string; location?: string }, command: string, tools: AgentAdapter[]): Owner {
+  const tool = tools.find((x) => x.owns?.(command));
+  if (tool) return { type: 'tool', name: tool.name };
+  if (t.origin) return { type: 'plugin', name: t.origin };
+  if (MANAGED.test(t.location ?? '')) return { type: 'managed' };
+  return { type: 'user' };
+}
+
+/** Variables a hook command can use, for finding the scripts it runs. */
+export function hookVars(location: string, ctx: ScanContext): Record<string, string> {
+  const root = pluginRoot(location, ctx.home);
+  return { HOME: ctx.home, ...(root ? { CLAUDE_PLUGIN_ROOT: root, PLUGIN_ROOT: root } : {}), CLAUDE_PROJECT_DIR: ctx.cwd };
+}
+
+export interface HookCounts {
+  id: string;
+  name: string;
+  total: number;
+  owners: { user: number; managed: number; plugin: number; tool: number };
+}
+
+/** Hooks per agent by owner, and how many distinct compiled programs they run: the short version of `mala report`. */
+export function hookSummary(adapters: AgentAdapter[], targets: Target[], ctx: ScanContext): { agents: HookCounts[]; blackBoxes: number } {
+  const tools = adapters.filter((a) => a.kind === 'tool');
+  const agents: HookCounts[] = adapters.filter((a) => a.kind !== 'tool').map((a) => ({ id: a.id, name: a.name, total: 0, owners: { user: 0, managed: 0, plugin: 0, tool: 0 } }));
+  const binaries = new Set<string>();
+  const seen = new Set<string>();
+  for (const t of targets) {
+    if (t.kind !== 'command' || t.source === 'mcp') continue;
+    const a = agents.find((x) => x.id === t.agent);
+    if (!a) continue;
+    if (t.source === 'hook') {
+      a.total++;
+      a.owners[hookOwner(t, t.command, tools).type]++;
+    }
+    // Black boxes count every command the agent runs on its own, as `mala report` does.
+    if (seen.has(t.command)) continue;
+    seen.add(t.command);
+    for (const p of executables(t.command, hookVars(t.location, ctx))) if (isBinary(p)) binaries.add(p);
+  }
+  return { agents: agents.filter((a) => a.total > 0), blackBoxes: binaries.size };
+}
+
 export async function buildInventory(ctx: ScanContext, plugins: MalaPlugin[], options: { agents?: string[] } = {}): Promise<Inventory> {
+  const { Registry } = await import('./engine.js');
   const registry = new Registry(plugins);
   const adapters: AgentAdapter[] = [];
   for (const a of registry.agents) {
@@ -279,16 +325,9 @@ export async function buildInventory(ctx: ScanContext, plugins: MalaPlugin[], op
     }
   }
   const tools = adapters.filter((a) => a.kind === 'tool');
-  const ownerOf = (t: { origin?: string }, command: string): Owner => {
-    const tool = tools.find((x) => x.owns?.(command));
-    if (tool) return { type: 'tool', name: tool.name };
-    if (t.origin) return { type: 'plugin', name: t.origin };
-    if (MANAGED.test((t as { location?: string }).location ?? '')) return { type: 'managed' };
-    return { type: 'user' };
-  };
+  const ownerOf = (t: { origin?: string; location?: string }, command: string): Owner => hookOwner(t, command, tools);
 
   const inv: Inventory = { generatedAt: new Date().toISOString(), agents: [], hooks: [], blackBoxes: [], mcpServers: [], tools: [] };
-  const MANAGED = /^(?:\/Library\/Application Support\/ClaudeCode\/|\/etc\/claude-code\/|\/etc\/codex\/|C:\\ProgramData\\)/;
   for (const a of adapters) {
     let targets: Target[] = [];
     try {
@@ -327,8 +366,7 @@ export async function buildInventory(ctx: ScanContext, plugins: MalaPlugin[], op
           seen.events.push({ event: t.event, matcher: t.matcher });
           continue;
         }
-        const root = pluginRoot(t.location, ctx.home);
-        const vars: Record<string, string> = { HOME: ctx.home, ...(root ? { CLAUDE_PLUGIN_ROOT: root, PLUGIN_ROOT: root } : {}), CLAUDE_PROJECT_DIR: ctx.cwd };
+        const vars = hookVars(t.location, ctx);
         const entry: HookEntry = {
           agent: a.id,
           source: t.source,

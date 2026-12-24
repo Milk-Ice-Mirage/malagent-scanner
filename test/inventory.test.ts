@@ -6,6 +6,8 @@ import { runScan } from '../src/engine.js';
 import { corePlugin } from '../src/core.js';
 import { buildInventory, executables } from '../src/inventory.js';
 import { renderInventoryMarkdown, renderInventoryText } from '../src/report/inventory.js';
+import { renderHtmlReport } from '../src/report/html.js';
+import { fileUrl, hookBar, termLink } from '../src/report/labels.js';
 import { FAKE, tempDir, writeTree } from './helpers.js';
 
 const GIT_AI = (h: string, agent: string) => `${h}/.git-ai/bin/git-ai checkpoint ${agent} --hook-input stdin`;
@@ -100,5 +102,40 @@ describe('inventory report', () => {
     const md = renderInventoryMarkdown(inv, h);
     expect(md).toMatch(/\| Claude Code \| \d+ \(2 \/ \d+ \/ 0 \/ 2\)/);
     expect(md).not.toContain('someone@');
+  });
+
+  it('writes a self-contained HTML report with findings grouped by rule and paths under ~', async () => {
+    const h = await home();
+    const result = await runScan({ home: h, cwd: h }, [corePlugin]);
+    const inv = await buildInventory({ home: h, cwd: h }, [corePlugin]);
+    const html = renderHtmlReport(result, inv, h);
+    expect(html.startsWith('<!DOCTYPE html>')).toBe(true);
+    expect(html).not.toMatch(/<(?:script|link|img)[^>]+(?:src|href)=/);
+    expect(html).not.toContain(`${h}/`);
+    expect(html).toContain('~/.git-ai/bin/git-ai');
+    expect(html).toContain('Who installed your hooks');
+    expect(html).not.toContain('someone@');
+    // one row per rule, however many places it was found in
+    const rules = new Set(result.findings.map((f) => `${f.severity}${f.rule}${f.title}`));
+    expect(html.match(/<details class="f"/g)?.length).toBe(rules.size);
+    expect(html).not.toContain(FAKE.github);
+  });
+});
+
+describe('hook bar', () => {
+  it('splits cells by owner, keeps every owner visible and scales to the largest agent', () => {
+    const bar = hookBar({ user: 43, managed: 28, plugin: 8, tool: 2 }, 81, 81, 24);
+    expect(bar.reduce((n, x) => n + x.cells, 0)).toBe(24);
+    expect(bar.map((x) => x.key)).toEqual(['user', 'managed', 'plugin', 'tool']);
+    expect(bar.find((x) => x.key === 'tool')!.cells).toBe(1);
+    expect(hookBar({ user: 11, managed: 0, plugin: 17, tool: 3 }, 31, 81, 24).reduce((n, x) => n + x.cells, 0)).toBe(9);
+  });
+});
+
+describe('report link', () => {
+  it('is a terminal hyperlink to the file only on a terminal', () => {
+    expect(fileUrl('/tmp/a b#1.html')).toBe('file:///tmp/a%20b%231.html');
+    expect(termLink('x', 'file:///a', true)).toBe('\x1b]8;;file:///a\x07x\x1b]8;;\x07');
+    expect(termLink('x', 'file:///a', false)).toBe('x');
   });
 });

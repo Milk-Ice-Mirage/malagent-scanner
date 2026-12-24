@@ -40,7 +40,7 @@ describe('translations', () => {
   it('keeps placeholders intact in Chinese templates', () => {
     for (const [key, value] of Object.entries(zhCN)) {
       for (const p of value.match(/\{([a-z]\w*)\}/g) ?? []) {
-        expect(['{count}', '{secret}', '{server}', '{pkg}', '{known}', '{field}', '{entry}', '{what}', '{type}', '{name}', '{source}', '{findings}', '{rules}', '{targets}', '{files}', '{secs}', '{list}', '{version}', '{id}', '{fixed}', '{host}', '{key}', '{title}', '{file}', '{total}', '{reason}', '{date}', '{first}', '{last}', '{dir}', '{error}', '{tool}', '{agents}', '{hosts}', '{commands}', '{size}', '{host}', '{what}', '{path}', '{signer}', '{does}', '{who}', '{agent}', '{owner}', '{table}', '{rows}'], key).toContain(p);
+        expect(['{count}', '{secret}', '{server}', '{pkg}', '{known}', '{field}', '{entry}', '{what}', '{type}', '{name}', '{source}', '{findings}', '{rules}', '{targets}', '{files}', '{secs}', '{list}', '{version}', '{id}', '{fixed}', '{host}', '{key}', '{title}', '{file}', '{total}', '{reason}', '{date}', '{first}', '{last}', '{dir}', '{error}', '{tool}', '{agents}', '{hosts}', '{commands}', '{size}', '{host}', '{what}', '{path}', '{signer}', '{does}', '{who}', '{agent}', '{owner}', '{table}', '{rows}', '{parts}'], key).toContain(p);
       }
     }
   });

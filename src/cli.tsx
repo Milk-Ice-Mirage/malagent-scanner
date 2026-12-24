@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import React from 'react';
 import { homedir } from 'node:os';
-import { resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { spawn } from 'node:child_process';
 import { Command, Option } from 'commander';
 import { render } from 'ink';
 import { CATEGORIES, SEVERITY_ORDER, type Category, type Finding, type MalaPlugin, type Severity } from './types.js';
@@ -12,12 +13,11 @@ import { builtinPlugins } from './plugins/builtin/index.js';
 import { createCvePlugin, cacheFile } from './plugins/builtin/cve.js';
 import { CURATED_PACKAGES, fetchAdvisories, type PackageRef } from './plugins/builtin/osv.js';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
 import { demoPlugin } from './demo.js';
 import { loadConfig, loadPlugin } from './plugins/loader.js';
 import { renderText, renderFinding, c } from './report/text.js';
 import { renderSarif } from './report/sarif.js';
-import { padDisplay, refsLine, sevLabel } from './report/labels.js';
+import { padDisplay, refsLine, reportLine, sevLabel } from './report/labels.js';
 import { detectLocale, setLocale, tr, LOCALES } from './i18n/index.js';
 import { App } from './ui/App.js';
 import pkg from '../package.json' with { type: 'json' };
@@ -40,6 +40,10 @@ interface Opts {
   state: boolean;
   rescan?: boolean;
   showIgnored?: boolean;
+  /** --report <file> / --no-report: true by default, a path when given. */
+  report?: boolean | string;
+  /** --no-mouse */
+  mouse?: boolean;
 }
 
 const SEVERITIES = ['low', 'medium', 'high'];
@@ -77,7 +81,12 @@ function exitCode(findings: Finding[], failOn?: Severity): number {
  * The demo and --no-state scans read and write nothing.
  */
 async function scanWithState(ctx: { home: string; cwd: string }, plugins: MalaPlugin[], scanOpts: ScanOptions, opts: Opts, categories: Category[], onEvent?: (e: ScanEvent) => void): Promise<ScanResult> {
-  if (!opts.state || opts.demo) return runScan(ctx, plugins, scanOpts, onEvent);
+  if (!opts.state || opts.demo) {
+    // Nothing goes to the state directory; a report only where one was asked for.
+    const result = await runScan(ctx, plugins, scanOpts, onEvent);
+    if (typeof opts.report === 'string') result.reportFile = await writeHtmlReport(ctx, plugins, scanOpts, result, resolve(opts.report));
+    return result;
+  }
   const dir = stateDir(ctx.home);
   const traceCache = loadTraceCache(dir);
   const result = await runScan(ctx, plugins, { ...scanOpts, traceCache, rescan: opts.rescan }, onEvent);
@@ -89,7 +98,25 @@ async function scanWithState(ctx: { home: string; cwd: string }, plugins: MalaPl
   } catch (e) {
     result.errors.push(tr('cli.state.saveFailed', 'Could not save scan state to {dir}: {error}', { dir: dir.replace(ctx.home, '~'), error: (e as Error).message }));
   }
-  return { ...result, findings, score: score(findings), resolved: resolved.length };
+  const out = { ...result, findings, score: score(findings), resolved: resolved.length };
+  if (typeof opts.report === 'string' || (opts.report !== false && !opts.json && !opts.sarif)) {
+    try {
+      out.reportFile = await writeHtmlReport(ctx, plugins, scanOpts, out, typeof opts.report === 'string' ? resolve(opts.report) : join(dir, 'report.html'));
+    } catch (e) {
+      out.reportError = tr('cli.report.failed', 'Could not write the report: {error}', { error: (e as Error).message });
+    }
+  }
+  return out;
+}
+
+/** Build the inventory and write the HTML report; returns the path shown to the user (~ for home). */
+async function writeHtmlReport(ctx: { home: string; cwd: string }, plugins: MalaPlugin[], scanOpts: ScanOptions, result: ScanResult, file: string): Promise<string> {
+  const { buildInventory } = await import('./inventory.js');
+  const { renderHtmlReport } = await import('./report/html.js');
+  const inv = await buildInventory(ctx, plugins, { agents: scanOpts.agents });
+  mkdirSync(dirname(file), { recursive: true, mode: 0o700 });
+  writeFileSync(file, renderHtmlReport(result, inv, ctx.home), { mode: 0o600 });
+  return file.startsWith(`${ctx.home}/`) ? `~${file.slice(ctx.home.length)}` : file;
 }
 
 async function run(categories: Category[], opts: Opts): Promise<void> {
@@ -119,7 +146,17 @@ async function run(categories: Category[], opts: Opts): Promise<void> {
   }
 
   const interactive = opts.interactive && !!process.stdin.isTTY;
+  // Mouse needs the alternate screen: there the frame starts at the top, so a click's row is a layout row.
+  const mouse = interactive && opts.mouse !== false && !process.env.MALA_NO_MOUSE;
   let final: ScanResult | undefined;
+  // Mouse rows are layout rows, so the frame must start at the top-left cell. Ink's own
+  // alternate-screen mode keeps the cursor where the shell left it, so enter it here, home the
+  // cursor, and leave it again on any exit.
+  const leave = () => process.stdout.write('\x1b[?1049l');
+  if (mouse) {
+    process.stdout.write('\x1b[?1049h\x1b[H\x1b[2J');
+    process.once('exit', leave);
+  }
   await new Promise<void>((done) => {
     const app = render(
       <App
@@ -127,6 +164,8 @@ async function run(categories: Category[], opts: Opts): Promise<void> {
         scan={scan}
         filter={filter}
         interactive={interactive}
+        onOpenReport={openReport}
+        mouse={mouse}
         onDone={(result: ScanResult | undefined, error?: Error) => {
           final = result;
           if (error) process.exitCode = 2;
@@ -137,11 +176,24 @@ async function run(categories: Category[], opts: Opts): Promise<void> {
     );
     app.waitUntilExit().then(() => done(), () => done());
   });
+  // Back on the main screen: leave the result in the scrollback as text.
+  if (mouse) {
+    process.off('exit', leave);
+    leave();
+    if (final) process.stdout.write(renderText(final, filter(final.findings), opts.verbose));
+  }
   // Non-interactive: the live frame shows progress and score; the full list goes to scrollback as text.
   if (!interactive && final) {
     const findings = filter(final.findings);
     if (findings.length > 0) process.stdout.write(`${findings.map((f) => renderFinding(f, opts.verbose)).join('\n\n')}\n\n`);
   }
+}
+
+/** Open a file with the system's default app (the browser, for the report). */
+function openReport(file: string): void {
+  const path = file.startsWith('~/') ? join(homedir(), file.slice(2)) : file;
+  const [cmd, args] = process.platform === 'darwin' ? ['open', [path]] : process.platform === 'win32' ? ['cmd', ['/c', 'start', '', path]] : ['xdg-open', [path]];
+  spawn(cmd as string, args as string[], { stdio: 'ignore', detached: true }).on('error', () => {}).unref();
 }
 
 async function listRules(opts: Opts): Promise<void> {
@@ -195,6 +247,9 @@ function withScanOptions(cmd: Command): Command {
     .option('--rescan', tr('cli.opt.rescan', 'scan every trace file again, even the ones unchanged since the last scan'))
     .option('--no-state', tr('cli.opt.noState', 'do not read or write scan records and the risk register (~/.local/state/mala)'))
     .option('--show-ignored', tr('cli.opt.showIgnored', 'also list findings you marked as false positives'))
+    .option('--report <file>', tr('cli.opt.report', 'where to write the HTML report (default: ~/.local/state/mala/report.html)'))
+    .option('--no-report', tr('cli.opt.noReport', 'do not write the HTML report'))
+    .option('--no-mouse', tr('cli.opt.noMouse', 'no mouse: keep the terminal\'s own selection and stay out of the alternate screen'))
     .addOption(new Option('--lang <locale>', tr('cli.opt.lang', 'interface language: en or zh-CN (default: from system)')).choices(LOCALES));
 }
 
@@ -252,14 +307,25 @@ program
   .description(tr('cli.cmd.report', 'inventory of what is wired into your agents: hooks and what they do, MCP servers, add-ons such as Git AI'))
   .option('--json', tr('cli.opt.json', 'machine-readable JSON output'))
   .option('--md', tr('cli.opt.md', 'Markdown output, e.g. mala report --md > agents.md'))
+  .option('--html [file]', tr('cli.opt.html', 'scan, write the HTML report with findings (default: ~/.local/state/mala/report.html) and print its path'))
+  .option('--open', tr('cli.opt.open', 'open the HTML report in your browser (implies --html)'))
   .option('--path <dir>', tr('cli.opt.path', 'project directory for project-level configs'), process.cwd())
   .option('--agent <id...>', tr('cli.opt.agent', 'only scan these agents (e.g. claude-code)'))
   .option('--plugin <spec...>', tr('cli.opt.plugin', 'load a plugin: npm package, .js/.mjs module or .json rule pack'))
   .option('--no-config', tr('cli.opt.noConfig', 'ignore ~/.config/mala/config.json and .malarc.json'))
   .addOption(new Option('--lang <locale>', tr('cli.opt.lang', 'interface language: en or zh-CN (default: from system)')).choices(LOCALES))
-  .action(async (opts: Opts & { md?: boolean }) => {
+  .action(async (opts: Opts & { md?: boolean; html?: boolean | string; open?: boolean }) => {
     const home = homedir();
     const cwd = resolve(opts.path);
+    if (opts.html || opts.open) {
+      const scanOpts: Opts = { ...opts, severity: 'low', interactive: false, state: true, report: typeof opts.html === 'string' ? opts.html : true };
+      const { plugins, disable } = await loadPlugins(scanOpts, home, cwd);
+      const result = await scanWithState({ home, cwd }, plugins, { categories: CATEGORIES, disable, agents: opts.agent }, scanOpts, CATEGORIES);
+      if (!result.reportFile) throw new Error(result.errors.at(-1) ?? 'no report');
+      process.stdout.write(`${reportLine(result.reportFile)}\n`);
+      if (opts.open) openReport(result.reportFile);
+      return;
+    }
     const { plugins } = await loadPlugins({ ...opts, severity: 'low', interactive: false, state: false }, home, cwd);
     const { buildInventory } = await import('./inventory.js');
     const inv = await buildInventory({ home, cwd }, plugins, { agents: opts.agent });

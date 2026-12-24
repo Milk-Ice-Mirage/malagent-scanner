@@ -64,6 +64,7 @@ That is a new attack surface that most security tools don't look at:
 - 🪝 **Hook and MCP analysis**: flags remote scripts piped to a shell, data exfiltration, obfuscation, unpinned or typosquatted packages, and plaintext credentials.
 - 🧠 **Skill and plugin review**: catches prompt injection, hidden Unicode, fake permission grants, and instructions that copy themselves into `CLAUDE.md`.
 - 🛡️ **Known CVEs**: checks Claude Code, MCP server packages and agent plugins against OSV and GitHub advisories, offline.
+- 📄 **HTML report**: every scan also writes a self-contained page to `~/.local/state/mala/report.html`: score, hooks by who installed them, black boxes, findings grouped by rule, and what every hook does. Press `o` in the scan view to open it; `--report <file>` writes it elsewhere, `--no-report` skips it.
 - 🧾 **Inventory report**: `mala report` lists every hook in every agent, what it receives and what it does, down to the scripts it runs. Compiled black boxes are listed with who signed them, and add-ons such as [Git AI](https://usegitai.com) with their whole footprint.
 - 📋 **Risk register**: every finding gets a stable id. Accept a known risk with a reason and an expiry date, mark false positives, and see what is new and what got fixed since the last scan.
 - ⚡ **Incremental trace scans**: mala keeps the SHA-256 of every trace file it scanned. Unchanged files are skipped, growing logs and databases are scanned from where the last scan stopped.
@@ -144,6 +145,7 @@ mala update-db            # refresh vulnerability advisories (uses the network)
 
 mala report               # inventory: every hook and what it does, MCP servers, add-ons
 mala report --md > agents.md   # the same as Markdown, to keep or share
+mala report --open        # scan, write the HTML report and open it in your browser
 mala risks                # the risk register: open, accepted and ignored risks
 mala accept <id> --reason "…" [--until 2027-03-31]   # accept a known risk
 mala ignore <id> --reason "…"                       # mark a false positive
@@ -168,6 +170,9 @@ mala forget               # clear the scan records; the next scan reads every tr
 | `-v, --verbose` | Include why, fix and standard IDs in plain-text output |
 | `--rescan` | Scan every trace file again, even the ones unchanged since the last scan |
 | `--no-state` | Do not read or write the scan records and the risk register |
+| `--report <file>` | Write the HTML report here instead of `~/.local/state/mala/report.html` |
+| `--no-report` | Do not write the HTML report |
+| `--no-mouse` | No mouse: keeps the terminal's own text selection and stays out of the alternate screen |
 | `--show-ignored` | Also list findings marked as false positives |
 | `--demo` | Scan a built-in fake agent instead of your machine |
 
@@ -240,6 +245,7 @@ Some of what runs inside your agents is a black box: a compiled hook program, a 
 mala report                # in the terminal
 mala report --md > agents.md
 mala report --json
+mala report --open         # as a page in your browser, with the scan's findings
 ```
 
 - **Per agent**: how many hooks, split by who installed them (you, your organization's managed settings, a plugin, an add-on), MCP servers, plugins, skills and commands, and how much trace data it keeps.
@@ -523,6 +529,7 @@ Claude Code、Codex、Cursor、Gemini CLI 等 Agent 会执行命令、读写文�
 - 🧠 **技能与插件审查**：提示词注入、隐藏 Unicode、伪造权限、把自己写进 CLAUDE.md 的自我复制；
 - 🛡️ **已知漏洞（CVE）**：离线比对 Claude Code、MCP 服务包和插件版本与 OSV / GitHub 安全公告；
 - 📋 **风险管理**：每条发现都有固定 id。可以带理由和有效期「接受」已知风险，把误报标为「忽略」，还能看到比上次多了什么、少了什么；
+- 📄 **HTML 报告**：每次体检都会生成一个独立网页 `~/.local/state/mala/report.html`，包含得分、按安装来源分类的 hooks、黑盒程序、按规则分组的问题和每个 hook 的行为。在体检界面按 `o` 打开；`--report <文件>` 换个位置，`--no-report` 不生成；
 - 🧾 **接入清单**：`mala report` 列出每个 Agent 的所有 hook：它收到什么（你发的每条消息、每次工具调用的输入输出），它做了什么（连同它调用的脚本一起分析）；看不到内容的编译程序会列出签名方；Git AI 这类附加工具会列出完整足迹（接入了哪些 Agent、改了哪些配置、存了多少数据、日志里连过哪些域名）；
 - ⚡ **增量扫描**：扫过的痕迹文件都会记下 SHA-256。没变的文件直接跳过；只追加的日志和数据库表，只扫新增的部分；
 - 🔓 **权限检查**：通配符放行、跳过确认、自动信任项目 MCP、模型 API 地址被重定向，以及 Codex 关闭沙箱、过宽的命令放行规则；
@@ -547,6 +554,7 @@ mala --sarif > a.sarif  # 输出 SARIF
 
 mala report             # 接入清单：hook、它们在做什么、黑盒程序、附加工具
 mala report --md > agents.md   # 导出 Markdown
+mala report --open       # 扫描、生成 HTML 报告并用浏览器打开
 mala risks              # 风险台账：待处理、已接受、误报
 mala accept <id> --reason "只写调试日志" --until 2027-03-31   # 接受风险，到期自动重新打开
 mala ignore <id> --reason "测试数据，不是真密钥"               # 标为误报
