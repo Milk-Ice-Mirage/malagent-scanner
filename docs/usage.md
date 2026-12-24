@@ -1,6 +1,6 @@
 # Using malax
 
-[← Back to the README](../README.md) · Website: https://milk-ice-mirage.github.io/malax/
+[← Back to the README](../README.md) · Website: https://malax.app
 
 ## The scan view
 

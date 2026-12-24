@@ -1,0 +1,12 @@
+{
+  // The homepage, served by Cloudflare Workers static assets at https://malax.app.
+  // Build it first with scripts/build-site.sh.
+  "name": "malax",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "../_site" },
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "malax.app", "custom_domain": true },
+    { "pattern": "www.malax.app", "custom_domain": true }
+  ]
+}

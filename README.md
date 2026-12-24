@@ -15,7 +15,7 @@ Scan agent traces, risky plugins, MCP servers, hooks and known CVEs, before they
 [![Node](https://img.shields.io/badge/node-%E2%89%A522.15-339933)](#quick-start)
 [![GitHub stars](https://img.shields.io/github/stars/Milk-Ice-Mirage/malax?style=social)](https://github.com/Milk-Ice-Mirage/malax)
 
-**[Website](https://milk-ice-mirage.github.io/malax/)** · [Docs](#docs) · [简体中文](#简体中文)
+**[Website](https://malax.app)** · [Docs](#docs) · [简体中文](#简体中文)
 
 <br>
 
@@ -123,7 +123,7 @@ npm install -g malax    # 安装 malax 命令
 - **让 Agent 帮你修**：把这段话粘贴给 Claude Code 或 Codex：「阅读 https://raw.githubusercontent.com/Milk-Ice-Mirage/malax/main/skills/malax/SKILL.md 并按里面的步骤做：用 malax（npx malax）检查我的 Agent 配置，然后和我一起修复发现的问题。」；
 - **隐私**：扫描全程离线、只读，密钥一律打码，没有遥测；只有 `malax update-db` 会联网。
 
-详细说明见[主页](https://milk-ice-mirage.github.io/malax/)和上面的 [Docs](#docs)。欢迎通过 Issue 提建议、反馈误报或贡献规则和翻译。
+详细说明见[主页](https://malax.app)和上面的 [Docs](#docs)。欢迎通过 Issue 提建议、反馈误报或贡献规则和翻译。
 
 <div align="center">
 
