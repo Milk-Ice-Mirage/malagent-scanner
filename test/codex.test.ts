@@ -114,17 +114,17 @@ describe('Codex adapter', () => {
     const home = await fixture();
     const result = await runScan({ home, cwd: home }, builtinPlugins(home), { agents: ['codex'] });
     const ids = new Set(result.findings.map((f) => f.rule));
-    for (const id of ['MALA-S007', 'MALA-S003', 'MALA-C001', 'MALA-C003', 'MALA-M001', 'MALA-M004', 'MALA-P001', 'AVE-2026-00008', 'AVE-2026-00073', 'MALA-T001']) {
+    for (const id of ['MALAX-S007', 'MALAX-S003', 'MALAX-C001', 'MALAX-C003', 'MALAX-M001', 'MALAX-M004', 'MALAX-P001', 'AVE-2026-00008', 'AVE-2026-00073', 'MALAX-T001']) {
       expect(ids, id).toContain(id);
     }
-    const s007 = result.findings.find((f) => f.rule === 'MALA-S007')!;
+    const s007 = result.findings.find((f) => f.rule === 'MALAX-S007')!;
     expect(s007.severity).toBe('high');
     // Shell-only env does not redirect Codex itself; the model provider does.
     const redirects = result.findings.filter((f) => f.rule === 'AVE-2026-00073').map((f) => f.location);
     expect(redirects).toEqual([expect.stringContaining('model_providers.relay.base_url')]);
     // Only the third-party marketplace is flagged.
-    expect(result.findings.filter((f) => f.rule === 'MALA-P001').map((f) => f.title)).toEqual([expect.stringContaining('directory:/opt/acme-market')]);
-    const allowed = result.findings.filter((f) => f.rule === 'MALA-S003').map((f) => f.evidence);
+    expect(result.findings.filter((f) => f.rule === 'MALAX-P001').map((f) => f.title)).toEqual([expect.stringContaining('directory:/opt/acme-market')]);
+    const allowed = result.findings.filter((f) => f.rule === 'MALAX-S003').map((f) => f.evidence);
     expect(allowed).toEqual(expect.arrayContaining(['Bash(curl:*)', 'Bash(git push:*)', 'Bash(npm install:*)']));
     expect(allowed).not.toContain('Bash(rm -rf:*)'); // forbidden, not allowed
   });

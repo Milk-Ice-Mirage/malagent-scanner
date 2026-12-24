@@ -21,7 +21,7 @@ function integrationsLine(t: ToolTarget): string {
 /** Rules for tools that plug into agents from the outside (Git AI and the like). */
 export const toolRules: Rule<'tool'>[] = [
   defineRule({
-    id: 'MALA-X001',
+    id: 'MALAX-X001',
     refs: { owaspAsi: ['ASI04', 'ASI02'], owaspMcp: ['MCP10'], cwe: ['CWE-359'] },
     kind: 'tool',
     severity: 'low',
@@ -34,13 +34,13 @@ export const toolRules: Rule<'tool'>[] = [
       const stored = t.dataStores.reduce((n, d) => n + d.bytes, 0);
       const keeps = stored > 0 ? ` · ${tr('tool.keeps', 'keeps {size} in {dir}', { size: formatBytes(stored), dir: t.home })}` : '';
       return {
-        title: tr('MALA-X001.title.named', '{tool} sees every tool call of {agents}', { tool: t.name, agents: t.integrations.map((i) => agentName(i.agent)).join(', ') }),
+        title: tr('MALAX-X001.title.named', '{tool} sees every tool call of {agents}', { tool: t.name, agents: t.integrations.map((i) => agentName(i.agent)).join(', ') }),
         evidence: `${integrationsLine(t)}${keeps}`,
       };
     },
   }),
   defineRule({
-    id: 'MALA-X002',
+    id: 'MALAX-X002',
     refs: { owaspAsi: ['ASI04'], owaspMcp: ['MCP10'], cwe: ['CWE-359', 'CWE-200'] },
     kind: 'tool',
     severity: 'medium',
@@ -59,18 +59,18 @@ export const toolRules: Rule<'tool'>[] = [
           return parts.join(', ');
         })
         .join(' · ');
-      if (t.telemetryOff) return { title: tr('MALA-X002.title.named', '{tool} sends data out although its telemetry setting is off', { tool: t.name }), evidence };
+      if (t.telemetryOff) return { title: tr('MALAX-X002.title.named', '{tool} sends data out although its telemetry setting is off', { tool: t.name }), evidence };
       return {
         severity: 'low',
-        title: tr('MALA-X002.title.on', '{tool} sends data to {hosts}', { tool: t.name, hosts: out.map((n) => n.host).join(', ') }),
-        why: tr('MALA-X002.why.on', 'Its logs show requests to these hosts. Telemetry is on in its settings, or it has no such setting.'),
-        fix: tr('MALA-X002.fix.on', 'Check what it sends. If it has a telemetry setting, you can turn it off.'),
+        title: tr('MALAX-X002.title.on', '{tool} sends data to {hosts}', { tool: t.name, hosts: out.map((n) => n.host).join(', ') }),
+        why: tr('MALAX-X002.why.on', 'Its logs show requests to these hosts. Telemetry is on in its settings, or it has no such setting.'),
+        fix: tr('MALAX-X002.fix.on', 'Check what it sends. If it has a telemetry setting, you can turn it off.'),
         evidence,
       };
     },
   }),
   defineRule({
-    id: 'MALA-X003',
+    id: 'MALAX-X003',
     refs: { owaspAsi: ['ASI04'], owaspMcp: ['MCP10'], cwe: ['CWE-359'] },
     kind: 'tool',
     severity: 'low',
@@ -80,11 +80,11 @@ export const toolRules: Rule<'tool'>[] = [
     check: (t) => {
       const hits = t.gitConfig.filter((e) => e.key.startsWith('trace2.'));
       if (hits.length === 0) return false;
-      return { title: tr('MALA-X003.title.named', '{tool} gets an event for every git command', { tool: t.name }), evidence: hits.map((e) => `${e.key} = ${e.value}`).join(' · '), location: hits[0]!.file };
+      return { title: tr('MALAX-X003.title.named', '{tool} gets an event for every git command', { tool: t.name }), evidence: hits.map((e) => `${e.key} = ${e.value}`).join(' · '), location: hits[0]!.file };
     },
   }),
   defineRule({
-    id: 'MALA-X004',
+    id: 'MALAX-X004',
     refs: { owaspAsi: ['ASI04', 'ASI05'], owaspMcp: ['MCP04'], cwe: ['CWE-426'] },
     kind: 'tool',
     severity: 'medium',
@@ -93,7 +93,7 @@ export const toolRules: Rule<'tool'>[] = [
     fix: 'Make sure this is what you want. To undo it, remove the PATH line from your shell startup file.',
     check: (t) => {
       if (t.shims.length === 0) return false;
-      return { title: tr('MALA-X004.title.named', '{tool} replaces {commands} on PATH', { tool: t.name, commands: t.shims.map((s) => `\`${s}\``).join(', ') }), evidence: t.shellRc.map((l) => `${l.file}:${l.line} ${l.text}`).join(' · ') || t.shims.join(', ') };
+      return { title: tr('MALAX-X004.title.named', '{tool} replaces {commands} on PATH', { tool: t.name, commands: t.shims.map((s) => `\`${s}\``).join(', ') }), evidence: t.shellRc.map((l) => `${l.file}:${l.line} ${l.text}`).join(' · ') || t.shims.join(', ') };
     },
   }),
 ];

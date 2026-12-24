@@ -1,5 +1,5 @@
 /**
- * OSV advisory data: types, fetching (only from `mala update-db` and the build
+ * OSV advisory data: types, fetching (only from `malax update-db` and the build
  * script — scans never touch the network), and version matching.
  */
 import semver from 'semver';

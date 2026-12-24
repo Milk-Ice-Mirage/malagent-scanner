@@ -5,7 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { spawn } from 'node:child_process';
 import { Command, Option } from 'commander';
 import { render } from 'ink';
-import { CATEGORIES, SEVERITY_ORDER, type Category, type Finding, type MalaPlugin, type Severity } from './types.js';
+import { CATEGORIES, SEVERITY_ORDER, type Category, type Finding, type MalaxPlugin, type Severity } from './types.js';
 import { runScan, Registry, type ScanEvent, type ScanOptions, type ScanResult } from './engine.js';
 import { score } from './score.js';
 import { acceptanceActive, findRisks, loadRisks, loadTraceCache, saveRisks, saveTraceCache, stateDir, updateRisks, type Risk, type RiskRegister, type RiskStatus } from './state.js';
@@ -48,7 +48,7 @@ interface Opts {
 
 const SEVERITIES = ['low', 'medium', 'high'];
 
-async function loadPlugins(opts: Opts, home: string, cwd: string): Promise<{ plugins: MalaPlugin[]; disable: string[] }> {
+async function loadPlugins(opts: Opts, home: string, cwd: string): Promise<{ plugins: MalaxPlugin[]; disable: string[] }> {
   const disable = [...(opts.disable ?? [])];
   const disabledPlugins = [...(opts.disablePlugin ?? [])];
   const specs: Array<{ spec: string; base: string }> = [];
@@ -58,7 +58,7 @@ async function loadPlugins(opts: Opts, home: string, cwd: string): Promise<{ plu
     disable.push(...(config.disable ?? []));
     disabledPlugins.push(...(config.disablePlugins ?? []));
   }
-  const plugins: MalaPlugin[] = builtinPlugins(home, disabledPlugins);
+  const plugins: MalaxPlugin[] = builtinPlugins(home, disabledPlugins);
   for (const s of opts.plugin ?? []) specs.push({ spec: s, base: process.cwd() });
   for (const { spec, base } of specs) plugins.push(await loadPlugin(spec, base, home));
   if (opts.demo) plugins.push(demoPlugin);
@@ -80,7 +80,7 @@ function exitCode(findings: Finding[], failOn?: Severity): number {
  * SHA-256), then record the findings in the risk register and label each one.
  * The demo and --no-state scans read and write nothing.
  */
-async function scanWithState(ctx: { home: string; cwd: string }, plugins: MalaPlugin[], scanOpts: ScanOptions, opts: Opts, categories: Category[], onEvent?: (e: ScanEvent) => void): Promise<ScanResult> {
+async function scanWithState(ctx: { home: string; cwd: string }, plugins: MalaxPlugin[], scanOpts: ScanOptions, opts: Opts, categories: Category[], onEvent?: (e: ScanEvent) => void): Promise<ScanResult> {
   if (!opts.state || opts.demo) {
     // Nothing goes to the state directory; a report only where one was asked for.
     const result = await runScan(ctx, plugins, scanOpts, onEvent);
@@ -110,7 +110,7 @@ async function scanWithState(ctx: { home: string; cwd: string }, plugins: MalaPl
 }
 
 /** Build the inventory and write the HTML report; returns the path shown to the user (~ for home). */
-async function writeHtmlReport(ctx: { home: string; cwd: string }, plugins: MalaPlugin[], scanOpts: ScanOptions, result: ScanResult, file: string): Promise<string> {
+async function writeHtmlReport(ctx: { home: string; cwd: string }, plugins: MalaxPlugin[], scanOpts: ScanOptions, result: ScanResult, file: string): Promise<string> {
   const { buildInventory } = await import('./inventory.js');
   const { renderHtmlReport } = await import('./report/html.js');
   const inv = await buildInventory(ctx, plugins, { agents: scanOpts.agents });
@@ -147,7 +147,7 @@ async function run(categories: Category[], opts: Opts): Promise<void> {
 
   const interactive = opts.interactive && !!process.stdin.isTTY;
   // Mouse needs the alternate screen: there the frame starts at the top, so a click's row is a layout row.
-  const mouse = interactive && opts.mouse !== false && !process.env.MALA_NO_MOUSE;
+  const mouse = interactive && opts.mouse !== false && !process.env.MALAX_NO_MOUSE;
   let final: ScanResult | undefined;
   // Mouse rows are layout rows, so the frame must start at the top-left cell. Ink's own
   // alternate-screen mode keeps the cursor where the shell left it, so enter it here, home the
@@ -237,24 +237,24 @@ function withScanOptions(cmd: Command): Command {
     .addOption(new Option('--fail-on <level>', tr('cli.opt.failOn', 'exit 1 when a finding at or above this severity exists (CI)')).choices(SEVERITIES))
     .option('--path <dir>', tr('cli.opt.path', 'project directory for project-level configs'), process.cwd())
     .option('--plugin <spec...>', tr('cli.opt.plugin', 'load a plugin: npm package, .js/.mjs module or .json rule pack'))
-    .option('--no-config', tr('cli.opt.noConfig', 'ignore ~/.config/mala/config.json and .malarc.json'))
+    .option('--no-config', tr('cli.opt.noConfig', 'ignore ~/.config/malax/config.json and .malaxrc.json'))
     .option('--disable <rule...>', tr('cli.opt.disable', 'turn off rules by id'))
-    .option('--disable-plugin <name...>', tr('cli.opt.disablePlugin', 'turn off built-in plugins: mala:ave, mala:cve'))
+    .option('--disable-plugin <name...>', tr('cli.opt.disablePlugin', 'turn off built-in plugins: malax:ave, malax:cve'))
     .option('--agent <id...>', tr('cli.opt.agent', 'only scan these agents (e.g. claude-code)'))
     .option('--no-interactive', tr('cli.opt.noInteractive', 'print results and exit without the interactive list'))
     .option('--demo', tr('cli.opt.demo', 'scan a built-in fake agent with deliberately bad config'))
     .option('-v, --verbose', tr('cli.opt.verbose', 'include why/fix in plain-text output'))
     .option('--rescan', tr('cli.opt.rescan', 'scan every trace file again, even the ones unchanged since the last scan'))
-    .option('--no-state', tr('cli.opt.noState', 'do not read or write scan records and the risk register (~/.local/state/mala)'))
+    .option('--no-state', tr('cli.opt.noState', 'do not read or write scan records and the risk register (~/.local/state/malax)'))
     .option('--show-ignored', tr('cli.opt.showIgnored', 'also list findings you marked as false positives'))
-    .option('--report <file>', tr('cli.opt.report', 'where to write the HTML report (default: ~/.local/state/mala/report.html)'))
+    .option('--report <file>', tr('cli.opt.report', 'where to write the HTML report (default: ~/.local/state/malax/report.html)'))
     .option('--no-report', tr('cli.opt.noReport', 'do not write the HTML report'))
     .option('--no-mouse', tr('cli.opt.noMouse', 'no mouse: keep the terminal\'s own selection and stay out of the alternate screen'))
     .addOption(new Option('--lang <locale>', tr('cli.opt.lang', 'interface language: en or zh-CN (default: from system)')).choices(LOCALES));
 }
 
 const program = new Command()
-  .name('mala')
+  .name('malax')
   .description(tr('cli.description', '🌶️  A security checkup for your AI coding agents.'))
   .version(pkg.version, '-V, --version');
 
@@ -306,13 +306,13 @@ program
   .command('report')
   .description(tr('cli.cmd.report', 'inventory of what is wired into your agents: hooks and what they do, MCP servers, add-ons such as Git AI'))
   .option('--json', tr('cli.opt.json', 'machine-readable JSON output'))
-  .option('--md', tr('cli.opt.md', 'Markdown output, e.g. mala report --md > agents.md'))
-  .option('--html [file]', tr('cli.opt.html', 'scan, write the HTML report with findings (default: ~/.local/state/mala/report.html) and print its path'))
+  .option('--md', tr('cli.opt.md', 'Markdown output, e.g. malax report --md > agents.md'))
+  .option('--html [file]', tr('cli.opt.html', 'scan, write the HTML report with findings (default: ~/.local/state/malax/report.html) and print its path'))
   .option('--open', tr('cli.opt.open', 'open the HTML report in your browser (implies --html)'))
   .option('--path <dir>', tr('cli.opt.path', 'project directory for project-level configs'), process.cwd())
   .option('--agent <id...>', tr('cli.opt.agent', 'only scan these agents (e.g. claude-code)'))
   .option('--plugin <spec...>', tr('cli.opt.plugin', 'load a plugin: npm package, .js/.mjs module or .json rule pack'))
-  .option('--no-config', tr('cli.opt.noConfig', 'ignore ~/.config/mala/config.json and .malarc.json'))
+  .option('--no-config', tr('cli.opt.noConfig', 'ignore ~/.config/malax/config.json and .malaxrc.json'))
   .addOption(new Option('--lang <locale>', tr('cli.opt.lang', 'interface language: en or zh-CN (default: from system)')).choices(LOCALES))
   .action(async (opts: Opts & { md?: boolean; html?: boolean | string; open?: boolean }) => {
     const home = homedir();
@@ -382,20 +382,20 @@ program
       return;
     }
     if (risks.length === 0) {
-      process.stdout.write(`${tr('risk.none', 'No risks recorded yet. Run `mala scan` first.')}\n`);
+      process.stdout.write(`${tr('risk.none', 'No risks recorded yet. Run `malax scan` first.')}\n`);
       return;
     }
     const counts = new Map<RiskStatus, number>();
     for (const r of Object.values(reg.risks)) counts.set(r.status, (counts.get(r.status) ?? 0) + 1);
     process.stdout.write(`\n${risks.map(riskLine).join('\n\n')}\n\n`);
     const summary = (['open', 'accepted', 'ignored', 'resolved'] as RiskStatus[]).map((s) => `${counts.get(s) ?? 0} ${statusLabel(s)}`).join(' · ');
-    process.stdout.write(`${c.gray(`  ${summary}`)}\n${c.gray(`  ${tr('risk.hint', 'mala accept <id> --reason "…"  ·  mala ignore <id> --reason "…"  ·  mala reopen <id>')}`)}\n\n`);
+    process.stdout.write(`${c.gray(`  ${summary}`)}\n${c.gray(`  ${tr('risk.hint', 'malax accept <id> --reason "…"  ·  malax ignore <id> --reason "…"  ·  malax reopen <id>')}`)}\n\n`);
   });
 
 function decide(ids: string[], apply: (r: Risk) => void, done: [key: string, en: string]): void {
   withRegister((reg) => {
     const { found, missing, ambiguous } = findRisks(reg, ids);
-    for (const id of missing) process.stderr.write(`${c.red('✖')} ${tr('risk.missing', 'No risk with id {id}. Run `mala risks` to see the ids.', { id })}\n`);
+    for (const id of missing) process.stderr.write(`${c.red('✖')} ${tr('risk.missing', 'No risk with id {id}. Run `malax risks` to see the ids.', { id })}\n`);
     for (const id of ambiguous) process.stderr.write(`${c.red('✖')} ${tr('risk.ambiguous', '{id} matches more than one risk. Use more of the id.', { id })}\n`);
     if (missing.length || ambiguous.length) process.exitCode = 1;
     const stamp = new Date().toISOString();
@@ -465,7 +465,7 @@ program
   .command('fix')
   .description(tr('cli.cmd.fix', 'guided remediation (coming in v0.4)'))
   .action(() => {
-    process.stdout.write(tr('cli.fix.unavailable', 'mala fix is not available yet. Run `mala scan` and follow the "Fix" hint on each finding.\n'));
+    process.stdout.write(tr('cli.fix.unavailable', 'malax fix is not available yet. Run `malax scan` and follow the "Fix" hint on each finding.\n'));
   });
 
 program.parseAsync().catch((e: Error) => {

@@ -94,7 +94,7 @@ export function parsePrefixRules(text: string): PrefixRule[] {
 
 // ---------------------------------------------------------------------------
 
-/** The parts of config.toml mala's settings rules look at, plus normalized `env` and `permissions`. */
+/** The parts of config.toml malax's settings rules look at, plus normalized `env` and `permissions`. */
 function settingsData(cfg: Record<string, unknown>): Record<string, unknown> {
   const pick = ['approval_policy', 'sandbox_mode', 'sandbox_workspace_write', 'model_provider', 'model_providers', 'openai_base_url', 'chatgpt_base_url', 'profiles'];
   const data: Record<string, unknown> = {};

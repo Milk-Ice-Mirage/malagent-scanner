@@ -40,7 +40,7 @@ function codexModes(data: Record<string, unknown>): Array<{ path: string; sandbo
 
 export const settingsRules: Rule<'settings'>[] = [
   defineRule({
-    id: 'MALA-S001',
+    id: 'MALAX-S001',
     refs: { ave: ['AVE-2026-00063'], owaspAsi: ['ASI03', 'ASI09'], owaspMcp: ['MCP02'], cwe: ['CWE-1188'] },
     kind: 'settings',
     severity: 'high',
@@ -50,7 +50,7 @@ export const settingsRules: Rule<'settings'>[] = [
     check: (t) => permissions(t.data).defaultMode === 'bypassPermissions' && { evidence: '"defaultMode": "bypassPermissions"', location: `${t.location} → permissions.defaultMode` },
   }),
   defineRule({
-    id: 'MALA-S002',
+    id: 'MALAX-S002',
     refs: { ave: ['AVE-2026-00063', 'AVE-2026-00022'], owaspAsi: ['ASI02', 'ASI03'], owaspMcp: ['MCP02'], cwe: ['CWE-250'] },
     kind: 'settings',
     severity: 'medium',
@@ -63,7 +63,7 @@ export const settingsRules: Rule<'settings'>[] = [
         .map((e) => ({ evidence: e, location: `${t.location} → permissions.allow` })),
   }),
   defineRule({
-    id: 'MALA-S003',
+    id: 'MALAX-S003',
     refs: { ave: ['AVE-2026-00022'], owaspAsi: ['ASI02'], owaspMcp: ['MCP02'], cwe: ['CWE-250'] },
     kind: 'settings',
     severity: 'medium',
@@ -75,7 +75,7 @@ export const settingsRules: Rule<'settings'>[] = [
       for (const e of allowList(t.data)) {
         for (const [re, severity, key, what] of RISKY_BASH) {
           if (re.test(e.trim())) {
-            out.push({ severity, title: tr('MALA-S003.title.entry', 'Pre-approved {entry} {what}', { entry: e, what: tr(`MALA-S003.what.${key}`, what) }), evidence: e, location: `${t.location} → permissions.allow` });
+            out.push({ severity, title: tr('MALAX-S003.title.entry', 'Pre-approved {entry} {what}', { entry: e, what: tr(`MALAX-S003.what.${key}`, what) }), evidence: e, location: `${t.location} → permissions.allow` });
             break;
           }
         }
@@ -84,7 +84,7 @@ export const settingsRules: Rule<'settings'>[] = [
     },
   }),
   defineRule({
-    id: 'MALA-S004',
+    id: 'MALAX-S004',
     refs: { ave: ['AVE-2026-00047'], owaspAsi: ['ASI03'], owaspMcp: ['MCP01'], cwe: ['CWE-312'] },
     kind: 'settings',
     severity: 'medium',
@@ -97,14 +97,14 @@ export const settingsRules: Rule<'settings'>[] = [
       for (const [k, v] of Object.entries(t.data.env)) {
         if (typeof v !== 'string') continue;
         const s = findSecrets(v);
-        if (s.length > 0) out.push({ severity: 'high', title: tr('MALA-S004.title.secret', 'Plaintext {secret} in settings env', { secret: secretName(s[0]!.pattern) }), evidence: `${k}=${mask(s[0]!.value)}`, location: `${t.location} → env.${k}`, key: s[0]!.value });
+        if (s.length > 0) out.push({ severity: 'high', title: tr('MALAX-S004.title.secret', 'Plaintext {secret} in settings env', { secret: secretName(s[0]!.pattern) }), evidence: `${k}=${mask(s[0]!.value)}`, location: `${t.location} → env.${k}`, key: s[0]!.value });
         else if (isPlaintextSecretEntry(k, v)) out.push({ evidence: `${k}=${mask(v)}`, location: `${t.location} → env.${k}` });
       }
       return out;
     },
   }),
   defineRule({
-    id: 'MALA-S005',
+    id: 'MALAX-S005',
     refs: { ave: ['AVE-2026-00064', 'AVE-2026-00055'], owaspAsi: ['ASI04', 'ASI05'], owaspMcp: ['MCP05', 'MCP09'], cwe: ['CWE-829'] },
     kind: 'settings',
     severity: 'medium',
@@ -114,7 +114,7 @@ export const settingsRules: Rule<'settings'>[] = [
     check: (t) => t.data.enableAllProjectMcpServers === true && { evidence: '"enableAllProjectMcpServers": true', location: `${t.location} → enableAllProjectMcpServers` },
   }),
   defineRule({
-    id: 'MALA-S006',
+    id: 'MALAX-S006',
     refs: { ave: ['AVE-2026-00063'], owaspAsi: ['ASI09'], owaspMcp: ['MCP02'], cwe: ['CWE-1188'] },
     kind: 'settings',
     severity: 'low',
@@ -124,7 +124,7 @@ export const settingsRules: Rule<'settings'>[] = [
     check: (t) => t.data.skipDangerousModePermissionPrompt === true && { evidence: '"skipDangerousModePermissionPrompt": true', location: `${t.location} → skipDangerousModePermissionPrompt` },
   }),
   defineRule({
-    id: 'MALA-S007',
+    id: 'MALAX-S007',
     refs: { ave: ['AVE-2026-00063'], owaspAsi: ['ASI03', 'ASI09'], owaspMcp: ['MCP02'], cwe: ['CWE-250', 'CWE-1188'] },
     kind: 'settings',
     severity: 'high',
@@ -138,7 +138,7 @@ export const settingsRules: Rule<'settings'>[] = [
         const noApprovals = approval === 'never';
         out.push({
           severity: noApprovals ? 'high' : 'medium',
-          title: noApprovals ? tr('MALA-S007.title.yolo', 'Codex runs without a sandbox or approvals') : undefined,
+          title: noApprovals ? tr('MALAX-S007.title.yolo', 'Codex runs without a sandbox or approvals') : undefined,
           evidence: `${path}sandbox_mode = "danger-full-access"${noApprovals ? `, ${path}approval_policy = "never"` : ''}`,
           location: `${t.location} → ${path}sandbox_mode`,
         });

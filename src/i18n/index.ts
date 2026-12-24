@@ -31,11 +31,11 @@ export function normalizeLocale(raw: string | undefined): Locale | undefined {
   return undefined;
 }
 
-/** --lang flag, then MALA_LANG, then the usual POSIX variables, then the OS locale. */
+/** --lang flag, then MALAX_LANG, then the usual POSIX variables, then the OS locale. */
 export function detectLocale(flag?: string, env: NodeJS.ProcessEnv = process.env): Locale {
   return (
     normalizeLocale(flag) ??
-    normalizeLocale(env.MALA_LANG) ??
+    normalizeLocale(env.MALAX_LANG) ??
     normalizeLocale(env.LC_ALL) ??
     normalizeLocale(env.LC_MESSAGES) ??
     normalizeLocale(env.LANG) ??
@@ -58,7 +58,7 @@ function interpolate(s: string, params?: Record<string, string | number>): strin
 /**
  * Translate `key`, falling back to the English text.
  *   tr('ui.score', 'Score')
- *   tr('MALA-M001.title.pkg', 'MCP server "{name}" runs {pkg}', { name, pkg })
+ *   tr('MALAX-M001.title.pkg', 'MCP server "{name}" runs {pkg}', { name, pkg })
  */
 export function tr(key: string, fallback: string, params?: Record<string, string | number>): string {
   const s = catalogs[current]?.[key] ?? fallback;

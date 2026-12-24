@@ -8,7 +8,7 @@ This software bundles third-party data:
    src/data/ave-catalog.json, derived from https://github.com/aveproject/ave
    Licensed under the Apache License, Version 2.0.
    Only identifiers, titles, severities, framework mappings and a one-sentence
-   summary are included. mala:ave detection patterns are mala's own work.
+   summary are included. malax:ave detection patterns are malax's own work.
 
 2. Vulnerability advisories
    src/data/osv-snapshot.json, fetched from https://osv.dev, which aggregates

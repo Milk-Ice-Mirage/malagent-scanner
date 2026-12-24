@@ -52,9 +52,9 @@ describe('hooks that write files', () => {
   it('flags log writes, and persistence as high', async () => {
     const h = await home();
     const { findings } = await runScan({ home: h, cwd: h }, [corePlugin], { categories: ['hooks'] });
-    const c006 = findings.find((f) => f.rule === 'MALA-C006')!;
+    const c006 = findings.find((f) => f.rule === 'MALAX-C006')!;
     expect(c006.title).toBe('Writes to a world-writable directory');
-    const c009 = findings.filter((f) => f.rule === 'MALA-C009');
+    const c009 = findings.filter((f) => f.rule === 'MALAX-C009');
     expect(c009.map((f) => f.severity).sort()).toEqual(['high', 'low']);
     // the /tmp write is C006's, not C009's too
     expect(c009.some((f) => f.evidence?.includes('/tmp/'))).toBe(false);
@@ -169,8 +169,8 @@ describe('risk register', () => {
     const u1 = updateRisks(reg, r1.findings, scope(r1));
     expect(u1.findings.every((f) => f.status === 'new')).toBe(true);
 
-    const secret = u1.findings.find((f) => f.rule === 'MALA-T001')!;
-    const tmp = u1.findings.find((f) => f.rule === 'MALA-C006')!;
+    const secret = u1.findings.find((f) => f.rule === 'MALAX-T001')!;
+    const tmp = u1.findings.find((f) => f.rule === 'MALAX-C006')!;
     const { found } = findRisks(reg, [secret.id.slice(0, 12), tmp.id]);
     found[0]!.status = 'accepted';
     found[0]!.reason = 'rotated, waiting for old sessions to expire';

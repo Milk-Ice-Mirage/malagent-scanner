@@ -110,7 +110,7 @@ export async function gitConfigEntries(ctx: ScanContext, needle: string | RegExp
   return out;
 }
 
-/** Commands mala treats as worth noticing when a tool's bin directory shadows them. */
+/** Commands malax treats as worth noticing when a tool's bin directory shadows them. */
 const SHADOWED = ['git', 'node', 'npm', 'npx', 'python', 'python3', 'pip', 'ssh', 'curl', 'claude', 'codex', 'cursor', 'gh'];
 
 /** Executables in `binDir` that would run instead of the real command, when `binDir` is on PATH. */

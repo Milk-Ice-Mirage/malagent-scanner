@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Box, Text } from 'ink';
 
 /**
- * Mala, a short-tempered little chili pepper. 28 × 16 cells of ASCII in four moods:
+ * Malax, a short-tempered little chili pepper. 28 × 16 cells of ASCII in four moods:
  *   angry: found a threat, brows down, shaking, steam and "!!"
  *   scan:  a scanline sweeps across, eyes in brackets
  *   busy:  eyes squint, sweat, speed lines, a spinner

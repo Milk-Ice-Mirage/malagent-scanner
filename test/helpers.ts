@@ -11,7 +11,7 @@ export const FAKE = {
   random: ['Qm9w', '7XcL', '2vRk', '8TnZ', '4pYs', '6dJh'].join(''),
 };
 
-export async function tempDir(prefix = 'mala-test-'): Promise<string> {
+export async function tempDir(prefix = 'malax-test-'): Promise<string> {
   return mkdtemp(join(tmpdir(), prefix));
 }
 

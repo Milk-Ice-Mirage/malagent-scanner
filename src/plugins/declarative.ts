@@ -1,4 +1,4 @@
-import type { AnyRule, Category, MalaPlugin, Refs, Severity, Target, TargetKind } from '../types.js';
+import type { AnyRule, Category, MalaxPlugin, Refs, Severity, Target, TargetKind } from '../types.js';
 import { maskAll } from '../rules/secrets.js';
 import { truncate } from '../util.js';
 
@@ -93,7 +93,7 @@ export function validatePack(raw: unknown, origin: string): DeclarativePack {
   return pack as DeclarativePack;
 }
 
-export function compilePack(pack: DeclarativePack): MalaPlugin {
+export function compilePack(pack: DeclarativePack): MalaxPlugin {
   const messages: Record<string, Record<string, string>> = {};
   for (const r of pack.rules) {
     for (const [locale, t] of Object.entries(r.i18n ?? {})) {

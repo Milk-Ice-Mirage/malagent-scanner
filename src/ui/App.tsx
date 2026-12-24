@@ -15,14 +15,14 @@ const SEV_COLOR: Record<Severity, string> = { high: 'red', medium: 'yellow', low
 const BAR_WIDTH = 24;
 
 const QUIP_EN: Record<Category, string> = {
-  hooks: 'Mala is sniffing your hooks…',
-  mcp: 'Mala is peeking at MCP servers…',
-  plugins: 'Mala is flipping through plugins and skills…',
-  perms: 'Mala is checking what your agents may do…',
-  vulns: 'Mala is looking up known vulnerabilities…',
-  traces: 'Mala is reading old transcripts for secrets…',
+  hooks: 'Malax is sniffing your hooks…',
+  mcp: 'Malax is peeking at MCP servers…',
+  plugins: 'Malax is flipping through plugins and skills…',
+  perms: 'Malax is checking what your agents may do…',
+  vulns: 'Malax is looking up known vulnerabilities…',
+  traces: 'Malax is reading old transcripts for secrets…',
 };
-const scanQuip = (c?: Category) => (c ? tr(`ui.quip.${c}`, QUIP_EN[c]) : tr('ui.quip.start', 'Mala is looking for your agents…'));
+const scanQuip = (c?: Category) => (c ? tr(`ui.quip.${c}`, QUIP_EN[c]) : tr('ui.quip.start', 'Malax is looking for your agents…'));
 
 /** Hooks per agent: a bar stacked by who installed them, the counts under a legend, and the black-box note. */
 function HookPanel({ hooks }: { hooks?: HookSummary }) {
@@ -290,7 +290,7 @@ export function App({ categories, scan, filter, interactive, onDone, onOpenRepor
   return (
     <Box flexDirection="column" paddingY={1}>
       <Text>
-        🌶️ <Text bold>mala</Text> <Text color="gray">— {tr('ui.header', 'agent security checkup')}</Text>
+        🌶️ <Text bold>malax</Text> <Text color="gray">— {tr('ui.header', 'agent security checkup')}</Text>
       </Text>
       <Text color="gray">
         {tr('ui.agents', 'Agents')}: {agents === undefined ? tr('ui.detecting', 'detecting…') : agents.length > 0 ? agents.join(', ') : tr('ui.noneFound', 'none found')}
@@ -302,7 +302,7 @@ export function App({ categories, scan, filter, interactive, onDone, onOpenRepor
             <Mascot
               state={stages.traces?.status === 'running' ? 'busy' : 'scan'}
               flare={Object.values(stages).reduce((n, st) => n + (st.count ?? 0), 0)}
-              animate={!process.env.MALA_NO_ANIMATION}
+              animate={!process.env.MALAX_NO_ANIMATION}
             />
           )}
           <Box flexDirection="column" marginLeft={2} marginTop={3}>

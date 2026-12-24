@@ -12,7 +12,7 @@ import { toolRules } from './rules/tools.js';
 
 /** Built-in rules and agents, shipped as a plugin like any other. */
 export const corePlugin = definePlugin({
-  name: 'mala:core',
+  name: 'malax:core',
   rules: [...commandRules, ...mcpRules, ...settingsRules, ...instructionRules, ...pluginRules, ...traceRules, ...toolRules] as AnyRule[],
   agents: [claudeCode, codex, gitAi],
 });

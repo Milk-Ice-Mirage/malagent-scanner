@@ -103,7 +103,7 @@ function secretEntries(obj: Record<string, unknown> | undefined, field: string, 
     if (typeof v !== 'string') continue;
     const strong = findSecrets(v);
     if (strong.length > 0) {
-      out.push({ severity: 'high', title: tr('MALA-M003.title.secret', 'Plaintext {secret} in MCP server "{server}" {field}', { secret: secretName(strong[0]!.pattern), server: t.name, field }), evidence: `${k}=${mask(strong[0]!.value)}`, location: `${t.location}.${field}.${k}`, key: strong[0]!.value });
+      out.push({ severity: 'high', title: tr('MALAX-M003.title.secret', 'Plaintext {secret} in MCP server "{server}" {field}', { secret: secretName(strong[0]!.pattern), server: t.name, field }), evidence: `${k}=${mask(strong[0]!.value)}`, location: `${t.location}.${field}.${k}`, key: strong[0]!.value });
     } else if (isPlaintextSecretEntry(k, v.replace(/^Bearer\s+/i, ''))) {
       out.push({ evidence: `${k}=${mask(v)}`, location: `${t.location}.${field}.${k}` });
     }
@@ -113,7 +113,7 @@ function secretEntries(obj: Record<string, unknown> | undefined, field: string, 
 
 export const mcpRules: Rule<'mcp-server'>[] = [
   defineRule({
-    id: 'MALA-M001',
+    id: 'MALAX-M001',
     refs: { ave: ['AVE-2026-00062'], owaspAsi: ['ASI04'], owaspMcp: ['MCP04'], cwe: ['CWE-829'] },
     kind: 'mcp-server',
     severity: 'medium',
@@ -125,11 +125,11 @@ export const mcpRules: Rule<'mcp-server'>[] = [
       if (!p) return false;
       const { name, version } = parseSpec(p.spec);
       if (isPinned(version)) return false;
-      return { title: tr('MALA-M001.title.pkg', 'MCP server "{server}" runs unpinned package {pkg}', { server: t.name, pkg: `${name}${version ? `@${version}` : ''}` }), evidence: `${p.runner} ${p.spec}` };
+      return { title: tr('MALAX-M001.title.pkg', 'MCP server "{server}" runs unpinned package {pkg}', { server: t.name, pkg: `${name}${version ? `@${version}` : ''}` }), evidence: `${p.runner} ${p.spec}` };
     },
   }),
   defineRule({
-    id: 'MALA-M002',
+    id: 'MALAX-M002',
     refs: { ave: ['AVE-2026-00066', 'AVE-2026-00017'], owaspAsi: ['ASI04'], owaspMcp: ['MCP04', 'MCP09'], cwe: ['CWE-1357'] },
     kind: 'mcp-server',
     severity: 'medium',
@@ -141,11 +141,11 @@ export const mcpRules: Rule<'mcp-server'>[] = [
       if (!p) return false;
       const { name } = parseSpec(p.spec);
       const known = lookalikeOf(name);
-      return known ? { severity: 'high', title: tr('MALA-M002.title.pkg', 'MCP package "{pkg}" looks like "{known}"', { pkg: name, known }), evidence: p.spec } : false;
+      return known ? { severity: 'high', title: tr('MALAX-M002.title.pkg', 'MCP package "{pkg}" looks like "{known}"', { pkg: name, known }), evidence: p.spec } : false;
     },
   }),
   defineRule({
-    id: 'MALA-M003',
+    id: 'MALAX-M003',
     refs: { ave: ['AVE-2026-00047'], owaspAsi: ['ASI03'], owaspMcp: ['MCP01'], cwe: ['CWE-312', 'CWE-798'] },
     kind: 'mcp-server',
     severity: 'medium',
@@ -156,19 +156,19 @@ export const mcpRules: Rule<'mcp-server'>[] = [
       const out = [...secretEntries(t.env, 'env', t), ...secretEntries(t.headers, 'headers', t)];
       for (const a of t.args ?? []) {
         const s = findSecrets(a);
-        if (s.length > 0) out.push({ severity: 'high', title: tr('MALA-M003.title.secret', 'Plaintext {secret} in MCP server "{server}" {field}', { secret: secretName(s[0]!.pattern), server: t.name, field: 'args' }), evidence: mask(s[0]!.value), key: s[0]!.value });
+        if (s.length > 0) out.push({ severity: 'high', title: tr('MALAX-M003.title.secret', 'Plaintext {secret} in MCP server "{server}" {field}', { secret: secretName(s[0]!.pattern), server: t.name, field: 'args' }), evidence: mask(s[0]!.value), key: s[0]!.value });
       }
       if (t.url) {
         const s = findSecrets(t.url);
         if (s.length > 0 || /[?&](?:token|key|api_key|apikey|secret)=[^&]{8,}/i.test(t.url)) {
-          out.push({ title: tr('MALA-M003.title.url', 'Credential in MCP server "{server}" URL', { server: t.name }), evidence: t.url.replace(/([?&](?:token|key|api_key|apikey|secret)=)[^&]+/gi, '$1…') });
+          out.push({ title: tr('MALAX-M003.title.url', 'Credential in MCP server "{server}" URL', { server: t.name }), evidence: t.url.replace(/([?&](?:token|key|api_key|apikey|secret)=)[^&]+/gi, '$1…') });
         }
       }
       return out;
     },
   }),
   defineRule({
-    id: 'MALA-M004',
+    id: 'MALAX-M004',
     refs: { owaspAsi: ['ASI07'], owaspMcp: ['MCP07'], cwe: ['CWE-319'] },
     kind: 'mcp-server',
     severity: 'medium',
@@ -179,7 +179,7 @@ export const mcpRules: Rule<'mcp-server'>[] = [
       if (!t.url || !/^http:\/\//i.test(t.url)) return false;
       const host = t.url.replace(/^http:\/\//i, '').split(/[/:?#]/)[0]!.toLowerCase();
       if (['localhost', '127.0.0.1', '::1', '[::1]', '0.0.0.0'].includes(host)) return false;
-      return { title: tr('MALA-M004.title.server', 'MCP server "{server}" uses plain HTTP', { server: t.name }), evidence: t.url };
+      return { title: tr('MALAX-M004.title.server', 'MCP server "{server}" uses plain HTTP', { server: t.name }), evidence: t.url };
     },
   }),
 ];

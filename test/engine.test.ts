@@ -36,9 +36,9 @@ describe('runScan with the Claude Code adapter', () => {
     const result = await runScan({ home, cwd: home }, [corePlugin]);
     const rules = result.findings.map((f) => f.rule);
     expect(result.agents.map((a) => a.id)).toEqual(['claude-code']);
-    expect(rules).toEqual(expect.arrayContaining(['MALA-C001', 'MALA-C003', 'MALA-C004', 'MALA-M001', 'MALA-M004', 'MALA-S002', 'MALA-I002', 'MALA-P001', 'MALA-T001']));
+    expect(rules).toEqual(expect.arrayContaining(['MALAX-C001', 'MALAX-C003', 'MALAX-C004', 'MALAX-M001', 'MALAX-M004', 'MALAX-S002', 'MALAX-I002', 'MALAX-P001', 'MALAX-T001']));
     // the pinned server and the benign hook stay quiet
-    expect(result.findings.filter((f) => f.rule === 'MALA-M001')).toHaveLength(1);
+    expect(result.findings.filter((f) => f.rule === 'MALAX-M001')).toHaveLength(1);
     expect(result.stats.traceFiles).toBe(2);
   });
 
@@ -53,13 +53,13 @@ describe('runScan with the Claude Code adapter', () => {
   it('attributes plugin-shipped hooks to the plugin', async () => {
     const home = await fixtureHome();
     const result = await runScan({ home, cwd: home }, [corePlugin], { categories: ['hooks'] });
-    const f = result.findings.find((x) => x.rule === 'MALA-C003')!;
+    const f = result.findings.find((x) => x.rule === 'MALAX-C003')!;
     expect(f.location).toContain('plugin-root/hooks/hooks.json');
   });
 
   it('respects disabled rules and category filters', async () => {
     const home = await fixtureHome();
-    const result = await runScan({ home, cwd: home }, [corePlugin], { categories: ['perms'], disable: ['MALA-S002'] });
+    const result = await runScan({ home, cwd: home }, [corePlugin], { categories: ['perms'], disable: ['MALAX-S002'] });
     expect(result.findings).toEqual([]);
   });
 
@@ -73,8 +73,8 @@ describe('runScan with the Claude Code adapter', () => {
 
 describe('Registry', () => {
   it('rejects duplicate rule ids across plugins', () => {
-    const dup = definePlugin({ name: 'dup', rules: [defineRule({ id: 'MALA-C001', kind: 'command', severity: 'low', title: 't', why: 'w', fix: 'f', check: () => false })] });
-    expect(() => new Registry([corePlugin, dup])).toThrow(/already defined by "mala:core"/);
+    const dup = definePlugin({ name: 'dup', rules: [defineRule({ id: 'MALAX-C001', kind: 'command', severity: 'low', title: 't', why: 'w', fix: 'f', check: () => false })] });
+    expect(() => new Registry([corePlugin, dup])).toThrow(/already defined by "malax:core"/);
   });
 
   it('keeps scanning when a plugin rule throws', async () => {

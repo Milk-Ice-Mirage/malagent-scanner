@@ -11,7 +11,7 @@
   },
   "types": "./dist/types/index.d.ts",
   "bin": {
-    "mala": "dist/cli.js",
+    "malax": "dist/cli.js",
     "malax": "dist/cli.js"
   },
   "files": [
@@ -42,7 +42,7 @@
     "secrets",
     "cli",
     "tui",
-    "mala-plugin-api"
+    "malax-plugin-api"
   ],
   "repository": {
     "type": "git",

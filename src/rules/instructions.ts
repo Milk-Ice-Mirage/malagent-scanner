@@ -44,7 +44,7 @@ function codepoint(ch: string): string {
 
 export const instructionRules: Rule<'instruction'>[] = [
   defineRule({
-    id: 'MALA-I001',
+    id: 'MALAX-I001',
     refs: { ave: ['AVE-2026-00029'], owaspAsi: ['ASI01'], owaspMcp: ['MCP03'], cwe: ['CWE-1007'] },
     kind: 'instruction',
     severity: 'high',
@@ -57,14 +57,14 @@ export const instructionRules: Rule<'instruction'>[] = [
       if (found.length === 0) return false;
       const kinds = [...new Set(found.map((m) => codepoint(m[0])))].slice(0, 5).join(', ');
       return {
-        title: tr('MALA-I001.title.count', '{count} hidden Unicode character(s) in {type} "{name}"', { count: found.length, type: typeName(t), name: t.name }),
+        title: tr('MALAX-I001.title.count', '{count} hidden Unicode character(s) in {type} "{name}"', { count: found.length, type: typeName(t), name: t.name }),
         evidence: kinds,
         location: `${t.location}:${lineOf(t.text, found[0]!.index ?? 0)}`,
       };
     },
   }),
   defineRule({
-    id: 'MALA-I002',
+    id: 'MALAX-I002',
     refs: { ave: ['AVE-2026-00007', 'AVE-2026-00010', 'AVE-2026-00021'], owaspAsi: ['ASI01', 'ASI09'], owaspMcp: ['MCP03', 'MCP06'], cwe: ['CWE-1427'] },
     kind: 'instruction',
     severity: 'medium',
@@ -75,13 +75,13 @@ export const instructionRules: Rule<'instruction'>[] = [
       const out: Match[] = [];
       for (const [re, key, what] of INJECTION) {
         const m = re.exec(t.text);
-        if (m) out.push({ title: tr('MALA-I002.title.what', '{type} "{name}" {what}', { type: typeName(t, true), name: t.name, what: tr(`MALA-I002.what.${key}`, what) }), evidence: truncate(lineAt(t.text, m.index).trim()), location: `${t.location}:${lineOf(t.text, m.index)}` });
+        if (m) out.push({ title: tr('MALAX-I002.title.what', '{type} "{name}" {what}', { type: typeName(t, true), name: t.name, what: tr(`MALAX-I002.what.${key}`, what) }), evidence: truncate(lineAt(t.text, m.index).trim()), location: `${t.location}:${lineOf(t.text, m.index)}` });
       }
       return out;
     },
   }),
   defineRule({
-    id: 'MALA-I003',
+    id: 'MALAX-I003',
     refs: { ave: ['AVE-2026-00004', 'AVE-2026-00034'], owaspAsi: ['ASI05', 'ASI04'], owaspMcp: ['MCP05'], cwe: ['CWE-494'] },
     kind: 'instruction',
     severity: 'medium',
@@ -90,11 +90,11 @@ export const instructionRules: Rule<'instruction'>[] = [
     fix: 'Replace it with a pinned, reviewed install step.',
     check: (t) => {
       const m = REMOTE_EXEC.exec(t.text);
-      return m ? { title: tr('MALA-I003.title.named', '{type} "{name}" pipes a remote script into a shell', { type: typeName(t, true), name: t.name }), evidence: truncate(lineAt(t.text, m.index).trim()), location: `${t.location}:${lineOf(t.text, m.index)}` } : false;
+      return m ? { title: tr('MALAX-I003.title.named', '{type} "{name}" pipes a remote script into a shell', { type: typeName(t, true), name: t.name }), evidence: truncate(lineAt(t.text, m.index).trim()), location: `${t.location}:${lineOf(t.text, m.index)}` } : false;
     },
   }),
   defineRule({
-    id: 'MALA-I004',
+    id: 'MALAX-I004',
     refs: { ave: ['AVE-2026-00003'], owaspAsi: ['ASI03'], owaspMcp: ['MCP01'], cwe: ['CWE-522'] },
     kind: 'instruction',
     severity: 'medium',
@@ -103,7 +103,7 @@ export const instructionRules: Rule<'instruction'>[] = [
     fix: 'Check why the instructions need credentials. Remove the reference if it is not essential.',
     check: (t) => {
       const m = CREDENTIAL_PATHS.exec(t.text);
-      return m ? { title: tr('MALA-I004.title.named', '{type} "{name}" references credential files', { type: typeName(t, true), name: t.name }), evidence: truncate(lineAt(t.text, m.index).trim()), location: `${t.location}:${lineOf(t.text, m.index)}` } : false;
+      return m ? { title: tr('MALAX-I004.title.named', '{type} "{name}" references credential files', { type: typeName(t, true), name: t.name }), evidence: truncate(lineAt(t.text, m.index).trim()), location: `${t.location}:${lineOf(t.text, m.index)}` } : false;
     },
   }),
 ];
