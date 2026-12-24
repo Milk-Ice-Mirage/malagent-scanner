@@ -1,0 +1,21 @@
+README.md
+  s_12f8909b6da461::t_3aab3f66289ac0 7,26,63,65-67,109,123
+site/index.html
+  s_12f8909b6da461::t_0046a138bd500e 6,9,90-94,143-144,221-227,296,298-303
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "ff6348f34872d0ee3d04db742afed6cdb97188a8",
+  "prompts": {},
+  "sessions": {
+    "s_12f8909b6da461": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef0b5ccd-a0f5-4d70-aeba-2dd3f558a39f",
+        "model": "unknown"
+      },
+      "human_author": "raohai <surgesoft@gmail.com>"
+    }
+  }
+}
