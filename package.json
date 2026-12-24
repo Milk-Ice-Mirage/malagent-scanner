@@ -48,7 +48,7 @@
     "type": "git",
     "url": "git+https://github.com/Milk-Ice-Mirage/malax.git"
   },
-  "homepage": "https://github.com/Milk-Ice-Mirage/malax#readme",
+  "homepage": "https://milk-ice-mirage.github.io/malax/",
   "bugs": "https://github.com/Milk-Ice-Mirage/malax/issues",
   "license": "MIT",
   "dependencies": {
