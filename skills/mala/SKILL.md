@@ -24,14 +24,13 @@ mala is a local, read-only scanner for AI coding agents (Claude Code, OpenAI Cod
 mala --version
 ```
 
-If the command is missing, mala is not on npm yet; it runs from source and needs Node.js 22.15 or later. Ask the user before installing it:
+If the command is missing, it needs Node.js 22.15 or later and comes from npm as **`malax`** (not `mala`, which is an unrelated package). Ask the user before installing anything:
 
 ```bash
-git clone https://github.com/Milk-Ice-Mirage/malagent-scanner.git
-cd malagent-scanner && npm install && npm run build && npm link
+npm install -g malax      # installs the `mala` command
 ```
 
-If they would rather not link it globally, use `node <repo>/dist/cli.js` in place of `mala` below.
+If they would rather not install it, use `npx malax` in place of `mala` below (for example `npx malax --json`).
 
 ## 2. Get the report
 

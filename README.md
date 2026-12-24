@@ -9,6 +9,7 @@
 Scan agent traces, risky plugins, MCP servers, hooks and known CVEs, before they bite.
 
 [![CI](https://github.com/Milk-Ice-Mirage/malagent-scanner/actions/workflows/ci.yml/badge.svg)](https://github.com/Milk-Ice-Mirage/malagent-scanner/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/malax?color=cb3837&label=npm%20malax)](https://www.npmjs.com/package/malax)
 [![Status](https://img.shields.io/badge/status-v0.1%20preview-orange)](#roadmap)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A522.15-339933)](#quick-start)
@@ -26,7 +27,7 @@ English · [简体中文](#简体中文)
 ---
 
 > [!NOTE]
-> **v0.1 preview.** Claude Code and OpenAI Codex are supported today; more agents are on the [roadmap](#roadmap). mala is not on npm yet, so [run it from source](#quick-start). Rules will keep changing as we remove false positives. Feedback is very welcome.
+> **v0.1 preview.** Claude Code and OpenAI Codex are supported today; more agents are on the [roadmap](#roadmap). Install it from npm as [`malax`](https://www.npmjs.com/package/malax). Rules will keep changing as we remove false positives. Feedback is very welcome.
 
 ## Table of Contents
 
@@ -84,23 +85,26 @@ That is a new attack surface that most security tools don't look at:
 
 ## Quick Start
 
-You need Node.js 22.15 or later.
+You need Node.js 22.15 or later. The npm package is called **`malax`**:
+
+```bash
+npx malax                 # full checkup of this machine, without installing
+npx malax --demo          # try it on a fake, deliberately misconfigured agent
+
+npm install -g malax      # or install it: the command is `mala` (`malax` works too)
+mala
+```
+
+> [!TIP]
+> Use `npx malax`, not `npx mala`: `mala` on npm is an unrelated package.
+
+From source:
 
 ```bash
 git clone https://github.com/Milk-Ice-Mirage/malagent-scanner.git
 cd malagent-scanner
 npm install && npm run build
 npm link              # puts `mala` on your PATH
-
-mala                  # full checkup of this machine
-mala --demo           # try it on a fake, deliberately misconfigured agent
-```
-
-Once mala is published to npm:
-
-```bash
-npx malagent-scanner              # run without installing
-npm install -g malagent-scanner   # or install the `mala` command
 ```
 
 Example output (`mala --demo --no-interactive`):
@@ -190,7 +194,7 @@ When stdout is not a terminal (piped, or in CI), mala prints plain text.
 Accepted and ignored risks do not count against the score and never trip `--fail-on`. In CI, this fails the build on high-severity findings and uploads them to GitHub code scanning:
 
 ```yaml
-- run: npx malagent-scanner --sarif --fail-on high > mala.sarif
+- run: npx malax --sarif --fail-on high > mala.sarif
 - uses: github/codeql-action/upload-sarif@v3
   if: always()
   with:
@@ -401,7 +405,7 @@ You can write your own in two ways:
 **JavaScript plugin**: any logic you like, and it can add support for new agents.
 
 ```js
-import { definePlugin, defineRule } from 'malagent-scanner';
+import { definePlugin, defineRule } from 'malax';
 
 export default definePlugin({
   name: 'mala-plugin-acme',
@@ -582,7 +586,14 @@ Claude Code、Codex、Cursor、Gemini CLI 等 Agent 会执行命令、读写文�
 
 **隐私**：扫描全程离线，不会修改任何 Agent 的文件；只有你主动运行 `mala update-db` 时才会联网下载漏洞公告。mala 只写自己的状态文件（`~/.local/state/mala`，权限 0600，内容是打码后的发现和文件哈希，`--no-state` 可关闭）。密钥在任何输出中都会打码，没有任何遥测。
 
-当前为 v0.1 预览版，已支持 Claude Code 和 OpenAI Codex（命令行和桌面版）。需要 Node.js 22.15 及以上：
+当前为 v0.1 预览版，已支持 Claude Code 和 OpenAI Codex（命令行和桌面版）。需要 Node.js 22.15 及以上。npm 包名是 **`malax`**（注意不是 `mala`，npm 上的 `mala` 是别人的包）：
+
+```bash
+npx malax               # 不安装，直接体检
+npm install -g malax    # 安装后命令是 mala（malax 也可以）
+```
+
+也可以从源码运行：
 
 ```bash
 git clone https://github.com/Milk-Ice-Mirage/malagent-scanner.git && cd malagent-scanner

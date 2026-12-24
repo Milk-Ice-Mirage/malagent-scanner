@@ -94,7 +94,7 @@ See [`examples/rule-pack.json`](../examples/rule-pack.json).
 ## JavaScript plugins
 
 ```js
-import { definePlugin, defineRule } from 'malagent-scanner';
+import { definePlugin, defineRule } from 'malax';
 
 export default definePlugin({
   name: 'mala-plugin-acme',
@@ -180,7 +180,7 @@ export default definePlugin({
 For dynamic titles, call `tr` with your own key, the English template and parameters. A missing translation falls back to the English template.
 
 ```js
-import { tr } from 'malagent-scanner';
+import { tr } from 'malax';
 
 check: (t) => ({ title: tr('ACME-010.title.cmd', 'Hook runs {cmd} with sudo', { cmd: t.command.split(' ')[1] }) }),
 ```
@@ -192,7 +192,7 @@ JSON rule packs use an `i18n` field per rule instead (see the table above).
 Agent support is a plugin too. An adapter tells mala where an agent keeps its config and traces:
 
 ```ts
-import type { AgentAdapter } from 'malagent-scanner';
+import type { AgentAdapter } from 'malax';
 
 const myAgent: AgentAdapter = {
   id: 'my-agent',
@@ -223,7 +223,7 @@ Every rule, built-in or from any plugin, then runs on the new agent's targets au
 Some tools are not agents but plug into them from outside: Git AI installs hooks into Claude Code, Codex, Cursor and Gemini CLI, adds itself to PATH and to git's trace2, and keeps its own databases. An adapter with `kind: 'tool'` describes one:
 
 ```js
-import { definePlugin, toolKit } from 'malagent-scanner';
+import { definePlugin, toolKit } from 'malax';
 
 const home = (ctx) => `${ctx.home}/.acme-ai`;
 const owns = (cmd) => /acme-ai\s+hook\b/.test(cmd);

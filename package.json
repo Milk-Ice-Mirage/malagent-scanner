@@ -1,5 +1,5 @@
 {
-  "name": "malagent-scanner",
+  "name": "malax",
   "version": "0.1.0",
   "description": "A security checkup for your AI coding agents: scan agent traces, risky plugins, MCP servers and hooks.",
   "type": "module",
@@ -11,7 +11,8 @@
   },
   "types": "./dist/types/index.d.ts",
   "bin": {
-    "mala": "dist/cli.js"
+    "mala": "dist/cli.js",
+    "malax": "dist/cli.js"
   },
   "files": [
     "dist",
