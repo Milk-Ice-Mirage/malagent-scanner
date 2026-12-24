@@ -4,7 +4,7 @@
 
 # malax
 
-**A security checkup for your AI coding agents.**<br>
+**A security checkup for your AI agents.**<br>
 <sub><b>mal</b>icious <b>a</b>gent <b>x</b>-ray</sub>
 
 Scan agent traces, risky plugins, MCP servers, hooks and known CVEs, before they bite.
@@ -23,7 +23,7 @@ Scan agent traces, risky plugins, MCP servers, hooks and known CVEs, before they
 
 </div>
 
-AI coding agents run shell commands, read your files, and load third-party plugins, skills, MCP servers and hooks. They also leave transcripts full of keys behind. **malax** (*mal*icious *a*gent *x*-ray) checks all of it in one command and tells you what to fix first.
+AI agents run shell commands, read your files, and load third-party plugins, skills, MCP servers and hooks. They also leave transcripts full of keys behind. **malax** (*mal*icious *a*gent *x*-ray) checks all of it in one command and tells you what to fix first.
 
 ## Quick Start
 
@@ -60,14 +60,11 @@ Claude Code and OpenAI Codex are supported today; Cursor and Gemini CLI are next
 
 The [`malax` skill](skills/malax/SKILL.md) teaches Claude Code or Codex to run the checkup, read the report and fix what it finds with you, asking before every change and scanning again at the end.
 
-```bash
-mkdir -p ~/.claude/skills ~/.codex/skills
-git clone https://github.com/Milk-Ice-Mirage/malax.git ~/.malax-src
-ln -s ~/.malax-src/skills/malax ~/.claude/skills/malax
-ln -s ~/.malax-src/skills/malax ~/.codex/skills/malax
-```
+Paste this into Claude Code or Codex:
 
-Then ask: *"Check my agent setup with malax and fix what it finds."*
+```text
+Read https://raw.githubusercontent.com/Milk-Ice-Mirage/malax/main/skills/malax/SKILL.md and follow it: check my agent setup with malax (npx malax), then fix what it finds together with me.
+```
 
 ## Meet Malax
 
@@ -109,7 +106,7 @@ Scans are offline and read-only, secrets are always masked, and there is no tele
 
 ## 简体中文
 
-**malax（*mal*icious *a*gent *x*-ray）是给 AI 编程 Agent 做的「麻辣体检」🌶️。**
+**malax（*mal*icious *a*gent *x*-ray）是给 AI Agent 做的「麻辣体检」🌶️。**
 
 Agent 会执行命令、读写文件，加载第三方插件、技能、MCP 服务和 hooks，还会在本地留下满是密钥的对话记录。malax 一条命令全部检查，告诉你先修什么：
 
@@ -123,7 +120,7 @@ npm install -g malax    # 安装 malax 命令
 - **体检结果**：0–100 的总分、每个类别的得分卡片、问题列表和详情，支持鼠标点击；每次还会生成网页报告（按 `o` 打开）；
 - **接入清单**：`malax report` 列出每个 hook 收到什么、做了什么，编译程序的签名方，以及 Git AI 这类附加工具的完整足迹；
 - **风险管理**：`malax accept` / `malax ignore` 带理由接受风险或标记误报，扫描记录增量更新；
-- **让 Agent 帮你修**：装上 [`skills/malax`](skills/malax/SKILL.md) 技能，对 Agent 说「用 malax 检查一下我的 Agent 配置，并帮我修复」；
+- **让 Agent 帮你修**：把这段话粘贴给 Claude Code 或 Codex：「阅读 https://raw.githubusercontent.com/Milk-Ice-Mirage/malax/main/skills/malax/SKILL.md 并按里面的步骤做：用 malax（npx malax）检查我的 Agent 配置，然后和我一起修复发现的问题。」；
 - **隐私**：扫描全程离线、只读，密钥一律打码，没有遥测；只有 `malax update-db` 会联网。
 
 详细说明见[主页](https://milk-ice-mirage.github.io/malax/)和上面的 [Docs](#docs)。欢迎通过 Issue 提建议、反馈误报或贡献规则和翻译。

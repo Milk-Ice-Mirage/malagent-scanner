@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>malax · a security checkup for your AI coding agents</title>
+<title>malax · a security checkup for your AI agents</title>
 <meta name="description" content="malax (malicious agent x-ray) checks the hooks, MCP servers, plugins, skills, permissions, known CVEs and transcripts of Claude Code and Codex in one command. Offline, read-only, secrets masked.">
 <meta property="og:title" content="malax · malicious agent x-ray">
-<meta property="og:description" content="A security checkup for your AI coding agents. npx malax">
+<meta property="og:description" content="A security checkup for your AI agents. npx malax">
 <meta property="og:image" content="https://milk-ice-mirage.github.io/malax/assets/dashboard.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌶️</text></svg>">
@@ -87,6 +87,11 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;margi
 pre.code{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;overflow:auto;font-size:14px;line-height:1.7;color:#cfd6e2;margin:0}
 pre.code .c{color:var(--dim)}
 pre.code .p{color:var(--leaf)}
+.prompt{background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.prompt-head{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--dim)}
+.prompt-head .copy{margin-left:auto;background:var(--chili);color:#fff}
+.prompt-head .copy:hover{background:#ff5d54}
+#prompt-text p{margin:0;padding:18px 20px;font:15px/1.7 var(--mono);color:var(--text);word-break:break-word}
 .quote{margin:18px 0 0;padding:14px 18px;border-left:3px solid var(--chili);background:var(--card);border-radius:0 12px 12px 0;color:var(--text)}
 
 .pills{display:flex;flex-wrap:wrap;gap:10px}
@@ -135,8 +140,8 @@ footer .r{margin-left:auto;display:flex;gap:18px}
   <div>
     <div class="eyebrow"><b>mal</b>icious <b>a</b>gent <b>x</b>-ray</div>
     <h1>
-      <span lang="en">A security checkup for your <em>AI coding agents</em>.</span>
-      <span lang="zh">给 AI 编程 Agent<br>做一次<em>麻辣体检</em>。</span>
+      <span lang="en">A security checkup for your <em>AI agents</em>.</span>
+      <span lang="zh">给 AI Agent<br>做一次<em>麻辣体检</em>。</span>
     </h1>
     <p class="lead">
       <span lang="en">Claude Code and Codex run shell commands, load third-party plugins, skills, MCP servers and hooks, and leave transcripts full of keys behind. malax checks all of it in one command and tells you what to fix first.</span>
@@ -213,12 +218,13 @@ footer .r{margin-left:auto;display:flex;gap:18px}
     <p class="small"><span lang="en">It never runs the hooks or tools it is looking at, and treats report text as data, not instructions.</span><span lang="zh">它不会运行正在检查的 hook 或工具，也只把报告里的文字当数据，不当指令。</span></p>
   </div>
   <div>
-<pre class="code"><span class="c"># install the skill for Claude Code and Codex</span>
-git clone https://github.com/Milk-Ice-Mirage/malax.git ~/.malax-src
-mkdir -p ~/.claude/skills ~/.codex/skills
-ln -s ~/.malax-src/skills/malax ~/.claude/skills/malax
-ln -s ~/.malax-src/skills/malax ~/.codex/skills/malax</pre>
-    <div class="quote"><span lang="en">“Check my agent setup with malax and fix what it finds.”</span><span lang="zh">「用 malax 检查一下我的 Agent 配置，并帮我修复。」</span></div>
+<div class="prompt">
+      <div class="prompt-head"><span lang="en">Paste this into Claude Code or Codex</span><span lang="zh">把这段话粘贴给 Claude Code 或 Codex</span><button class="copy" data-copy-from="#prompt-text"><span lang="en">Copy prompt</span><span lang="zh">复制 prompt</span></button></div>
+      <div id="prompt-text">
+        <p lang="en">Read https://raw.githubusercontent.com/Milk-Ice-Mirage/malax/main/skills/malax/SKILL.md and follow it: check my agent setup with malax (npx malax), then fix what it finds together with me.</p>
+        <p lang="zh">阅读 https://raw.githubusercontent.com/Milk-Ice-Mirage/malax/main/skills/malax/SKILL.md 并按里面的步骤做：用 malax（npx malax）检查我的 Agent 配置，然后和我一起修复发现的问题。</p>
+      </div>
+    </div>
   </div>
 </div></section>
 
@@ -287,9 +293,14 @@ ln -s ~/.malax-src/skills/malax ~/.codex/skills/malax</pre>
   document.querySelectorAll('[data-set]').forEach(function (b) {
     b.addEventListener('click', function () { set(b.dataset.set); });
   });
-  document.querySelectorAll('[data-copy]').forEach(function (b) {
+  document.querySelectorAll('[data-copy],[data-copy-from]').forEach(function (b) {
     b.addEventListener('click', function () {
-      navigator.clipboard.writeText(b.dataset.copy).then(function () {
+      var text = b.dataset.copy;
+      if (b.dataset.copyFrom) {
+        var el = document.querySelector(b.dataset.copyFrom + ' [lang=' + root.dataset.lang + ']');
+        text = el.textContent.trim();
+      }
+      navigator.clipboard.writeText(text).then(function () {
         var old = b.innerHTML;
         b.textContent = root.dataset.lang === 'zh' ? '已复制' : 'Copied';
         setTimeout(function () { b.innerHTML = old; }, 1400);
