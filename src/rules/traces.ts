@@ -13,7 +13,10 @@ export const traceRules: Rule<'trace-line'>[] = [
     fix: 'Rotate the credential. Then delete the affected transcripts, or shorten how long your agent keeps them.',
     check: (t) =>
       findSecrets(t.text).map(({ pattern, value }) => ({
-        title: tr('MALA-T001.title.secret', '{secret} found in agent traces', { secret: secretName(pattern) }),
+        title:
+          pattern.id === 'env-assignment'
+            ? tr('MALA-T001.title.env', 'Credential in an environment variable found in agent traces')
+            : tr('MALA-T001.title.secret', '{secret} found in agent traces', { secret: secretName(pattern) }),
         evidence: mask(value),
         key: value,
       })),

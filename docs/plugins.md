@@ -44,11 +44,11 @@ Agent adapters collect **targets** from agent config. A rule picks one target ki
 |---|---|---|---|
 | `command` | A shell command the agent runs on its own: hooks, MCP launch commands, status lines, key helpers | `command`, `source` (`hook` / `mcp` / `statusline` / `other`), `event` | hooks, mcp or perms |
 | `mcp-server` | An MCP server definition | `name`, `command`, `args`, `env`, `url`, `headers`, `transport` | mcp |
-| `settings` | A whole settings file | `data` (parsed JSON) | perms |
+| `settings` | A whole settings file | `data` (parsed JSON or TOML; see below) | perms |
 | `instruction` | Text loaded into the model: skills, slash commands, sub-agents, memory files | `name`, `type`, `text` | plugins |
 | `plugin` | An installed agent plugin | `name`, `version`, `source`, `installPath` | plugins |
 | `package` | A versioned package the agent runs: the agent itself, an MCP server package, an agent plugin | `ecosystem` (`npm`, `PyPI`), `name`, `version`, `versionSource`, `role` | vulns |
-| `trace-line` | One line of a transcript, log or history file (streamed) | `text`, `file`, `line` | traces |
+| `trace-line` | One line of a transcript, log, history file or database cell (streamed) | `text`, `file`, `line`, `section` (e.g. `thread_items.item_json row 42` for SQLite) | traces |
 
 Every target also has `agent` (e.g. `claude-code`), `location` (a display path) and, when an agent plugin installed it, `origin`.
 
@@ -205,7 +205,13 @@ const myAgent: AgentAdapter = {
 };
 ```
 
-Every rule, built-in or from any plugin, then runs on the new agent's targets automatically. See [`src/agents/claude-code.ts`](../src/agents/claude-code.ts) for a full adapter.
+Every rule, built-in or from any plugin, then runs on the new agent's targets automatically. See [`src/agents/claude-code.ts`](../src/agents/claude-code.ts) and [`src/agents/codex.ts`](../src/agents/codex.ts) for full adapters.
+
+**Trace formats.** `traceFiles` can return plain text and JSONL files, `.zst` and `.gz` compressed files, and SQLite databases (`.sqlite`, `.sqlite3`, `.db`). The engine picks the reader by extension. Databases are opened read-only, and every text column of every table is scanned, as are blob columns that hold text (zstd and gzip are decompressed).
+
+**Shared helpers.** `adapterKit` exports the building blocks the built-in adapters use: `walk`, `addHooks` (the Claude Code / Codex hook shape), `addMcpServers` (which also adds the server's command and package targets), `addInstruction`, `addInstructionDirs`, `addPluginContents` and `addAgentPackage`.
+
+**Settings shape.** The settings rules read Claude Code keys (`permissions.allow`, `permissions.defaultMode`, `env`). Adapters for other agents map what they can onto these keys, and keep their own keys next to them. The Codex adapter, for example, turns each exec-policy allow rule into `Bash(<prefix>:*)`, exposes `shell_environment_policy.set` as `env` with `envScope: "shell"`, and passes `sandbox_mode`, `approval_policy`, `profiles` and `model_providers` through for the Codex-specific rules.
 
 ## Publishing
 

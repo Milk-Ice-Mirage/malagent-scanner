@@ -9,7 +9,7 @@ Scan agent traces, risky plugins, MCP servers, hooks and known CVEs, before they
 [![CI](https://github.com/Milk-Ice-Mirage/malagent-scanner/actions/workflows/ci.yml/badge.svg)](https://github.com/Milk-Ice-Mirage/malagent-scanner/actions/workflows/ci.yml)
 [![Status](https://img.shields.io/badge/status-v0.1%20preview-orange)](#roadmap)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%E2%89%A522-339933)](#quick-start)
+[![Node](https://img.shields.io/badge/node-%E2%89%A522.15-339933)](#quick-start)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
 [![GitHub stars](https://img.shields.io/github/stars/Milk-Ice-Mirage/malagent-scanner?style=social)](https://github.com/Milk-Ice-Mirage/malagent-scanner)
 
@@ -20,7 +20,7 @@ English · [简体中文](#简体中文)
 ---
 
 > [!NOTE]
-> **v0.1 preview.** Claude Code is supported today; more agents are on the [roadmap](#roadmap). mala is not on npm yet, so [run it from source](#quick-start). Rules will keep changing as we remove false positives. Feedback is very welcome.
+> **v0.1 preview.** Claude Code and OpenAI Codex are supported today; more agents are on the [roadmap](#roadmap). mala is not on npm yet, so [run it from source](#quick-start). Rules will keep changing as we remove false positives. Feedback is very welcome.
 
 ## Table of Contents
 
@@ -58,7 +58,7 @@ That is a new attack surface that most security tools don't look at:
 ## Features
 
 - 🩺 **One-command checkup**: `mala` audits everything and gives you a score from 0 to 100.
-- 🔍 **Secrets in traces**: finds API keys, tokens and private keys in transcripts and logs. Each secret is reported once, however many times it appears.
+- 🔍 **Secrets in traces**: finds API keys, tokens, session cookies and private keys in transcripts, logs and the agent's SQLite databases, compressed or not. Each secret is reported once, however many times it appears.
 - 🪝 **Hook and MCP analysis**: flags remote scripts piped to a shell, data exfiltration, obfuscation, unpinned or typosquatted packages, and plaintext credentials.
 - 🧠 **Skill and plugin review**: catches prompt injection, hidden Unicode, fake permission grants, and instructions that copy themselves into `CLAUDE.md`.
 - 🛡️ **Known CVEs**: checks Claude Code, MCP server packages and agent plugins against OSV and GitHub advisories, offline.
@@ -69,7 +69,7 @@ That is a new attack surface that most security tools don't look at:
 
 ## Quick Start
 
-You need Node.js 22 or later.
+You need Node.js 22.15 or later.
 
 ```bash
 git clone https://github.com/Milk-Ice-Mirage/malagent-scanner.git
@@ -169,16 +169,16 @@ In CI, this fails the build on high-severity findings and uploads them to GitHub
 
 ## What It Checks
 
-40 rules across six categories. Run `mala rules` for the full list.
+41 rules across six categories. Run `mala rules` for the full list.
 
 | Category | What mala looks for |
 |---|---|
 | **Hooks** (and every command an agent runs on its own) | Remote script piped to a shell · obfuscated or base64-decoded execution · reads SSH keys or cloud credentials · uploads data (`curl -d`, `nc`, `/dev/tcp`) · dumps environment variables · runs from `/tmp` · `rm -r` on home or root · hardcoded credentials |
 | **MCP servers** | Unpinned `npx` / `uvx` / `dlx` packages · typosquatted package names · plaintext credentials in `env`, `headers`, `args` or URL · plain-HTTP remote servers · listening on `0.0.0.0` · remote Docker daemons |
 | **Plugins & skills** | Hidden Unicode · prompt injection ("ignore previous instructions", "do not tell the user", "bypass permissions") · jailbreak phrasing · fake permission grants and vendor impersonation · fake `<system>` markers · self-replication into `CLAUDE.md` / `AGENTS.md` · credential, PII and crypto-wallet exfiltration · exfiltration through rendered images · network and cloud-metadata probing · large encoded blobs · plugins from third-party marketplaces |
-| **Permissions** | `bypassPermissions` as default mode · wildcard `Bash(*)` · broad pre-approvals (`sudo`, `rm`, `curl`, `sh`, interpreters) · plaintext credentials in settings `env` · `enableAllProjectMcpServers` · silenced dangerous-mode warning · model API endpoint redirects |
-| **Known vulnerabilities** | Installed Claude Code versions, MCP server packages (pinned, or resolved from the npx cache) and agent plugins, matched against [OSV.dev](https://osv.dev) (GitHub Security Advisories, PYSEC) and the [MCP vulnerability-db](https://github.com/ModelContextProtocol-Security/vulnerability-db). One finding per package version, with the CVE IDs and the version to upgrade to. |
-| **Traces** | API keys and tokens (Anthropic, OpenAI, GitHub, AWS, Slack, Google, npm, Stripe, Hugging Face) and private keys in transcripts, shell snapshots, the paste cache, debug logs and history |
+| **Permissions** | `bypassPermissions` as default mode · wildcard `Bash(*)` · broad pre-approvals (`sudo`, `rm`, `curl`, `sh`, interpreters) · plaintext credentials in settings `env` · `enableAllProjectMcpServers` · silenced dangerous-mode warning · model API endpoint redirects · Codex `danger-full-access` sandbox and `approval_policy = "never"` · Codex exec-policy prefix rules that allow more than they look (`curl`, `nc`, `git push`, `npm install`) |
+| **Known vulnerabilities** | Installed Claude Code and Codex CLI versions, MCP server packages (pinned, or resolved from the npx cache) and agent plugins, matched against [OSV.dev](https://osv.dev) (GitHub Security Advisories, PYSEC) and the [MCP vulnerability-db](https://github.com/ModelContextProtocol-Security/vulnerability-db). One finding per package version, with the CVE IDs and the version to upgrade to. |
+| **Traces** | API keys and tokens (Anthropic, OpenAI, GitHub, AWS, Slack, Google, npm, Stripe, Hugging Face), private keys, and any env-style credential (`*_TOKEN`, `*_API_KEY`, `*_SECRET`, `*_PASSWORD`) set to a random-looking value, in transcripts (`.jsonl`, `.jsonl.zst`, `.gz`), SQLite databases, shell snapshots, logs and history. Public look-alikes such as the key id in a pre-signed S3 URL or a Firebase web config are skipped. |
 
 Rules flag only high-confidence patterns. False positives are bugs, so please [report them](https://github.com/Milk-Ice-Mirage/malagent-scanner/issues).
 
@@ -197,19 +197,37 @@ Everything is read-only.
 
 </details>
 
+<details>
+<summary><b>What mala reads for Codex</b></summary>
+
+All under `$CODEX_HOME` (default `~/.codex`):
+
+- Config: `config.toml` (sandbox and approval policy, profiles, model providers, `shell_environment_policy`, `notify`) and project `.codex/config.toml`
+- MCP servers: `[mcp_servers]` in config, and the `.mcp.json` of each enabled plugin
+- Hooks: `hooks.json` and plugin `hooks/hooks.json`
+- Exec policy: `rules/*.rules` (`prefix_rule` allow rules)
+- Instructions: `AGENTS.md`, `skills/**/SKILL.md`, `~/.agents/skills`, `prompts/*.md`, plugin skills, commands and agents
+- Plugins: `[plugins]` and `[marketplaces]` in config, contents from `plugins/cache`
+- Packages: Codex CLI installs (global npm, Homebrew)
+- Traces: `sessions/**/rollout-*.jsonl.zst`, `archived_sessions`, `history.jsonl`, `shell_snapshots`, and every text column of the SQLite databases (`thread_history_*.sqlite`, `logs_*.sqlite`, `state_*.sqlite`, `sqlite/*.db`)
+
+Databases are opened read-only. `worktrees/` and other copies of your code are not scanned.
+
+</details>
+
 ## How It Works
 
 ```text
  agent adapters            targets                    rules (from plugins)          output
-┌──────────────┐   ┌─────────────────────┐   ┌──────────────────────────┐   ┌──────────────┐
-│ Claude Code  │──▶│ command · mcp-server│──▶│ mala:core   MALA-*       │──▶│ TUI · text   │
-│ (your own…)  │   │ settings · instruc- │   │ mala:ave    AVE-2026-*   │   │ JSON · SARIF │
-└──────────────┘   │ tion · plugin ·     │   │ mala:cve    MALA-V001    │   └──────────────┘
-                   │ package · trace-line│   │ your plugins …           │
-                   └─────────────────────┘   └──────────────────────────┘
+┌──────────────┐   ┌──────────────────────┐   ┌──────────────────────────┐   ┌──────────────┐
+│ Claude Code  │──▶│ command · mcp-server │──▶│ mala:core   MALA-*       │──▶│ TUI · text   │
+│ Codex        │   │ settings · instruc-  │   │ mala:ave    AVE-2026-*   │   │ JSON · SARIF │
+│ (your own…)  │   │ tion · plugin ·      │   │ mala:cve    MALA-V001    │   └──────────────┘
+└──────────────┘   │ package · trace-line │   │ your plugins …           │
+                   └──────────────────────┘   └──────────────────────────┘
 ```
 
-An **agent adapter** knows where an agent keeps its config and turns it into typed **targets**. **Rules** each pick one target kind and return matches. The engine dedupes the matches (one leaked key in 40 transcripts is one finding, ×40), attaches standard IDs and translations, and scores the result. Trace files are streamed line by line, so large histories are fine. A full scan of ~130k transcript lines takes about 2 seconds.
+An **agent adapter** knows where an agent keeps its config and turns it into typed **targets**. **Rules** each pick one target kind and return matches. The engine dedupes the matches (one leaked key in 40 transcripts is one finding, ×40), attaches standard IDs and translations, and scores the result. Traces are streamed line by line, so large histories are fine: compressed transcripts are decompressed on the fly, and SQLite databases are read row by row. For scale, a full scan of a machine with both agents (1,164 trace files and databases, 2.2 million lines) takes about a minute.
 
 ## Plugins
 
@@ -217,7 +235,7 @@ Every rule comes from a plugin. Three ship with mala and load by default:
 
 | Plugin | Rules | What it does |
 |---|---|---|
-| `mala:core` | 24 × `MALA-*` | Hooks, MCP, skills and plugins, permissions, trace secrets. Also the Claude Code adapter. |
+| `mala:core` | 25 × `MALA-*` | Hooks, MCP, skills and plugins, permissions, trace secrets. Also the Claude Code and Codex adapters. |
 | `mala:ave` | 15 × `AVE-2026-*` | One rule per [AVE](https://github.com/aveproject/ave) class mala can detect statically. The rule ID is the AVE ID. Ships the AVE catalog. |
 | `mala:cve` | `MALA-V001` | Known-vulnerable package versions. Ships an advisory snapshot; `mala update-db` refreshes it. |
 
@@ -292,14 +310,14 @@ Findings line up with the public catalogs of agent vulnerabilities. You can comp
 | [CWE](https://cwe.mitre.org/) | `CWE-494` Download of Code Without Integrity Check |
 | CVE / GHSA advisories | `CVE-2025-6514` on vulnerable package findings |
 
-The IDs appear in the TUI details panel, in `mala -v`, in JSON (`refs`) and in SARIF (`relationships` to `taxonomies`). [`crosswalks/mala-to-ave.json`](crosswalks/mala-to-ave.json) maps 33 rules to 32 AVE classes, in AVE's own scanner crosswalk format. See **[Standards](docs/standards.md)** for the full mapping.
+The IDs appear in the TUI details panel, in `mala -v`, in JSON (`refs`) and in SARIF (`relationships` to `taxonomies`). [`crosswalks/mala-to-ave.json`](crosswalks/mala-to-ave.json) maps 34 rules to 32 AVE classes, in AVE's own scanner crosswalk format. See **[Standards](docs/standards.md)** for the full mapping.
 
 ## Supported Agents
 
 | Agent | Traces | Hooks | Plugins / Skills | MCP | Permissions | Known CVEs |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
 | Claude Code | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| OpenAI Codex CLI | 🗓️ | — | — | 🗓️ | 🗓️ | 🗓️ |
+| OpenAI Codex (CLI and app) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Cursor | 🗓️ | — | 🗓️ | 🗓️ | 🗓️ | 🗓️ |
 | Gemini CLI | 🗓️ | — | — | 🗓️ | 🗓️ | 🗓️ |
 
@@ -312,6 +330,7 @@ Agent support is a plugin, so you can [add your own](docs/plugins.md#adding-an-a
 - **Scans are offline and read-only.** `mala`, `mala scan` and every category command read local files and make no network requests.
 - **`mala update-db` is the only command that goes online.** It downloads advisories from osv.dev and the MCP vulnerability-db into `~/.cache/mala/osv.json`. By default it asks only about a curated list of public agent-ecosystem packages. `--with-installed` also asks about the packages found on your machine, which sends their names to osv.dev.
 - **Secrets are never printed in full**, in any output format. Deduplication keys are hashed and never stored.
+- **Agent databases are opened read-only**, and mala never writes to an agent's files.
 - **Paths in SARIF** use a `HOME` base instead of your real home directory.
 - **No telemetry**, no account.
 
@@ -319,7 +338,8 @@ Agent support is a plugin, so you can [add your own](docs/plugins.md#adding-an-a
 
 - [x] **v0.1**: Claude Code adapter · 40 rules · interactive TUI, text, JSON and SARIF output · plugin system (JSON rule packs and JS plugins) · built-in `mala:ave` and `mala:cve` · AVE, OWASP and CWE mappings · English and 简体中文
 - [ ] Publish to npm
-- [ ] **v0.2**: Cursor and Codex CLI adapters
+- [x] **v0.2**: OpenAI Codex adapter · SQLite and compressed transcripts · env-style credential detection
+- [ ] Cursor and Gemini CLI adapters
 - [ ] **v0.3**: Deeper plugin and skill analysis; `mala explain <id>`
 - [ ] **v0.4**: `mala fix` guided remediation
 - [ ] Community rule packs, a GitHub Action, an upstream AVE crosswalk
@@ -370,7 +390,7 @@ src/
   engine.ts            runs rules over targets, dedupes, scores
   types.ts             public plugin API (targets, rules, agents)
   core.ts              the mala:core plugin
-  agents/              agent adapters (claude-code.ts)
+  agents/              agent adapters (claude-code.ts, codex.ts) and shared helpers (common.ts)
   rules/               mala:core rules, by target kind
   plugins/             plugin loader and JSON rule packs
   plugins/builtin/     mala:ave, mala:cve and the OSV client
@@ -402,18 +422,18 @@ Found a vulnerability in malagent-scanner itself? Please **don't** open a public
 Claude Code、Codex、Cursor、Gemini CLI 等 Agent 会执行命令、读写文件，还会加载第三方插件、技能（skills）、MCP 服务和 hooks，同时在本地留下大量对话记录和日志。这些地方是传统安全工具看不到的新攻击面。`mala` 一条命令就能帮你体检：
 
 - 🩺 **一键体检打分**：`mala` 汇总所有结果，给出 0–100 的得分，告诉你先修什么；
-- 🔍 **痕迹中的密钥**：找出对话记录、日志里残留的 API key、token、私钥（输出时打码，同一个密钥只报一次）；
+- 🔍 **痕迹中的密钥**：找出对话记录、日志和 Agent 自带的 SQLite 数据库里残留的 API key、token、会话 cookie、私钥，压缩过的记录也能扫（输出时打码，同一个密钥只报一次）；
 - 🪝 **Hooks 与 MCP 审查**：远程脚本执行、数据外发、混淆命令、未锁版本或仿冒的包、明文凭据；
 - 🧠 **技能与插件审查**：提示词注入、隐藏 Unicode、伪造权限、把自己写进 CLAUDE.md 的自我复制；
 - 🛡️ **已知漏洞（CVE）**：离线比对 Claude Code、MCP 服务包和插件版本与 OSV / GitHub 安全公告；
-- 🔓 **权限检查**：通配符放行、跳过确认、自动信任项目 MCP、模型 API 地址被重定向；
+- 🔓 **权限检查**：通配符放行、跳过确认、自动信任项目 MCP、模型 API 地址被重定向，以及 Codex 关闭沙箱、过宽的命令放行规则；
 - 🗂️ **对齐行业标准**：每条发现都对应 [AVE](https://github.com/aveproject/ave)（Agent 漏洞枚举）、OWASP Agentic Top 10、OWASP MCP Top 10、CWE 编号，支持 SARIF，可直接接入 GitHub Code Scanning；
 - 🧩 **插件扩展**：内置 `mala:core`、`mala:ave`、`mala:cve` 三个插件；你也可以用 JSON 规则包（纯正则、不执行代码）或 JS 插件扩展规则、新增 Agent 适配，详见[插件指南](docs/plugins.md)；
 - 🌏 **中英双语**：`--lang zh-CN`，或跟随系统语言。
 
 **隐私**：扫描全程离线、只读；只有你主动运行 `mala update-db` 时才会联网下载漏洞公告。密钥在任何输出中都会打码，没有任何遥测。
 
-当前为 v0.1 预览版，已支持 Claude Code。需要 Node.js 22 及以上：
+当前为 v0.1 预览版，已支持 Claude Code 和 OpenAI Codex（命令行和桌面版）。需要 Node.js 22.15 及以上：
 
 ```bash
 git clone https://github.com/Milk-Ice-Mirage/malagent-scanner.git && cd malagent-scanner

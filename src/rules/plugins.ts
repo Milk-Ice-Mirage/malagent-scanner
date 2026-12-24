@@ -5,6 +5,11 @@ import { tr } from '../i18n/index.js';
 export const OFFICIAL_SOURCES = [
   'github:anthropics/claude-plugins-official',
   'github:anthropics/claude-code',
+  // Marketplaces that ship inside Codex (the adapter only reports these for Codex-managed paths).
+  'openai:openai-bundled',
+  'openai:openai-curated',
+  'openai:openai-curated-remote',
+  'openai:openai-primary-runtime',
 ];
 
 export const pluginRules: Rule<'plugin'>[] = [

@@ -1,5 +1,6 @@
 import { createReadStream } from 'node:fs';
 import { createInterface } from 'node:readline';
+import * as zlib from 'node:zlib';
 import {
   CATEGORIES,
   SEVERITY_ORDER,
@@ -120,8 +121,16 @@ export class Registry {
 class Collector {
   private readonly byKey = new Map<string, Finding>();
   readonly errors: string[] = [];
+  private readonly noted = new Set<string>();
 
   constructor(private readonly categories: Set<Category>) {}
+
+  /** Record a message once per key. */
+  note(key: string, message: string): void {
+    if (this.noted.has(key)) return;
+    this.noted.add(key);
+    this.errors.push(message);
+  }
 
   apply(reg: Registered, target: Target): void {
     let result: RuleResult;
@@ -138,7 +147,7 @@ class Collector {
     const { rule } = reg;
     const category = rule.category ?? defaultCategory(target);
     if (!this.categories.has(category)) return;
-    const location = m.location ?? (target.kind === 'trace-line' ? `${target.location}:${target.line}` : target.location);
+    const location = m.location ?? (target.kind === 'trace-line' ? traceLocation(target) : target.location);
     const title = m.title ?? tr(`${rule.id}.title`, rule.title);
     // Keyed matches (e.g. a secret value) collapse across locations; the key itself is never stored.
     const dedupe = m.key !== undefined ? `${rule.id}\0k\0${shortHash(m.key)}` : `${rule.id}\0${location}\0${title}\0${m.evidence ?? ''}`;
@@ -171,9 +180,32 @@ class Collector {
   }
 }
 
+function traceLocation(t: Extract<Target, { kind: 'trace-line' }>): string {
+  if (!t.section) return `${t.location}:${t.line}`;
+  return t.line > 1 ? `${t.location} → ${t.section}, line ${t.line}` : `${t.location} → ${t.section}`;
+}
+
+/** Trace files that are SQLite databases (Codex keeps thread history and logs this way). */
+export function isSqliteFile(file: string): boolean {
+  return /\.(?:sqlite3?|db)$/.test(file);
+}
+
 async function scanTraceFile(file: string, agent: string, ctx: ScanContext, rules: Registered[], out: Collector): Promise<number> {
+  if (isSqliteFile(file)) return scanSqliteFile(file, agent, ctx, rules, out);
   const location = tildify(file, ctx.home);
-  const rl = createInterface({ input: createReadStream(file, { encoding: 'utf8' }), crlfDelay: Infinity });
+  // Compressed transcripts (Codex stores sessions as .jsonl.zst) are decompressed on the fly.
+  const raw = createReadStream(file);
+  let input: NodeJS.ReadableStream & { setEncoding(e: BufferEncoding): unknown } = raw;
+  if (file.endsWith('.zst')) {
+    if (typeof zlib.createZstdDecompress !== 'function') {
+      raw.destroy();
+      out.note('zstd', `Skipped .zst traces: Node ${process.versions.node} has no zstd support (needs 22.15+).`);
+      return 0;
+    }
+    input = raw.pipe(zlib.createZstdDecompress());
+  } else if (file.endsWith('.gz')) input = raw.pipe(zlib.createGunzip());
+  input.setEncoding('utf8');
+  const rl = createInterface({ input, crlfDelay: Infinity });
   let line = 0;
   try {
     for await (const text of rl) {
@@ -185,6 +217,103 @@ async function scanTraceFile(file: string, agent: string, ctx: ScanContext, rule
     /* unreadable or vanished mid-scan: keep what we have */
   }
   return line;
+}
+
+type SqliteModule = typeof import('node:sqlite');
+let sqliteModule: Promise<SqliteModule | undefined> | undefined;
+
+/** node:sqlite, loaded on first use with its experimental warning silenced (it would garble the TUI). */
+function loadSqlite(): Promise<SqliteModule | undefined> {
+  sqliteModule ??= (async () => {
+    const emit = process.emitWarning;
+    process.emitWarning = ((warning: string | Error, ...rest: unknown[]) => {
+      const text = typeof warning === 'string' ? warning : warning.message;
+      if (/SQLite/i.test(text)) return;
+      return (emit as (...a: unknown[]) => void).call(process, warning, ...rest);
+    }) as typeof process.emitWarning;
+    try {
+      // Built at runtime: bundlers strip the node: prefix, and node:sqlite only exists with it.
+      const specifier = ['node', 'sqlite'].join(':');
+      return (await import(specifier)) as SqliteModule;
+    } catch {
+      return undefined;
+    } finally {
+      process.emitWarning = emit;
+    }
+  })();
+  return sqliteModule;
+}
+
+/** Text of a cell: strings as is; blobs decompressed (zstd, gzip) and decoded when they hold text. */
+function cellText(v: unknown): string | undefined {
+  if (typeof v === 'string') return v;
+  if (!(v instanceof Uint8Array) || v.length < 8) return undefined;
+  let buf = Buffer.from(v.buffer, v.byteOffset, v.byteLength);
+  try {
+    if (buf[0] === 0x28 && buf[1] === 0xb5 && buf[2] === 0x2f && buf[3] === 0xfd && typeof zlib.zstdDecompressSync === 'function') buf = zlib.zstdDecompressSync(buf);
+    else if (buf[0] === 0x1f && buf[1] === 0x8b) buf = zlib.gunzipSync(buf);
+  } catch {
+    return undefined;
+  }
+  // Skip binary: NUL bytes in the first KiB.
+  if (buf.subarray(0, 1024).includes(0)) return undefined;
+  return buf.toString('utf8');
+}
+
+const quoteIdent = (s: string) => `"${s.replace(/"/g, '""')}"`;
+
+async function scanSqliteFile(file: string, agent: string, ctx: ScanContext, rules: Registered[], out: Collector): Promise<number> {
+  const sqlite = await loadSqlite();
+  if (!sqlite) {
+    out.note('sqlite', `Skipped SQLite traces: Node ${process.versions.node} has no node:sqlite (needs 22.13+).`);
+    return 0;
+  }
+  const location = tildify(file, ctx.home);
+  let db: InstanceType<SqliteModule['DatabaseSync']>;
+  try {
+    db = new sqlite.DatabaseSync(file, { readOnly: true });
+  } catch {
+    return 0; // locked, encrypted or not a database
+  }
+  let lines = 0;
+  let rows = 0;
+  try {
+    const tables = db.prepare("SELECT name, sql FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_sqlx_%'").all() as Array<{ name: string; sql: string | null }>;
+    for (const { name, sql } of tables) {
+      const withoutRowid = /WITHOUT\s+ROWID/i.test(sql ?? '');
+      let stmt;
+      try {
+        stmt = db.prepare(`SELECT ${withoutRowid ? '' : 'rowid AS __mala_rowid, '}* FROM ${quoteIdent(name)}`);
+      } catch {
+        continue; // virtual tables without their module, etc.
+      }
+      let ordinal = 0;
+      for (const row of stmt.iterate() as Iterable<Record<string, unknown>>) {
+        ordinal++;
+        const id = withoutRowid ? ordinal : row.__mala_rowid;
+        for (const [col, v] of Object.entries(row)) {
+          if (col === '__mala_rowid') continue;
+          const text = cellText(v);
+          if (!text) continue;
+          const section = `${name}.${col} row ${String(id)}`;
+          let line = 0;
+          for (const t of text.split('\n')) {
+            line++;
+            const target: Target = { kind: 'trace-line', agent, file, line, text: t, location, section };
+            for (const r of rules) out.apply(r, target);
+          }
+          lines += line;
+        }
+        // Let the TUI repaint during big databases.
+        if (++rows % 5000 === 0) await new Promise((r) => setImmediate(r));
+      }
+    }
+  } catch (e) {
+    out.note(`sqlite:${file}`, `${location}: ${(e as Error).message}`);
+  } finally {
+    db.close();
+  }
+  return lines;
 }
 
 export async function runScan(ctx: ScanContext, plugins: MalaPlugin[], options: ScanOptions = {}, onEvent: (e: ScanEvent) => void = () => {}): Promise<ScanResult> {

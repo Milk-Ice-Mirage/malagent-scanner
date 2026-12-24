@@ -1,5 +1,6 @@
 import { definePlugin, type AnyRule } from './types.js';
 import { claudeCode } from './agents/claude-code.js';
+import { codex } from './agents/codex.js';
 import { commandRules } from './rules/commands.js';
 import { mcpRules } from './rules/mcp.js';
 import { settingsRules } from './rules/settings.js';
@@ -11,5 +12,5 @@ import { traceRules } from './rules/traces.js';
 export const corePlugin = definePlugin({
   name: 'mala:core',
   rules: [...commandRules, ...mcpRules, ...settingsRules, ...instructionRules, ...pluginRules, ...traceRules] as AnyRule[],
-  agents: [claudeCode],
+  agents: [claudeCode, codex],
 });

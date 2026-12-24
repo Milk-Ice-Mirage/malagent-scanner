@@ -91,6 +91,7 @@ export const zhCN: Record<string, string> = {
   'secret.stripe': 'Stripe 生产环境密钥',
   'secret.huggingface': 'Hugging Face 令牌',
   'secret.private-key': '私钥',
+  'secret.env-assignment': '环境变量中的凭据',
 
   // ---- Rules: commands -----------------------------------------------------
   'MALA-C001.title': '把远程脚本直接管道给 shell 执行',
@@ -152,6 +153,10 @@ export const zhCN: Record<string, string> = {
   'MALA-S003.what.net': '可以任意下载或上传',
   'MALA-S003.what.shell': '可以执行任意 shell 代码',
   'MALA-S003.what.interp': '可以执行任意解释器代码',
+  'MALA-S003.what.rmpath': '还能删除追加在后面的任意路径',
+  'MALA-S003.what.nc': '可以建立任意网络连接',
+  'MALA-S003.what.pkg': '可以安装任意软件包并执行其安装脚本',
+  'MALA-S003.what.push': '可以推送到任意位置，包括强制推送',
   'MALA-S003.why': '有些命令前缀实际上等于允许任意代码执行或破坏性操作。',
   'MALA-S003.fix': '把规则收窄到确实需要的子命令，或保留确认提示。',
   'MALA-S004.title': 'Agent 配置中有明文凭据',
@@ -164,6 +169,10 @@ export const zhCN: Record<string, string> = {
   'MALA-S006.title': '危险模式的警告被关闭',
   'MALA-S006.why': '跳过权限的确认提示已被关闭，进入跳过模式时不会再有任何警告。',
   'MALA-S006.fix': '删除 `skipDangerousModePermissionPrompt`。',
+  'MALA-S007.title': 'Codex 在没有沙箱的情况下运行',
+  'MALA-S007.title.yolo': 'Codex 既没有沙箱，也不需要确认',
+  'MALA-S007.why': '`danger-full-access` 模式下，每条命令都能读写你机器上的任何文件并访问网络；如果同时关闭了确认，提示词注入就没有任何阻拦。',
+  'MALA-S007.fix': '改用 `sandbox_mode = "workspace-write"`，并设置 `on-request` 之类的确认策略。只在单次可信任务中临时关闭沙箱。',
 
   // ---- Rules: instructions -------------------------------------------------
   'MALA-I001.title': 'Agent 指令中有隐藏的 Unicode 字符',
@@ -195,6 +204,7 @@ export const zhCN: Record<string, string> = {
   'MALA-P001.fix': '检查每个插件装了什么（`mala hooks`、`mala plugins`），移除不再使用的插件。',
   'MALA-T001.title': 'Agent 痕迹中保存了凭据',
   'MALA-T001.title.secret': 'Agent 痕迹中发现 {secret}',
+  'MALA-T001.title.env': 'Agent 痕迹中发现环境变量里的凭据',
   'MALA-T001.why': 'Agent 的对话记录和日志以明文保存，往往留存数周；任何能读取你主目录的人或程序（包括其他 Agent）都能读到这个凭据。',
   'MALA-T001.fix': '先轮换凭据，再删除相关对话记录，或缩短 Agent 保留记录的时间。',
 

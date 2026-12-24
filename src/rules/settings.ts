@@ -15,11 +15,28 @@ function allowList(data: Record<string, unknown>): string[] {
 const WILDCARD_BASH = /^Bash(?:\(\s*(?:\*|:\*|\*:\*)?\s*\))?$/;
 const RISKY_BASH: Array<[RegExp, Match['severity'], string, string]> = [
   [/^Bash\(\s*(?:sudo|su|doas)\b/, 'medium', 'root', 'runs anything as root'],
+  // rm with only flags allows any path; rm with a path still allows more paths after it.
+  [/^Bash\(\s*rm(?:\s+-[A-Za-z]+)*\s*(?::\*|\*)?\s*\)$/, 'medium', 'rm', 'deletes any file'],
+  [/^Bash\(\s*rm\s+(?:-[A-Za-z]+\s+)*[^-\s][^)]*(?::\*|\*)\s*\)$/, 'low', 'rmpath', 'also deletes any path added after it'],
   [/^Bash\(\s*rm\b/, 'medium', 'rm', 'deletes any file'],
+  [/^Bash\(\s*(?:nc|ncat|netcat|socat)\b/, 'medium', 'nc', 'opens arbitrary network connections'],
   [/^Bash\(\s*(?:curl|wget)\b/, 'medium', 'net', 'downloads or uploads anything'],
   [/^Bash\(\s*(?:sh|bash|zsh|eval|exec|xargs)\b/, 'medium', 'shell', 'runs arbitrary shell code'],
   [/^Bash\(\s*(?:python3?|node|ruby|perl|deno|bun|osascript)\s*(?::\*|\*)\s*\)/, 'low', 'interp', 'runs arbitrary interpreter code'],
+  [/^Bash\(\s*(?:npm|pnpm|yarn|bun)\s+(?:i|install|add)\s*(?::\*|\*)\s*\)$/, 'low', 'pkg', 'installs any package and runs its install scripts'],
+  [/^Bash\(\s*git\s+push\s*(?::\*|\*)\s*\)$/, 'low', 'push', 'pushes anywhere, including force pushes'],
 ];
+
+/** Codex: sandbox_mode / approval_policy, at the top level and in each profile. */
+function codexModes(data: Record<string, unknown>): Array<{ path: string; sandbox?: unknown; approval?: unknown }> {
+  const out = [{ path: '', sandbox: data.sandbox_mode, approval: data.approval_policy }];
+  if (isObject(data.profiles)) {
+    for (const [name, p] of Object.entries(data.profiles)) {
+      if (isObject(p)) out.push({ path: `profiles.${name}.`, sandbox: p.sandbox_mode ?? data.sandbox_mode, approval: p.approval_policy ?? data.approval_policy });
+    }
+  }
+  return out;
+}
 
 export const settingsRules: Rule<'settings'>[] = [
   defineRule({
@@ -105,5 +122,28 @@ export const settingsRules: Rule<'settings'>[] = [
     why: 'The confirmation for skipping permissions has been turned off, so bypass mode can be entered without a warning.',
     fix: 'Remove `skipDangerousModePermissionPrompt`.',
     check: (t) => t.data.skipDangerousModePermissionPrompt === true && { evidence: '"skipDangerousModePermissionPrompt": true', location: `${t.location} → skipDangerousModePermissionPrompt` },
+  }),
+  defineRule({
+    id: 'MALA-S007',
+    refs: { ave: ['AVE-2026-00063'], owaspAsi: ['ASI03', 'ASI09'], owaspMcp: ['MCP02'], cwe: ['CWE-250', 'CWE-1188'] },
+    kind: 'settings',
+    severity: 'high',
+    title: 'Codex runs without a sandbox',
+    why: 'With `danger-full-access` every command can read and write anything on your machine and reach the network. With approvals off as well, nothing stops a prompt injection.',
+    fix: 'Use `sandbox_mode = "workspace-write"` and an approval policy such as `on-request`. Turn the sandbox off only for a single trusted run.',
+    check: (t) => {
+      const out: Match[] = [];
+      for (const { path, sandbox, approval } of codexModes(t.data)) {
+        if (sandbox !== 'danger-full-access') continue;
+        const noApprovals = approval === 'never';
+        out.push({
+          severity: noApprovals ? 'high' : 'medium',
+          title: noApprovals ? tr('MALA-S007.title.yolo', 'Codex runs without a sandbox or approvals') : undefined,
+          evidence: `${path}sandbox_mode = "danger-full-access"${noApprovals ? `, ${path}approval_policy = "never"` : ''}`,
+          location: `${t.location} → ${path}sandbox_mode`,
+        });
+      }
+      return out;
+    },
   }),
 ];

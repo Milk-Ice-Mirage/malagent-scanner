@@ -139,6 +139,8 @@ export interface TraceLineTarget extends TargetBase {
   file: string;
   line: number;
   text: string;
+  /** Where in the file the line is, for files that are not plain text, e.g. "thread_items.item_json row 42" in a SQLite database. */
+  section?: string;
 }
 
 export type Target =

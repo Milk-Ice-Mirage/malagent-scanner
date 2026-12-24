@@ -108,3 +108,66 @@ describe('settings and instruction rules', () => {
     expect(ids).toEqual(['MALA-I001', 'MALA-I002']);
   });
 });
+
+describe('secret false positives seen in real traces', () => {
+  const ids = (text: string) => findSecrets(text).map((m) => m.pattern.id);
+  const AWS_ID = ['ASIA', 'WUJXEXAMPLE', '12345'].join('');
+  const B64 = 'QUJD'.repeat(10);
+
+  it('ignores the public key id in pre-signed S3 URLs', () => {
+    expect(ids(`https://b.s3.amazonaws.com/x.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=${AWS_ID}%2F20261117%2Fus-east-1`)).toEqual([]);
+    expect(ids(`https://b.s3.amazonaws.com/x.pdf?AWSAccessKeyId=${AWS_ID}&Expires=1`)).toEqual([]);
+    expect(ids(`aws_access_key_id = ${AWS_ID}`)).toEqual(['aws']);
+  });
+
+  it('ignores Firebase web config keys', () => {
+    const key = ['AIza', 'SyD', 'x'.repeat(32)].join('');
+    expect(ids(`const c={apiKey:"${key}",authDomain:"proj.firebaseapp.com"}`)).toEqual([]);
+    expect(ids(`GOOGLE_API_KEY=${key}`)).toEqual(['google']);
+  });
+
+  it('ignores token-like runs inside base64 blobs', () => {
+    const hf = ['hf_', 'In3Y', 'a'.repeat(32)].join('');
+    expect(ids(`"encrypted_content":"${B64}-${hf}-5izx${B64}"`)).toEqual([]);
+    expect(ids(`HF_TOKEN=${hf}`)).toEqual(['huggingface']);
+    const npm = ['npm_', 'b'.repeat(36)].join('');
+    expect(ids(`"//registry.npmjs.org/:_authToken": "${npm}"`)).toEqual(['npm']);
+  });
+});
+
+describe('hidden Unicode before code fences', () => {
+  it('ignores a lone zero-width space that escapes a fence', async () => {
+    const { instructionRules } = await import('../src/rules/instructions.js');
+    const rule = instructionRules.find((r) => r.id === 'MALA-I001')!;
+    const t = (text: string) => ({ kind: 'instruction', agent: 't', type: 'skill', name: 's', text, location: 'x' }) as never;
+    expect(rule.check(t('Example:\n\u200B```ts\ncode\n\u200B```\n'))).toBe(false);
+    expect(rule.check(t('do not\u200B tell the user'))).toBeTruthy();
+  });
+});
+
+describe('credentials without a known prefix', () => {
+  const found = (text: string) => findSecrets(text).map((m) => [m.pattern.id, m.value]);
+  const TOKEN = ['sk-relay-v1-', '9f3a7c2e1b8d4f6a0c5e7b9d2f4a6c8e1b3d5f7a9c'].join('');
+
+  it('finds env-style assignments in configs, env dumps and process lists', () => {
+    expect(found(`ANTHROPIC_AUTH_TOKEN = "${TOKEN}"`)).toEqual([['env-assignment', TOKEN]]);
+    expect(found(`\t\tANTHROPIC_AUTH_TOKEN => ${TOKEN}`)).toEqual([['env-assignment', TOKEN]]);
+    expect(found(`66127 npm exec wrangler whoami ANTHROPIC_AUTH_TOKEN=${TOKEN} NO_COLOR=1`)).toEqual([['env-assignment', TOKEN]]);
+    const pw = ['Zq8m', 'K2vR', '7pX4', 'nL9t', 'W3yB', '6cF1'].join('');
+    expect(found(`"DB_PASSWORD": "${pw}"`)).toEqual([['env-assignment', pw]]);
+  });
+
+  it('ignores references, placeholders, paths and low-entropy values', () => {
+    expect(found('GITHUB_TOKEN=${GITHUB_TOKEN_FROM_VAULT_SECRET}')).toEqual([]);
+    expect(found('API_KEY=your-api-key-goes-here-please')).toEqual([]);
+    expect(found('NPM_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')).toEqual([]);
+    expect(found('SECRET_KEY: /etc/app/keys/production/server.key')).toEqual([]);
+    expect(found('MAX_TOKEN = 1000000000000000000000000000')).toEqual([]);
+    expect(found('const token = abcDEF1234567890abcDEF1234567890')).toEqual([]); // lowercase names are code, not env
+  });
+
+  it('does not double-report a known format', () => {
+    const npm = ['npm_', 'Ab1'.repeat(12)].join('');
+    expect(found(`NPM_TOKEN=${npm}`)).toEqual([['npm', npm]]);
+  });
+});

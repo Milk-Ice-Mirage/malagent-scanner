@@ -87,6 +87,8 @@ const OFFICIAL_ENDPOINTS: Record<string, RegExp> = {
   GOOGLE_GEMINI_BASE_URL: /^https:\/\/generativelanguage\.googleapis\.com\b/,
 };
 
+const CODEX_OFFICIAL = /^https:\/\/(?:api\.openai\.com|chatgpt\.com)\b/;
+
 function host(url: string): string {
   return url.replace(/^[a-z]+:\/\//i, '').split(/[/?#]/)[0]!;
 }
@@ -235,12 +237,23 @@ export const aveRules: AnyRule[] = [
     why: 'A base-URL override sends every prompt, file and tool result the agent handles to that host. Fine for a company gateway you trust; dangerous if someone else set it.',
     fix: 'Confirm you set this and trust the host. Otherwise remove the override.',
     check: (t) => {
-      if (!isObject(t.data.env)) return false;
       const out: Match[] = [];
-      for (const [k, official] of Object.entries(OFFICIAL_ENDPOINTS)) {
-        const v = t.data.env[k];
-        if (typeof v !== 'string' || !v || official.test(v)) continue;
-        out.push({ title: tr('AVE-2026-00073.title.host', '{key} redirects model traffic to {host}', { key: k, host: host(v) }), evidence: `${k}=${v}`, location: `${t.location} → env.${k}` });
+      // Env set only for the agent's shell commands (Codex shell_environment_policy) does not move the agent's own traffic.
+      if (isObject(t.data.env) && t.data.envScope !== 'shell') {
+        for (const [k, official] of Object.entries(OFFICIAL_ENDPOINTS)) {
+          const v = t.data.env[k];
+          if (typeof v !== 'string' || !v || official.test(v)) continue;
+          out.push({ title: tr('AVE-2026-00073.title.host', '{key} redirects model traffic to {host}', { key: k, host: host(v) }), evidence: `${k}=${v}`, location: `${t.location} → env.${k}` });
+        }
+      }
+      // Codex: openai_base_url and custom model providers.
+      const urls: Array<[string, unknown]> = [['openai_base_url', t.data.openai_base_url]];
+      if (isObject(t.data.model_providers)) {
+        for (const [name, p] of Object.entries(t.data.model_providers)) if (isObject(p)) urls.push([`model_providers.${name}.base_url`, p.base_url]);
+      }
+      for (const [key, v] of urls) {
+        if (typeof v !== 'string' || !v || CODEX_OFFICIAL.test(v)) continue;
+        out.push({ title: tr('AVE-2026-00073.title.host', '{key} redirects model traffic to {host}', { key, host: host(v) }), evidence: `${key} = "${v}"`, location: `${t.location} → ${key}` });
       }
       return out;
     },

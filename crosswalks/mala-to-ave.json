@@ -7,8 +7,8 @@
     "url": "https://github.com/Milk-Ice-Mirage/malagent-scanner",
     "license": "MIT",
     "tool_class": "local static auditor of installed AI-agent configuration, extensions and traces",
-    "rules_total": 39,
-    "rules_mapped": 33
+    "rules_total": 40,
+    "rules_mapped": 34
   },
   "target": {
     "standard": "AVE",
@@ -16,7 +16,7 @@
     "url": "https://aveproject.org",
     "record_count": 89
   },
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "note": "mala scans what is installed on a developer machine (hooks, MCP server configs, skills, slash commands, sub-agents, agent plugins, permission settings) plus agent transcripts and logs. It is static and local: it never connects to MCP servers or observes runtime. Mappings are class-level behavioral equivalence, not asserted identity. Each finding carries its AVE ids in JSON (`refs.ave`) and SARIF (rule `relationships` to the AVE taxonomy).",
   "mappings": [
     {
@@ -214,7 +214,8 @@
       "mala_rules": [
         "MALA-S001",
         "MALA-S002",
-        "MALA-S006"
+        "MALA-S006",
+        "MALA-S007"
       ]
     },
     {
@@ -286,8 +287,8 @@
     }
   ],
   "coverage": {
-    "mala_rules_total": 39,
-    "mala_rules_mapped": 33,
+    "mala_rules_total": 40,
+    "mala_rules_mapped": 34,
     "ave_classes_covered": 32
   }
 }

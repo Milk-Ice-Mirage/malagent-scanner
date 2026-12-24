@@ -52,7 +52,8 @@ export const instructionRules: Rule<'instruction'>[] = [
     why: 'Invisible characters can smuggle instructions the model reads but you cannot see when reviewing the file.',
     fix: 'Inspect the file with a hex viewer and remove the hidden characters. Distrust its source.',
     check: (t) => {
-      const found = [...t.text.matchAll(HIDDEN)];
+      // A lone zero-width space before a code fence is a common Markdown escaping trick, not smuggling.
+      const found = [...t.text.matchAll(HIDDEN)].filter((m) => !(m[0] === '\u200B' && /^(?:```|~~~)/.test(t.text.slice((m.index ?? 0) + 1))));
       if (found.length === 0) return false;
       const kinds = [...new Set(found.map((m) => codepoint(m[0])))].slice(0, 5).join(', ');
       return {
