@@ -1,0 +1,31 @@
+README.md
+  s_12f8909b6da461::t_d1f145aa0805bf 3-5,20-23,38,70,139,248-255,288-293,544-547,550-551
+docs/assets/mala-moods.svg
+  s_12f8909b6da461::t_b1411a0d93d1c6 1
+docs/assets/mala.svg
+  s_12f8909b6da461::t_f86244efafcf60 1
+package.json
+  s_12f8909b6da461::t_04f73c629ae049 30-31
+scripts/mascot-svg.ts
+  s_12f8909b6da461::t_0c92a8db91198f 1-57
+src/i18n/zh-CN.ts
+  s_12f8909b6da461::t_8a59fbb2cfd8b4 498-499
+src/report/html.ts
+  s_12f8909b6da461::t_5a4fc109a323be 63,200
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "464c6c59d65ed49760b825fb6f4ca41c38a3cce6",
+  "prompts": {},
+  "sessions": {
+    "s_12f8909b6da461": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef0b5ccd-a0f5-4d70-aeba-2dd3f558a39f",
+        "model": "unknown"
+      },
+      "human_author": "raohai <surgesoft@gmail.com>"
+    }
+  }
+}
