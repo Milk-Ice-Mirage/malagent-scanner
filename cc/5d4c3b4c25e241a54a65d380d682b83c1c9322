@@ -1,0 +1,61 @@
+src/ui/Mascot.tsx
+  s_12f8909b6da461::t_164ca65af95aea 1,5-9,12-15,17-18,20-46,48-90,92,95-99,102-104,106-107,111-113,120-127,130,133-137,139-141
+  s_12f8909b6da461::t_eed7ad48565f4c 2-4,10-11,19,93,100-101,119,128-129,131-132,138,142-145
+  s_12f8909b6da461::t_c15e5dd72e9947 16,47,91,94,105,108-110,114-118
+src/report/html.ts
+  s_12f8909b6da461::t_612daa44109890 1-194
+  s_12f8909b6da461::t_1ee1400cd865a3 195-244
+src/ui/mouse.ts
+  s_12f8909b6da461::t_42cd43e93f9eca 1-61
+src/ui/Dashboard.tsx
+  s_12f8909b6da461::t_137aba3ebbee90 1-255
+  s_12f8909b6da461::t_3b9ac5469e9aba 256-269
+README.md
+  s_12f8909b6da461::t_90030f292894cd 67,148,173-175,248,532,557
+src/cli.tsx
+  s_12f8909b6da461::t_6064f1d382832e 4-5,20,43-46,84-89,101-119,149-150,152-159,167-168,179-184,192-198,250-252,310-311,317,320-328
+src/engine.ts
+  s_12f8909b6da461::t_7e578214d4b6f1 26,61-66,718
+src/i18n/zh-CN.ts
+  s_12f8909b6da461::t_9d3cf41b13e8b4 445-497
+src/inventory.ts
+  s_12f8909b6da461::t_532a157dbe5311 163,262,269-314,316,328,369
+src/report/inventory.ts
+  s_12f8909b6da461::t_7a1d0f967a695e 24,50,66,72,74,91,120,125
+src/report/labels.ts
+  s_12f8909b6da461::t_98e308df2105e4 1,54-118
+src/report/text.ts
+  s_12f8909b6da461::t_1c716fdf9da883 5,18-40,75-76,95-96
+src/ui/App.tsx
+  s_12f8909b6da461::t_8ec46b7ab18008 1-2,8-11,15-69,80-83,145,149,151,162,195,205-214,216,248,250,253-284,297-317,327-336,338-346,349-353,357,361
+test/i18n.test.ts
+  s_12f8909b6da461::t_747a111ee5a401 43
+test/inventory.test.ts
+  s_12f8909b6da461::t_ce57d62a5cb445 9-10,106-140
+test/ui.test.tsx
+  s_12f8909b6da461::t_f17be4eefc9f97 9-20,35,38-42,65-90,93-145
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "cc5d4c3b4c25e241a54a65d380d682b83c1c9322",
+  "prompts": {},
+  "sessions": {
+    "s_12f8909b6da461": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef0b5ccd-a0f5-4d70-aeba-2dd3f558a39f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "raohai <surgesoft@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_137aba3ebbee90": 31,
+    "t_164ca65af95aea": 33,
+    "t_42cd43e93f9eca": 34,
+    "t_612daa44109890": 28,
+    "t_c15e5dd72e9947": 32,
+    "t_eed7ad48565f4c": 31
+  }
+}
