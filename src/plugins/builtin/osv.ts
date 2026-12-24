@@ -127,7 +127,7 @@ function trim(raw: RawOsv, source: string, wanted?: Set<string>): Advisory {
 }
 
 async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, { ...init, headers: { 'user-agent': 'malagent-scanner', 'content-type': 'application/json', ...(init?.headers ?? {}) } });
+  const res = await fetch(url, { ...init, headers: { 'user-agent': 'malax', 'content-type': 'application/json', ...(init?.headers ?? {}) } });
   if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
   return (await res.json()) as T;
 }

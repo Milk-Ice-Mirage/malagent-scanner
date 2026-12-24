@@ -30,7 +30,7 @@ const doc = {
     tool: 'mala',
     vendor: 'Milk-Ice-Mirage',
     version: pkg.version,
-    url: 'https://github.com/Milk-Ice-Mirage/malagent-scanner',
+    url: 'https://github.com/Milk-Ice-Mirage/malax',
     license: 'MIT',
     tool_class: 'local static auditor of installed AI-agent configuration, extensions and traces',
     rules_total: rules.length,

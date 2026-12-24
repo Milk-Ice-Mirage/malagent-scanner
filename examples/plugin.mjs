@@ -2,9 +2,9 @@
 // Load it with `mala --plugin ./examples/plugin.mjs`, or list it in .malarc.json.
 //
 // In TypeScript, import the helpers for type checking:
-//   import { definePlugin, defineRule } from 'malagent-scanner';
+//   import { definePlugin, defineRule } from 'malax';
 
-/** @type {import('malagent-scanner').MalaPlugin} */
+/** @type {import('malax').MalaPlugin} */
 export default {
   name: 'example-plugin',
   version: '0.1.0',

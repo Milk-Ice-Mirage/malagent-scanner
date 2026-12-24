@@ -46,10 +46,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Milk-Ice-Mirage/malagent-scanner.git"
+    "url": "git+https://github.com/Milk-Ice-Mirage/malax.git"
   },
-  "homepage": "https://github.com/Milk-Ice-Mirage/malagent-scanner#readme",
-  "bugs": "https://github.com/Milk-Ice-Mirage/malagent-scanner/issues",
+  "homepage": "https://github.com/Milk-Ice-Mirage/malax#readme",
+  "bugs": "https://github.com/Milk-Ice-Mirage/malax/issues",
   "license": "MIT",
   "dependencies": {
     "commander": "^15.1.0",

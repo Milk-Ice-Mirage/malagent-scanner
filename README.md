@@ -2,19 +2,20 @@
 
 <img src="docs/assets/mala.svg" alt="Mala, the angry chili pepper" width="292">
 
-# malagent-scanner
+# malax
 
-**A security checkup for your AI coding agents.**
+**A security checkup for your AI coding agents.**<br>
+<sub><b>mal</b>icious <b>a</b>gent <b>x</b>-ray</sub>
 
 Scan agent traces, risky plugins, MCP servers, hooks and known CVEs, before they bite.
 
-[![CI](https://github.com/Milk-Ice-Mirage/malagent-scanner/actions/workflows/ci.yml/badge.svg)](https://github.com/Milk-Ice-Mirage/malagent-scanner/actions/workflows/ci.yml)
+[![CI](https://github.com/Milk-Ice-Mirage/malax/actions/workflows/ci.yml/badge.svg)](https://github.com/Milk-Ice-Mirage/malax/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/malax?color=cb3837&label=npm%20malax)](https://www.npmjs.com/package/malax)
 [![Status](https://img.shields.io/badge/status-v0.1%20preview-orange)](#roadmap)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A522.15-339933)](#quick-start)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
-[![GitHub stars](https://img.shields.io/github/stars/Milk-Ice-Mirage/malagent-scanner?style=social)](https://github.com/Milk-Ice-Mirage/malagent-scanner)
+[![GitHub stars](https://img.shields.io/github/stars/Milk-Ice-Mirage/malax?style=social)](https://github.com/Milk-Ice-Mirage/malax)
 
 English · [简体中文](#简体中文)
 
@@ -64,7 +65,7 @@ That is a new attack surface that most security tools don't look at:
 - 🐛 **Vulnerable versions**: agents, MCP bridges and SDKs ship CVEs like anything else, and `npx` pulls whatever version is current.
 - 🔓 **Permission drift**: wildcard allowlists, auto-approve modes and endpoint overrides pile up over time.
 
-**malagent-scanner** (`mala` for short) gives your machine an antivirus-style checkup for the agent era. You run one command and get a health score, plus a clear explanation of each problem and how to fix it.
+**malax** (*mal*icious *a*gent *x*-ray; the command is `mala`) gives your machine an antivirus-style checkup for the agent era. You run one command and get a health score, plus a clear explanation of each problem and how to fix it.
 
 ## Features
 
@@ -101,8 +102,8 @@ mala
 From source:
 
 ```bash
-git clone https://github.com/Milk-Ice-Mirage/malagent-scanner.git
-cd malagent-scanner
+git clone https://github.com/Milk-Ice-Mirage/malax.git
+cd malax
 npm install && npm run build
 npm link              # puts `mala` on your PATH
 ```
@@ -229,7 +230,7 @@ Then ask your agent, for example: *"Check my agent setup with mala and fix what 
 | **Add-ons** (tools that plug into agents from outside, starting with [Git AI](https://usegitai.com)) | Hooks that hand it every tool call, in each agent · requests to hosts while its telemetry setting is off (from its own logs, with what they carried: email address, hardware id) · a git `trace2` target that reports every git command · its own `git` (or other commands) ahead of the real one on PATH · and its data stores, scanned for secrets like any trace |
 | **Traces** | API keys and tokens (Anthropic, OpenAI, GitHub, AWS, Slack, Google, npm, Stripe, Hugging Face), private keys, and any env-style credential (`*_TOKEN`, `*_API_KEY`, `*_SECRET`, `*_PASSWORD`) set to a random-looking value, in transcripts (`.jsonl`, `.jsonl.zst`, `.gz`), SQLite databases, shell snapshots, logs and history. Public look-alikes such as the key id in a pre-signed S3 URL or a Firebase web config are skipped. |
 
-Rules flag only high-confidence patterns. False positives are bugs, so please [report them](https://github.com/Milk-Ice-Mirage/malagent-scanner/issues).
+Rules flag only high-confidence patterns. False positives are bugs, so please [report them](https://github.com/Milk-Ice-Mirage/malax/issues).
 
 <details>
 <summary><b>What mala reads for Claude Code</b></summary>
@@ -463,7 +464,7 @@ The IDs appear in the TUI details panel, in `mala -v`, in JSON (`refs`) and in S
 
 Add-ons that plug into agents from outside are detected too: [Git AI](https://usegitai.com) today (its hooks in Claude Code, Codex, Cursor and Gemini CLI, its git and shell changes, its network traffic and data stores).
 
-Agent support is a plugin, so you can [add your own](docs/plugins.md#adding-an-agent). Want another agent built in? [Open an issue](https://github.com/Milk-Ice-Mirage/malagent-scanner/issues).
+Agent support is a plugin, so you can [add your own](docs/plugins.md#adding-an-agent). Want another agent built in? [Open an issue](https://github.com/Milk-Ice-Mirage/malax/issues).
 
 ## Privacy
 
@@ -501,8 +502,8 @@ The bundled snapshot is refreshed with each release. Run `mala update-db` for th
 **Is this a replacement for antivirus or secret scanners like gitleaks?**
 No, it complements them. Those tools don't know where agents keep their configs, hooks and transcripts, or what a risky hook or MCP setup looks like. mala does.
 
-**Why "mala"?**
-**Mal**icious + **agent** → *malagent*. Also, *málà* (麻辣) means numbing-and-spicy in Chinese 🌶️: a checkup with a bit of a kick.
+**Why "malax" and "mala"?**
+*malax* is a **mal**icious-**a**gent **x**-ray: it looks through your agents for what could hurt you. The command is `mala` because *málà* (麻辣) means numbing-and-spicy in Chinese 🌶️: a checkup with a bit of a kick. (`malax` works as a command too.)
 
 ## Contributing
 
@@ -550,7 +551,7 @@ Please open an issue to discuss larger changes first.
 
 ## Security
 
-Found a vulnerability in malagent-scanner itself? Please **don't** open a public issue. Report it privately through [GitHub Security Advisories](https://github.com/Milk-Ice-Mirage/malagent-scanner/security/advisories/new).
+Found a vulnerability in malax itself? Please **don't** open a public issue. Report it privately through [GitHub Security Advisories](https://github.com/Milk-Ice-Mirage/malax/security/advisories/new).
 
 ## License
 
@@ -564,7 +565,7 @@ Found a vulnerability in malagent-scanner itself? Please **don't** open a public
 <img src="docs/assets/mala-moods.svg" alt="小辣椒麻辣的四种状态：生气、扫描、忙碌、休息" width="860">
 </div>
 
-**malagent-scanner（简称 `mala`）是给 AI 编程 Agent 做的「麻辣体检」🌶️。**
+**malax（*mal*icious *a*gent *x*-ray，命令叫 `mala`）是给 AI 编程 Agent 做的「麻辣体检」🌶️。**
 
 扫描时陪着你的是脾气有点暴躁的小辣椒「麻辣」：检查配置时拿扫描线来回扫，翻对话记录时忙得冒汗，一发现问题就气得发抖冒烟，没事干就呼呼大睡。体检结果是一张仪表盘：总分表盘、每个类别的得分卡片、按安装来源分类的 hooks，以及问题列表。支持鼠标：悬停高亮，点击看详情，点卡片按类别筛选，滚轮滚动；`--no-mouse` 关闭。每次体检还会生成一份网页报告，按 `o` 或点击路径即可打开。
 
@@ -596,7 +597,7 @@ npm install -g malax    # 安装后命令是 mala（malax 也可以）
 也可以从源码运行：
 
 ```bash
-git clone https://github.com/Milk-Ice-Mirage/malagent-scanner.git && cd malagent-scanner
+git clone https://github.com/Milk-Ice-Mirage/malax.git && cd malax
 npm install && npm run build && npm link
 
 mala                    # 体检（系统语言为中文时自动显示中文）

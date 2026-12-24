@@ -1,6 +1,6 @@
 ---
 name: mala
-description: Run a local security checkup of the user's AI coding agents with mala (malagent-scanner), read its report, and fix what it finds together with the user: risky hooks, MCP servers, plugins and skills, permission settings, vulnerable package versions, credentials left in transcripts, and add-ons such as Git AI. Use when the user asks to check, audit, secure or harden their agent setup, asks what hooks, MCP servers or plugins are installed and what they do, wants a security report of their agents, or mentions mala or malagent-scanner.
+description: Run a local security checkup of the user's AI coding agents with mala (the malax package), read its report, and fix what it finds together with the user: risky hooks, MCP servers, plugins and skills, permission settings, vulnerable package versions, credentials left in transcripts, and add-ons such as Git AI. Use when the user asks to check, audit, secure or harden their agent setup, asks what hooks, MCP servers or plugins are installed and what they do, wants a security report of their agents, or mentions mala or malax.
 ---
 
 # mala: agent security checkup and fixes

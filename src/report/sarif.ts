@@ -89,10 +89,10 @@ export function renderSarif(result: ScanResult, findings: Finding[], plugins: Ma
         tool: {
           driver: {
             name: 'mala',
-            fullName: 'malagent-scanner',
+            fullName: 'malax (malicious agent x-ray)',
             version,
             semanticVersion: version,
-            informationUri: 'https://github.com/Milk-Ice-Mirage/malagent-scanner',
+            informationUri: 'https://github.com/Milk-Ice-Mirage/malax',
             rules: ruleList.map((r) => ({
               id: r.id,
               name: r.id,

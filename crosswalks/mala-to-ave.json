@@ -4,7 +4,7 @@
     "tool": "mala",
     "vendor": "Milk-Ice-Mirage",
     "version": "0.1.0",
-    "url": "https://github.com/Milk-Ice-Mirage/malagent-scanner",
+    "url": "https://github.com/Milk-Ice-Mirage/malax",
     "license": "MIT",
     "tool_class": "local static auditor of installed AI-agent configuration, extensions and traces",
     "rules_total": 45,
