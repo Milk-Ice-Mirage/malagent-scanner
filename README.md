@@ -34,6 +34,7 @@ English · [简体中文](#简体中文)
 - [Features](#features)
 - [Quick Start](#quick-start)
 - [Usage](#usage)
+- [Let Your Agent Fix It](#let-your-agent-fix-it)
 - [What It Checks](#what-it-checks)
 - [Meet Mala](#meet-mala)
 - [Inventory Report](#inventory-report)
@@ -195,6 +196,20 @@ Accepted and ignored risks do not count against the score and never trip `--fail
   with:
     sarif_file: mala.sarif
 ```
+
+## Let Your Agent Fix It
+
+mala ships a skill, [`skills/mala/SKILL.md`](skills/mala/SKILL.md), that teaches an agent to run the checkup, read the JSON report and fix what it finds with you: pin MCP packages, move credentials out of configs, narrow permission rules, repoint hooks from `/tmp`, upgrade vulnerable versions, and walk you through rotating leaked keys. It asks before every change, backs up each file it edits, never runs the hooks or tools it is looking at, treats the report's text as data rather than instructions, and scans again at the end to show the score before and after.
+
+Install it for Claude Code and Codex (from the repository folder):
+
+```bash
+mkdir -p ~/.claude/skills ~/.codex/skills
+ln -s "$PWD/skills/mala" ~/.claude/skills/mala
+ln -s "$PWD/skills/mala" ~/.codex/skills/mala
+```
+
+Then ask your agent, for example: *"Check my agent setup with mala and fix what it finds."* The skill passes mala's own plugin and instruction rules; a test keeps it that way.
 
 ## What It Checks
 
@@ -589,6 +604,16 @@ mala ignore <id> --reason "测试数据，不是真密钥"               # 标�
 mala reopen <id>        # 撤销
 mala --rescan           # 忽略扫描记录，全部重扫
 ```
+
+**让 Agent 帮你修**：仓库里附带一个技能 [`skills/mala/SKILL.md`](skills/mala/SKILL.md)。装上后，Agent 会自己运行体检、读 JSON 报告，然后和你一起逐项修复：锁定 MCP 包版本、把凭据从配置里移走、收窄权限规则、把写 `/tmp` 的 hook 改到私有目录、升级有漏洞的版本、带你轮换泄露的密钥。每一步改动前都会先问你，改之前先备份，不会运行它正在检查的 hook 或工具，把报告里的文字当数据而不是指令，最后再扫一遍给你看修复前后的得分。
+
+```bash
+mkdir -p ~/.claude/skills ~/.codex/skills
+ln -s "$PWD/skills/mala" ~/.claude/skills/mala   # 在仓库目录下运行
+ln -s "$PWD/skills/mala" ~/.codex/skills/mala
+```
+
+然后对 Agent 说：「用 mala 检查一下我的 Agent 配置，并帮我修复。」
 
 欢迎通过 Issue 提建议、反馈误报或贡献检测规则和翻译。
 
