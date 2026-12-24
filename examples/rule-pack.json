@@ -1,0 +1,61 @@
+{
+  "name": "acme-rules",
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "ACME-001",
+      "kind": "command",
+      "severity": "high",
+      "title": "Hook sends data to the public paste service",
+      "pattern": "pastebin\\.com|paste\\.ee|hastebin",
+      "flags": "i",
+      "why": "Company policy forbids uploading code or logs to public paste services.",
+      "fix": "Use the internal paste service at paste.acme.internal instead.",
+      "refs": {
+        "owaspAsi": [
+          "ASI02"
+        ],
+        "owaspMcp": [
+          "MCP10"
+        ],
+        "cwe": [
+          "CWE-200"
+        ]
+      },
+      "i18n": {
+        "zh-CN": {
+          "title": "Hook 把数据发往公共粘贴服务",
+          "why": "公司规定禁止把代码或日志上传到公共粘贴服务。",
+          "fix": "改用内部粘贴服务 paste.acme.internal。"
+        }
+      }
+    },
+    {
+      "id": "ACME-002",
+      "kind": "mcp-server",
+      "field": "url",
+      "severity": "medium",
+      "title": "Remote MCP server outside the approved domain",
+      "pattern": "^https?://(?!([a-z0-9-]+\\.)*acme\\.internal)",
+      "why": "Only MCP servers hosted on acme.internal have been security-reviewed.",
+      "fix": "Ask the platform team to review the server, or remove it."
+    },
+    {
+      "id": "ACME-003",
+      "kind": "trace-line",
+      "severity": "high",
+      "title": "Internal service token in agent traces",
+      "pattern": "acme_tok_[A-Za-z0-9]{32}",
+      "why": "Agent transcripts are stored in plain text.",
+      "fix": "Rotate the token in the Acme console and delete the affected transcripts.",
+      "refs": {
+        "owaspMcp": [
+          "MCP01"
+        ],
+        "cwe": [
+          "CWE-532"
+        ]
+      }
+    }
+  ]
+}

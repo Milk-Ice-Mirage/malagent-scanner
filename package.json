@@ -1,0 +1,70 @@
+{
+  "name": "malagent-scanner",
+  "version": "0.1.0",
+  "description": "A security checkup for your AI coding agents: scan agent traces, risky plugins, MCP servers and hooks.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/types/index.d.ts",
+  "bin": {
+    "mala": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "dev": "tsx src/cli.tsx",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "crosswalk": "tsx scripts/crosswalk.ts",
+    "build-data": "tsx scripts/build-data.ts"
+  },
+  "keywords": [
+    "security",
+    "scanner",
+    "ai-agent",
+    "claude-code",
+    "mcp",
+    "hooks",
+    "secrets",
+    "cli",
+    "tui",
+    "mala-plugin-api"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Milk-Ice-Mirage/malagent-scanner.git"
+  },
+  "homepage": "https://github.com/Milk-Ice-Mirage/malagent-scanner#readme",
+  "bugs": "https://github.com/Milk-Ice-Mirage/malagent-scanner/issues",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^15.1.0",
+    "ink": "^8.0.0",
+    "ink-spinner": "^5.0.0",
+    "react": "^19.3.1",
+    "semver": "^7.8.6",
+    "smol-toml": "^1.9.1",
+    "string-width": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/semver": "^7.8.0",
+    "ink-testing-library": "^4.0.0",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
