@@ -1,0 +1,29 @@
+README.md
+  s_12f8909b6da461::t_5429072c7aa651 12,30,88,91-92,94-95,98-101,104-107,197,408,589-596
+docs/plugins.md
+  s_12f8909b6da461::t_fb8be64742370a 97,183,195,226
+package-lock.json
+  s_12f8909b6da461::t_634f12c9fdb992 2,8,21-22
+package.json
+  s_12f8909b6da461::t_d6b911094a97db 2,14-15
+skills/mala/SKILL.md
+  s_12f8909b6da461::t_0dd67aca97fbf2 27,30,33
+src/index.ts
+  s_12f8909b6da461::t_90b8b438a2698b 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "aebd333b042f126d826f5919c379a5b8d95623c4",
+  "prompts": {},
+  "sessions": {
+    "s_12f8909b6da461": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef0b5ccd-a0f5-4d70-aeba-2dd3f558a39f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "raohai <surgesoft@gmail.com>"
+    }
+  }
+}
