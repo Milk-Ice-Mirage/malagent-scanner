@@ -1,0 +1,35 @@
+NOTICE
+  s_12f8909b6da461::t_1915c750967014 1
+README.md
+  s_12f8909b6da461::t_359ed34b1e1238 5,7-8,12,18,68,105-106,233,467,505-506,554,568,600
+crosswalks/mala-to-ave.json
+  s_12f8909b6da461::t_25732e584ad1af 7
+examples/plugin.mjs
+  s_12f8909b6da461::t_95c27c2821497c 5,7
+package.json
+  s_12f8909b6da461::t_2faa656cdacba4 49,51-52
+scripts/crosswalk.ts
+  s_12f8909b6da461::t_10f5b4e732c797 33
+skills/mala/SKILL.md
+  s_12f8909b6da461::t_d970ae662f761a 3
+src/plugins/builtin/osv.ts
+  s_12f8909b6da461::t_0935f2e4a5a7bd 130
+src/report/sarif.ts
+  s_12f8909b6da461::t_8e858c6470fc20 92,95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "258810a30d437275982dded5eff7786bff63f30a",
+  "prompts": {},
+  "sessions": {
+    "s_12f8909b6da461": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef0b5ccd-a0f5-4d70-aeba-2dd3f558a39f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "raohai <surgesoft@gmail.com>"
+    }
+  }
+}
