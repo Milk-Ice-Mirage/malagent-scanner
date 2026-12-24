@@ -1,0 +1,131 @@
+NOTICE
+  s_12f8909b6da461::t_8ab695d7d7abac 11
+README.md
+  s_12f8909b6da461::t_bd7c7aefc56ebe 3,24,41,68,72-73,78-79,81,84,95-96,105,108,111,137,142,147-164,173,177-179,184,190,195,199,204,210-211,214,218,220,233,248,265,268,271,275,278-281,286,305,315,319,322,333-334,338-339,342,344,359-361,370,374-376,378,409,424,427,429-430,439,449,468-469,471-472,478,482,484-485,491,494,497,500,502-503,523,526,533,535,537,562,565,569,571,577-578,582,585,587,591,600-614,617,621-622,625
+crosswalks/malax-to-ave.json
+  s_12f8909b6da461::t_cd2eea2186c124 4,20,25-26,32-34,41-43,49-50,56,63-64,70,77,84-85,91,98,105,112,119-120,126-127,133-135,141-142,148,155,162-163,169-170,176-179,185-186,192-193,199,206-207,214-215,221-225,231-232,238-239,245,252,259,266,271,276,281,286,291,296,301,306,311,317-318
+docs/assets/malax-moods.svg
+  s_12f8909b6da461::t_f5d7de20b3c704 1
+docs/assets/malax.svg
+  s_12f8909b6da461::t_025b9803f42289 1
+docs/plugins.md
+  s_12f8909b6da461::t_6af73fdde760ca 3,19,22,28,30-31,35,100,134,136,142,164,168,192,215,232,235,254,258
+docs/standards.md
+  s_12f8909b6da461::t_814e1119e32c8e 3,15,17-18,22,24,26,28,34-63,79
+examples/plugin.mjs
+  s_12f8909b6da461::t_c921d273675696 2,7
+package.json
+  s_12f8909b6da461::t_7988dc7ac97033 14,45
+scripts/crosswalk.ts
+  s_12f8909b6da461::t_1b3702c63577d5 2,30,42,45,47,51,54-55
+scripts/mascot-svg.ts
+  s_12f8909b6da461::t_053cc092b93233 2-3,39-40,55-56
+skills/malax/SKILL.md
+  s_12f8909b6da461::t_ca9b1ca2109d72 2-3,6,8,13,15-16,18-19,21,24,27,30,33,40-41,45-48,52,62,77,79,87,93,98,105,107,111,113,120-123,133,137,140,142
+src/agents/codex.ts
+  s_12f8909b6da461::t_32a143fa6de960 97
+src/agents/git-ai.ts
+  s_12f8909b6da461::t_8a87fa8ebe6ed1 12
+src/agents/tools.ts
+  s_12f8909b6da461::t_75f22d0b739e87 113
+src/cli.tsx
+  s_12f8909b6da461::t_524611637109f0 8,51,61,83,113,150,240,242,248,250,257,309-310,315,385,392,398,468
+src/core.ts
+  s_12f8909b6da461::t_5f0673e7dfa7a4 15
+src/demo.ts
+  s_12f8909b6da461::t_87eecbaa960827 10,14,32
+src/engine.ts
+  s_12f8909b6da461::t_7cf045ead3a45b 13,61,120,521,560,571,598,635
+src/i18n/index.ts
+  s_12f8909b6da461::t_dfa1ae9ff030f2 34,38,61
+src/i18n/zh-CN.ts
+  s_12f8909b6da461::t_2002e0578cad5e 79,91-93,99,106,136-169,172-188,191-223,226-246,249-257,259-267,269,325,330-348,360,378,386,388,432,444,449,455,457,464,476
+src/inventory.ts
+  s_12f8909b6da461::t_e1fd0fe88425ae 5,11-12,35-41,61-62,74,255,293,307,315
+src/plugins/builtin/ave.ts
+  s_12f8909b6da461::t_5634565f9da9d7 2,6,8,263
+src/plugins/builtin/cve.ts
+  s_12f8909b6da461::t_403eb8348608e0 3,8,10,35,58-59,70-71,79,82
+src/plugins/builtin/index.ts
+  s_12f8909b6da461::t_08e461c705bc6a 1,6,8-10
+src/plugins/builtin/osv.ts
+  s_12f8909b6da461::t_1afe7ff1aafffa 2
+src/plugins/declarative.ts
+  s_12f8909b6da461::t_aa6da5b67dce94 1,96
+src/plugins/loader.ts
+  s_12f8909b6da461::t_d5b375729edf36 5,9,14,19,27,31,96,98,115,124
+src/report/html.ts
+  s_12f8909b6da461::t_be0e23823e75d7 11,86,136,191,229
+src/report/inventory.ts
+  s_12f8909b6da461::t_c056b056e0c0b8 76-77,135,182,207
+src/report/labels.ts
+  s_12f8909b6da461::t_84fc9a7772d8dd 88,91,94
+src/report/sarif.ts
+  s_12f8909b6da461::t_f6a41f37448383 1,55,91,126
+src/report/text.ts
+  s_12f8909b6da461::t_26f5bbdd510558 71,74
+src/rules/commands.ts
+  s_12f8909b6da461::t_785e502f4a668c 63,75,89,99,112,121,134,136,139,147,156,166,170,179,185-187
+src/rules/instructions.ts
+  s_12f8909b6da461::t_1c7089d9dfbea5 47,60,67,78,84,93,97,106
+src/rules/mcp.ts
+  s_12f8909b6da461::t_9600ebaac17cf0 106,116,128,132,144,148,159,164,171,182
+src/rules/plugins.ts
+  s_12f8909b6da461::t_e7172c3d73f069 17,23,26
+src/rules/settings.ts
+  s_12f8909b6da461::t_e54c0bcefa4307 43,53,66,78,87,100,107,117,127,141
+src/rules/tools.ts
+  s_12f8909b6da461::t_843790c555093b 24,37,43,62,65-67,73,83,87,96
+src/rules/traces.ts
+  s_12f8909b6da461::t_e6fa36fad182f6 7,18-19
+src/standards.ts
+  s_12f8909b6da461::t_8264ea14ee2dd5 5,71
+src/state.ts
+  s_12f8909b6da461::t_8f04e0656445aa 6,16,140
+src/types.ts
+  s_12f8909b6da461::t_f3df6813287e34 31,54,158,278-279,292
+src/ui/App.tsx
+  s_12f8909b6da461::t_1de5d8e125145c 18-23,25,293,305
+src/ui/Mascot.tsx
+  s_12f8909b6da461::t_4c63b23daf2e2c 5
+test/builtin.test.ts
+  s_12f8909b6da461::t_3b47f4954e53bb 48,69-70,86,92,137-138
+test/codex.test.ts
+  s_12f8909b6da461::t_09d3929c892daa 117,120,126-127
+test/engine.test.ts
+  s_12f8909b6da461::t_18dce3aeb81c02 39,41,56,62,76-77
+test/helpers.ts
+  s_12f8909b6da461::t_3080a26439b289 14
+test/i18n.test.ts
+  s_12f8909b6da461::t_3c7aff7801692e 20,22,30,51,54,56
+test/inventory.test.ts
+  s_12f8909b6da461::t_83deb4d1e91f26 67-69,72
+test/plugins.test.ts
+  s_12f8909b6da461::t_8f4a96dd73000a 74-75,79
+test/rules.test.ts
+  s_12f8909b6da461::t_9725ec13c25c23 37-38,42-48,59,89,99,108,141
+test/skill.test.ts
+  s_12f8909b6da461::t_242713dd436b12 8,10,13,17,19,26
+test/standards.test.ts
+  s_12f8909b6da461::t_ef98952dd705e0 27,47
+test/state.test.ts
+  s_12f8909b6da461::t_a7cdf417059f27 55,57,172-173
+test/ui.test.tsx
+  s_12f8909b6da461::t_a1c4f4aa33c727 41-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "51263d67d737234cb8a1c3795d029cb44e216024",
+  "prompts": {},
+  "sessions": {
+    "s_12f8909b6da461": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef0b5ccd-a0f5-4d70-aeba-2dd3f558a39f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "raohai <surgesoft@gmail.com>"
+    }
+  }
+}
