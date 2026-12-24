@@ -60,7 +60,7 @@ function findingGroup(fs: Finding[]): string {
   const n = fs.length;
   return `<details class="f" data-sev="${f.severity}"><summary>
 <span class="sev sev-${f.severity}">${SEV_ICON[f.severity]} ${esc(sevLabel(f.severity))}</span><span class="cat">${esc(catLabel(f.category))}</span>
-<span class="ftitle">${esc(f.title)}</span><span class="count">${esc(tr('report.places', '{count} places', { count: n }))}</span></summary>
+<span class="ftitle">${esc(f.title)}</span><span class="count">${esc(n === 1 ? tr('report.place', '1 place') : tr('report.places', '{count} places', { count: n }))}</span></summary>
 <div class="fbody"><p>${esc(f.why)}</p><p><b>${esc(tr('ui.fix', 'Fix'))}</b> ${esc(f.fix)}</p><p class="muted small">${esc([f.rule, refsLine(f.refs)].filter(Boolean).join(' · '))}</p><ul class="locs">${fs.map(findingItem).join('')}</ul></div></details>`;
 }
 
@@ -197,7 +197,7 @@ ${tile(tr('ui.score', 'Score'), `${result.score} / 100`, gradeLabel(g), `grade-$
 ${tile(sevLabel('high'), bySev('high'), tr('report.open', 'open findings'))}
 ${tile(sevLabel('medium'), bySev('medium'), tr('report.open', 'open findings'))}
 ${tile(sevLabel('low'), bySev('low'), tr('report.open', 'open findings'))}
-${tile('Hooks', hooks, tr('report.agents', 'in {count} agents', { count: inv.agents.filter((a) => a.hooks > 0).length }))}
+${tile('Hooks', hooks, inv.agents.filter((a) => a.hooks > 0).length === 1 ? tr('report.agent', 'in 1 agent') : tr('report.agents', 'in {count} agents', { count: inv.agents.filter((a) => a.hooks > 0).length }))}
 ${tile(tr('report.boxes', 'Black boxes'), inv.blackBoxes.length, tr('report.boxesNote', 'compiled, not readable'))}
 </div>
 

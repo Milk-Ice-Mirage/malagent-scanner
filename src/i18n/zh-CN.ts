@@ -495,4 +495,6 @@ export const zhCN: Record<string, string> = {
   'ui.card.click': '点击只看这一类',
   'ui.keysMouse': '↑↓ 或滚轮 选择 · 点击或回车 详情 · 点卡片 筛选 · o 报告 · q 退出',
   'cli.opt.noMouse': '不用鼠标：保留终端自己的选中文本，也不进入全屏',
+  'report.place': '1 处',
+  'report.agent': '分布在 1 个 Agent',
 };
