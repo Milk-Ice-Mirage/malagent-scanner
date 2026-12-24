@@ -239,7 +239,9 @@ export function App({ categories, scan, filter, interactive, onDone, onOpenRepor
 
   useInput(
     (input, key) => {
-      if (input === 'q' || key.escape || (key.ctrl && input === 'c')) {
+      // With the mouse on, a report split across reads starts with a lone ESC that Ink reports
+      // as the Escape key: quit only on q or Ctrl+C then.
+      if (input === 'q' || (key.escape && !mouse) || (key.ctrl && input === 'c')) {
         onDone(result);
         exit();
       } else if (key.upArrow || input === 'k') setCursor((c) => Math.max(0, c - 1));

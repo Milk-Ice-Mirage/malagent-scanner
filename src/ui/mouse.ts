@@ -13,6 +13,20 @@ export type MouseEvent = { type: 'move' | 'down' | 'up' | 'wheel-up' | 'wheel-do
 // SGR: ESC [ < b ; x ; y (M | m)
 const SGR = /\x1b\[<(\d+);(\d+);(\d+)([Mm])/g;
 
+/**
+ * A parser that keeps an unfinished report from the end of one chunk for the next: under a
+ * stream of motion events terminals split reports across reads.
+ */
+export function mouseParser(): (chunk: string) => MouseEvent[] {
+  let rest = '';
+  return (chunk) => {
+    const data = rest + chunk;
+    const tail = /\x1b(?:\[(?:<[\d;]*)?)?$/.exec(data);
+    rest = tail ? tail[0] : '';
+    return parseMouse(tail ? data.slice(0, tail.index) : data);
+  };
+}
+
 export function parseMouse(chunk: string): MouseEvent[] {
   const out: MouseEvent[] = [];
   for (const m of chunk.matchAll(SGR)) {
@@ -41,8 +55,9 @@ export function useMouse(active: boolean, onEvent: (e: MouseEvent) => void): voi
     stdout.write(ON);
     const off = () => stdout.write(OFF);
     process.once('exit', off);
+    const parse = mouseParser();
     const onData = (data: Buffer | string) => {
-      for (const e of parseMouse(String(data))) handler.current(e);
+      for (const e of parse(String(data))) handler.current(e);
     };
     stdin.on('data', onData);
     return () => {

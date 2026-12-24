@@ -102,6 +102,14 @@ describe('mouse', () => {
     ]);
   });
 
+  it('joins reports split across reads', async () => {
+    const { mouseParser } = await import('../src/ui/mouse.js');
+    const parse = mouseParser();
+    expect(parse('\x1b[<35;10;2M\x1b')).toHaveLength(1);
+    expect(parse('[<0;8')).toEqual([]);
+    expect(parse('0;7M')).toEqual([{ type: 'down', x: 79, y: 6, button: 0 }]);
+  });
+
   it('opens a finding on click and filters by a category card', async () => {
     const { frames, stdin } = render(
       <App
