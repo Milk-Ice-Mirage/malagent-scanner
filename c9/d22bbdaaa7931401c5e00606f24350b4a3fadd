@@ -1,0 +1,67 @@
+src/agents/codex.ts
+  s_12f8909b6da461::t_910c68611c3de8 1-282
+  s_12f8909b6da461::t_a540df6314d563 283-286
+README.md
+  s_12f8909b6da461::t_f34031b5b292b8 12,23,61,72,172,179-181,200-217,222-227,230,238,313,320,333,341-342,393,425,429,436
+crosswalks/mala-to-ave.json
+  s_12f8909b6da461::t_476f15b393d215 10-11,19,217-218,290-291
+docs/plugins.md
+  s_12f8909b6da461::t_5d47d928bbe3b8 47,51,208-214
+docs/standards.md
+  s_12f8909b6da461::t_fbed08c947490c 52
+package-lock.json
+  s_12f8909b6da461::t_06ab2e28016327 17,2983-2994
+package.json
+  s_12f8909b6da461::t_74d11a02ac72f0 21,57
+src/agents/claude-code.ts
+  s_12f8909b6da461::t_73f7dde3b28f06 3,5,73,112-116
+src/agents/common.ts
+  s_12f8909b6da461::t_1fdaa4d2490c6a 1-215
+src/core.ts
+  s_12f8909b6da461::t_66315ccb988ec2 3,15
+src/engine.ts
+  s_12f8909b6da461::t_e4fa40625a3b59 3,124,128-134,150,183-192,194,196-208,222-318
+src/i18n/zh-CN.ts
+  s_12f8909b6da461::t_903f67299b8aa5 94,156-159,172-175,207
+src/index.ts
+  s_12f8909b6da461::t_53c573c44e0b6a 9-11
+src/plugins/builtin/ave.ts
+  s_12f8909b6da461::t_1b08945c14994f 90-91,241-256
+src/rules/instructions.ts
+  s_12f8909b6da461::t_488e9c47758325 55-56
+src/rules/plugins.ts
+  s_12f8909b6da461::t_4d4359ba2e47f6 8-12
+src/rules/secrets.ts
+  s_12f8909b6da461::t_40fecaddd53c0b 7-32,42-49,51-58,60-68,73,91-96
+src/rules/settings.ts
+  s_12f8909b6da461::t_3b3fc67d4ca742 18-20,22,26-27,30-40,126-148
+src/rules/traces.ts
+  s_12f8909b6da461::t_fbd3cfc92d8920 16-19
+src/types.ts
+  s_12f8909b6da461::t_7ee350697f7fd0 142-143
+test/codex.test.ts
+  s_12f8909b6da461::t_b7fb092d6dd76f 1-143
+test/helpers.ts
+  s_12f8909b6da461::t_3392ae08a7885b 10-11
+test/rules.test.ts
+  s_12f8909b6da461::t_1fbd2d31f7044e 111-173
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "c9d22bbdaaa7931401c5e00606f24350b4a3fadd",
+  "prompts": {},
+  "sessions": {
+    "s_12f8909b6da461": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef0b5ccd-a0f5-4d70-aeba-2dd3f558a39f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "raohai <surgesoft@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_910c68611c3de8": 20
+  }
+}
