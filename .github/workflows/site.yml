@@ -1,0 +1,65 @@
+name: Site
+
+on:
+  push:
+    branches: [main]
+    paths: [site/**, docs/assets/**, scripts/build-site.sh, .github/workflows/site.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site
+  cancel-in-progress: true
+
+jobs:
+  cloudflare:
+    # https://malax.app, on Cloudflare Workers static assets (site/wrangler.jsonc).
+    # Needs the repository secret CLOUDFLARE_API_TOKEN (Workers Scripts: Edit).
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: scripts/build-site.sh
+      - name: Deploy
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npx -y wrangler@4 deploy --config site/wrangler.jsonc
+      - name: No token
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::warning::CLOUDFLARE_API_TOKEN is not set, so malax.app was not deployed"
+
+  github-pages:
+    # The old address, milk-ice-mirage.github.io/malax, sends visitors to malax.app.
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Redirect pages
+        run: |
+          mkdir _site
+          cat > _site/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="en"><head><meta charset="utf-8">
+          <title>malax has moved to malax.app</title>
+          <link rel="canonical" href="https://malax.app/">
+          <meta http-equiv="refresh" content="0; url=https://malax.app/">
+          <script>location.replace('https://malax.app/' + location.search + location.hash)</script>
+          </head><body><p>malax has moved to <a href="https://malax.app/">malax.app</a>.</p></body></html>
+          HTML
+          cp _site/index.html _site/404.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
